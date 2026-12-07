@@ -58,9 +58,13 @@ def collect(store) -> list[dict]:
     return items
 
 
+EDU_LEVEL_KEYS = ("P3", "P93", "P94", "İlköğretim")
+
+
 def is_incomplete(item: dict) -> bool:
-    """Eğitim düzeyi ya da son başvuru tarihi çıkarılamamış ilan (elle incelenecek)."""
-    return not item["edu"] or not item["end"]
+    """Eğitim düzeyi ya da son başvuru tarihi çıkarılamamış ilan (elle incelenecek).
+    Yalnızca "KPSS Şartsız" bilinip düzey (lise/önlisans/lisans) bilinmiyorsa da eksik sayılır."""
+    return not any(k in item["edu"] for k in EDU_LEVEL_KEYS) or not item["end"]
 
 
 def _write(path: str, template: str, data: dict):

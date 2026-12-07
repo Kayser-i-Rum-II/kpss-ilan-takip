@@ -370,6 +370,29 @@ class AdDetails:
         return is_expired(self.end)
 
 
+KPSS_FREE_LABEL = "KPSS Şartsız"
+_KPSS_MENTION = re.compile(r"kpss|kamu personeli? seçme")
+_WORKER = re.compile(r"işçi")
+
+
+def education_with_kpss(title: str, list_context: str, detail_text: str, full: str) -> str:
+    """Eğitim düzeyi + KPSS şartı. İlanda açıkça "KPSS şartı aranmaz" yazmasa da şu iki durumda
+    KPSS şartsız sayılır (çıkarım, kesin bilgi değil):
+      - işçi alımı (başlıkta/liste bilgisinde "işçi") ve metinde KPSS hiç geçmiyor,
+      - ilan metni okunabilmiş (yeterince uzun) ve içinde KPSS / Kamu Personeli Seçme Sınavı hiç geçmiyor.
+    """
+    edu = extract_education(full)
+    if KPSS_FREE_LABEL in edu:
+        return edu
+    low = tr_lower(full)
+    if _KPSS_MENTION.search(low):
+        return edu
+    worker = _WORKER.search(tr_lower(f"{title}\n{list_context}"))
+    if worker or len(detail_text or "") > 1500:
+        return KPSS_FREE_LABEL if edu == NOT_SPECIFIED else f"{edu}, {KPSS_FREE_LABEL}"
+    return edu
+
+
 def analyze(title: str, list_context: str, detail_text: str) -> AdDetails:
     body = "\n".join(x for x in (detail_text, list_context) if x)
     full = f"{title}\n{body}"
@@ -383,7 +406,7 @@ def analyze(title: str, list_context: str, detail_text: str) -> AdDetails:
         positions=extract_positions(full),
         start=start,
         end=end,
-        education=extract_education(full),
+        education=education_with_kpss(title, list_context, detail_text, full),
         cities=extract_cities(title, body),
         city_list=city_list(title, body),
     )

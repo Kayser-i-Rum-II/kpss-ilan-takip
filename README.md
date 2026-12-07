@@ -65,3 +65,7 @@ göre gruplama, şehir/kaynak/eğitim filtresi, arama ve son başvuru tarihine g
 - **Eksik bilgili ilanlar ayrı tutulur:** eğitim düzeyi ya da son başvuru tarihi çıkarılamayan ilanlar ana sayfada
   gösterilmez; `docs/eksik/index.html` sayfasında, şehre göre gruplu ve eksik alanı etiketli olarak listelenir.
   İki sayfa üst bardaki bağlantıyla birbirine geçer.
+- **Eğitim / KPSS ayrımı:** sayfalarda ilanlar Lisans (P3), Önlisans (P93), Ortaöğretim (P94) ve KPSS şartsız olarak
+  gruplanır ve sol menüden süzülür. "KPSS şartsız" bir çıkarımdır: ilan işçi alımıysa ya da okunan ilan metninde
+  KPSS hiç geçmiyorsa verilir (`ad_parser.education_with_kpss`). Yalnızca KPSS şartsız olduğu bilinen ama eğitim
+  düzeyi çıkarılamayan ilanlar "eksik" sayfasında kalır.

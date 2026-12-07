@@ -126,6 +126,8 @@
   <aside>
     <h2>Kaynak</h2>
     <ul class="nav" id="sources"></ul>
+    <h2>Eğitim / KPSS</h2>
+    <ul class="nav" id="edus"></ul>
     <h2>Şehir</h2>
     <input id="cityFind" type="search" placeholder="Şehir ara…" aria-label="Şehir ara">
     <label class="check"><input type="checkbox" id="withNation" checked>
@@ -137,6 +139,7 @@
     <div class="toolbar">
       <input id="q" type="search" placeholder="İlan, kurum veya kadro ara…" aria-label="İlan ara">
       <div class="seg" role="group" aria-label="Gruplama">
+        <button data-group="edu">Eğitime göre</button>
         <button data-group="site">Kaynağa göre</button>
         <button data-group="city">Şehre göre</button>
         <button data-group="none">Tek liste</button>
@@ -147,7 +150,6 @@
         <option value="inst">Kuruma göre (A–Z)</option>
       </select>
     </div>
-    <div class="edu" id="edu"><span class="lbl">Eğitim:</span></div>
     <div class="active-filters" id="active" hidden></div>
     <div id="list"></div>
   </main>
@@ -160,7 +162,13 @@
   "use strict";
   var DATA = JSON.parse(document.getElementById("data").textContent) || { generated: "", sources: [], ads: [] };
   var NATION = "Türkiye geneli", NOCITY = "Şehir belirtilmemiş";
-  var EDU = [["P94", "Lise (P94)"], ["P93", "Önlisans (P93)"], ["P3", "Lisans (P3)"], ["Şartsız", "KPSS şartsız"]];
+  // [ilan metnindeki anahtar, görünen ad] — bir ilan birden fazla düzeyde kadro içerebilir
+  var EDU = [["P3", "Lisans (KPSS P3)"], ["P93", "Önlisans (KPSS P93)"], ["P94", "Ortaöğretim / Lise (KPSS P94)"],
+             ["Şartsız", "KPSS şartsız (KPSS istenmiyor)"], ["İlköğretim", "İlköğretim"]];
+  var NOEDU = "-", eduLabel = {};
+  EDU.forEach(function (e) { eduLabel[e[0]] = e[1]; });
+  eduLabel[NOEDU] = "Eğitim belirtilmemiş";
+  var EDU_ORDER = EDU.map(function (e) { return e[0]; }).concat([NOEDU]);
   var srcName = {}, srcUrl = {};
   DATA.sources.forEach(function (s) { srcName[s.key] = s.name; srcUrl[s.key] = s.url; });
 
@@ -177,15 +185,17 @@
   var ADS = DATA.ads.filter(function (a) { return !a.end || a.end >= todayIso; });
   ADS.forEach(function (a) {
     a.cityKeys = a.cities && a.cities.length ? a.cities : [NOCITY];
+    a.eduKeys = EDU.map(function (e) { return e[0]; }).filter(function (k) { return a.edu.indexOf(k) >= 0; });
+    if (!a.eduKeys.length) a.eduKeys = [NOEDU];
     a.left = a.end ? daysBetween(todayIso, a.end) : null;
     a.isNew = a.first && daysBetween(a.first, todayIso) <= 2;
     a.hay = low([a.title, a.inst, a.pos, a.edu, a.cities.join(" "), srcName[a.site]].join(" "));
   });
 
   var saved = {};
-  var VIEW = DATA.view || "main", STORE_KEY = "kpssView:" + VIEW;
+  var VIEW = DATA.view || "main", STORE_KEY = "kpssView2:" + VIEW;
   try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) {}
-  var st = { site: null, city: null, q: "", edu: {}, group: saved.group || (VIEW === "eksik" ? "city" : "site"), sort: saved.sort || "end",
+  var st = { site: null, city: null, q: "", edu: null, group: saved.group || (VIEW === "eksik" ? "city" : "edu"), sort: saved.sort || "end",
              nation: saved.nation !== false, cityFind: "" };
   function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ group: st.group, sort: st.sort, nation: st.nation })); } catch (e) {} }
 
@@ -196,8 +206,7 @@
       if (!ok) return false;
     }
     if (st.q && a.hay.indexOf(low(st.q)) < 0) return false;
-    var want = Object.keys(st.edu);
-    if (want.length && !want.some(function (k) { return a.edu.indexOf(k) >= 0; })) return false;
+    if (skip !== "edu" && st.edu && a.eduKeys.indexOf(st.edu) < 0) return false;
     return true;
   }
 
@@ -225,7 +234,7 @@
     if (a.edu) rows += "<dt>Eğitim</dt><dd>" + esc(a.edu) + "</dd>";
     if (dates) rows += "<dt>Başvuru</dt><dd>" + esc(dates) + "</dd>";
     var miss = [];
-    if (!a.edu) miss.push("Eğitim / KPSS türü");
+    if (!a.eduKeys.some(function (k) { return k !== "Şartsız" && k !== NOEDU; })) miss.push("Eğitim düzeyi");
     if (!a.end) miss.push("Son başvuru tarihi");
     var missHtml = VIEW === "eksik" && miss.length ? '<div class="missing">Eksik: ' + miss.map(function (m) {
       return '<span class="badge miss">' + m + "</span>"; }).join("") + "</div>" : "";
@@ -271,6 +280,12 @@
     navList(document.getElementById("sources"), DATA.sources.map(function (s) {
       return { key: s.key, label: s.name, n: sc[s.key] || 0 }; }), st.site, function (v) { st.site = v; }, "Tüm kaynaklar", forSite.length);
 
+    // Eğitim sayıları
+    var forEdu = ADS.filter(function (a) { return match(a, "edu"); }), ec = {};
+    forEdu.forEach(function (a) { a.eduKeys.forEach(function (k) { ec[k] = (ec[k] || 0) + 1; }); });
+    navList(document.getElementById("edus"), EDU_ORDER.filter(function (k) { return ec[k] || k === st.edu || (k !== NOEDU && k !== "İlköğretim"); })
+      .map(function (k) { return { key: k, label: eduLabel[k], n: ec[k] || 0 }; }), st.edu, function (v) { st.edu = v; }, "Tüm düzeyler", forEdu.length);
+
     // Şehir sayıları
     var forCity = ADS.filter(function (a) { return match(a, "city"); }), cc = {};
     forCity.forEach(function (a) { a.cityKeys.forEach(function (c) { cc[c] = (cc[c] || 0) + 1; }); });
@@ -282,12 +297,11 @@
 
     document.getElementById("count").innerHTML = "<b>" + shown.length + "</b> / " + ADS.length + " ilan";
     document.querySelectorAll(".seg button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.group === st.group); });
-    document.querySelectorAll("#edu .pill").forEach(function (b) { b.setAttribute("aria-pressed", !!st.edu[b.dataset.k]); });
 
     var act = [];
     if (st.site) act.push(srcName[st.site]);
     if (st.city) act.push(st.city);
-    Object.keys(st.edu).forEach(function (k) { act.push(k); });
+    if (st.edu) act.push(eduLabel[st.edu]);
     if (st.q) act.push("“" + st.q + "”");
     var actEl = document.getElementById("active");
     actEl.hidden = !act.length;
@@ -300,6 +314,12 @@
       DATA.sources.forEach(function (s) {
         var g = shown.filter(function (a) { return a.site === s.key; });
         if (g.length) html += groupHtml(s.name, g);
+      });
+    } else if (st.group === "edu") {
+      EDU_ORDER.forEach(function (k) {
+        if (st.edu && k !== st.edu) return;
+        var g = shown.filter(function (a) { return a.eduKeys.indexOf(k) >= 0; });
+        if (g.length) html += groupHtml(eduLabel[k], g);
       });
     } else if (st.group === "city") {
       var by = {};
@@ -337,13 +357,6 @@
   document.getElementById("foot").innerHTML = "Bilgiler ilan metinlerinden otomatik çıkarılır; şehir, eğitim ve tarih hatalı ya da eksik olabilir. " +
     "Başvurmadan önce mutlaka ilanın aslını okuyun. Kaynaklar: " + DATA.sources.map(function (s) {
       return '<a target="_blank" rel="noopener" href="' + esc(s.url) + '">' + esc(s.name) + "</a>"; }).join(" · ");
-  var eduEl = document.getElementById("edu");
-  EDU.forEach(function (e) {
-    var b = document.createElement("button");
-    b.className = "pill"; b.dataset.k = e[0]; b.textContent = e[1];
-    b.onclick = function () { if (st.edu[e[0]]) delete st.edu[e[0]]; else st.edu[e[0]] = true; render(); };
-    eduEl.appendChild(b);
-  });
   document.querySelectorAll(".seg button").forEach(function (b) {
     b.onclick = function () { st.group = b.dataset.group; persist(); render(); };
   });
@@ -361,7 +374,7 @@
   document.getElementById("cityFind").oninput = function (e) { st.cityFind = e.target.value.trim(); render(); };
   document.getElementById("active").onclick = function (e) {
     if (e.target.id === "clear") {
-      st.site = st.city = null; st.q = ""; st.edu = {};
+      st.site = st.city = null; st.q = ""; st.edu = null;
       document.getElementById("q").value = ""; render();
     }
   };

@@ -35,6 +35,7 @@ class Candidate:
     context: str = ""  # liste sayfasında ilanın çevresindeki metin (tarih vs. için)
     deadline: date | None = None  # liste sayfası son başvuru tarihini veriyorsa (kesin bilgi)
     cities: str = ""  # liste sayfası ili veriyorsa (kesin bilgi)
+    source_list: str = ""  # hangi liste sayfasından geldiği (ör. İŞKUR memur / işçi)
     key: str = ""  # URL kararsızsa (her yüklemede değişiyorsa) kimlik için kullanılan anahtar
 
     @property
@@ -328,12 +329,13 @@ def scrape_iskur(br: Browser, site: dict) -> list[Candidate]:
                 if cname not in names:
                     names.append(cname)
                 if url not in found:
-                    found[url] = Candidate(site["key"], title, url, deadline=deadline)
+                    found[url] = Candidate(site["key"], title, url, deadline=deadline, source_list=base)
         log.info("[%s] %s → %d ilde %d ilan", site["key"], base, len(cities), len(found) - n_before)
     for url, c in found.items():
         c.cities = ", ".join(city_map[url])
         end = f"Son başvuru tarihi: {c.deadline:%d.%m.%Y}\n" if c.deadline else ""
-        c.context = f"{end}İl: {c.cities}"
+        kind = "Tür: Kamu işçi alımı\n" if "isci" in c.source_list else ""
+        c.context = f"{end}{kind}İl: {c.cities}"
     if not found and errors:
         raise RuntimeError("; ".join(errors))
     return list(found.values())
