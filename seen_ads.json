@@ -1470,6 +1470,14 @@
    "title": "İçişleri Bakanlığı Bakanlık Merkez Ve Taşra Teşkilatı Personeli Görevde Yükselme Ve Ünvan Değişikliği Sınav Duyurusu",
    "url": "https://www.icisleri.gov.tr/icisleri-bakanligi-bakanlik-merkez-ve-tasra-teskilati-personeli-gorevde-yukselme-ve-unvan-degisikligi-sinav-duyurusu"
   },
+  "icisleri:f2540942a0790dda": {
+   "first_seen": "2026-12-07T22:27:53+03:00",
+   "last_seen": "2026-12-07",
+   "site": "icisleri",
+   "status": "irrelevant",
+   "title": "2026 Yılı Merkez ve Taşra Teşkilatında Çalıştırılmak Üzere 4/B Sözleşmeli Personel Alımına İlişkin Sözlü Sınav Duyurusu",
+   "url": "https://www.icisleri.gov.tr/2026-yili-merkez-ve-tasra-teskilatinda-calistirilmak-uzere-4b-sozlesmeli-personel-alimina-iliskin-sozlu-sinav-duyurusu4"
+  },
   "ilangov:035273a444290163": {
    "first_seen": "2026-12-07T04:34:27+03:00",
    "info": {
@@ -1537,6 +1545,26 @@
    "status": "baseline",
    "title": "Kırşehir İli Mucur Belediye Başkanlığından Memur Alım İlanı",
    "url": "https://www.ilan.gov.tr/ilan/2312483/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-kirsehir ili mucur belediye baskanligindan-memur-alim-ilani"
+  },
+  "ilangov:09a452314ad5d334": {
+   "first_seen": "2026-12-07T22:23:32+03:00",
+   "info": {
+    "cities": [
+     "Antalya"
+    ],
+    "education": "Lisans (P3), KPSS Şartsız",
+    "end": "2026-12-21",
+    "institution": "Akdeniz Üniversitesi Rektörlüğü",
+    "link": "https://www.ilan.gov.tr/ilan/2316203/kamu-akademik-personel-akademik-personel-alimlari-akdeniz-universitesi-rektorlugu-ogretim-uyesi-alim-ilani",
+    "positions": "Mühendis",
+    "start": "2026-12-07",
+    "title": "Akdeniz Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "ilangov",
+   "status": "academic",
+   "title": "Akdeniz Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
+   "url": "https://www.ilan.gov.tr/ilan/2316203/kamu-akademik-personel-akademik-personel-alimlari-akdeniz-universitesi-rektorlugu-ogretim-uyesi-alim-ilani"
   },
   "ilangov:0ea0a5f664aba3a1": {
    "first_seen": "2026-12-07T04:33:27+03:00",
@@ -1976,6 +2004,26 @@
    "status": "academic",
    "title": "Batman Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı",
    "url": "https://www.ilan.gov.tr/ilan/2314172/kamu-akademik-personel-akademik-personel-alimlari-batman universitesi rektorlugunden-ogretim-uyesi-alim-ilani"
+  },
+  "ilangov:2e2d3aa8df01b68c": {
+   "first_seen": "2026-12-07T22:23:27+03:00",
+   "info": {
+    "cities": [
+     "İstanbul"
+    ],
+    "education": "Lisans (P3), KPSS Şartsız",
+    "end": "2026-12-21",
+    "institution": "Yeditepe Üniversitesi Rektörlüğü",
+    "link": "https://www.ilan.gov.tr/ilan/2316216/kamu-akademik-personel-akademik-personel-alimlari-yeditepe universitesi rektorlugunden-ogretim-uyesi-alim-ilani",
+    "positions": "Mühendis",
+    "start": null,
+    "title": "Yeditepe Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "ilangov",
+   "status": "academic",
+   "title": "Yeditepe Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı",
+   "url": "https://www.ilan.gov.tr/ilan/2316216/kamu-akademik-personel-akademik-personel-alimlari-yeditepe universitesi rektorlugunden-ogretim-uyesi-alim-ilani"
   },
   "ilangov:2e515882d6fd7d22": {
    "first_seen": "2026-12-07T04:34:18+03:00",
@@ -2622,6 +2670,26 @@
    "title": "İSTANBUL SU VE KANALİZASYON İDARESİ GENEL MÜDÜRLÜĞÜ (İSKİ) – Müfettiş Yardımcısı Alım İlanı",
    "url": "https://www.ilan.gov.tr/ilan/2308661/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-mufettis-yardimcisi-alim-ilani"
   },
+  "ilangov:5c84c2c6326a0af8": {
+   "first_seen": "2026-12-07T22:23:47+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "Lisans (P3)",
+    "end": "2027-01-11",
+    "institution": "Ankara Kalkınma Ajansı",
+    "link": "https://www.ilan.gov.tr/ilan/2316148/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-ankara-kalkinma-ajansi-personel-alim-ilani",
+    "positions": "Destek Personeli, Mimar",
+    "start": "2026-12-25",
+    "title": "Ankara Kalkınma Ajansı Personel Alım İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "ilangov",
+   "status": "duplicate",
+   "title": "Ankara Kalkınma Ajansı Personel Alım İlanı",
+   "url": "https://www.ilan.gov.tr/ilan/2316148/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-ankara-kalkinma-ajansi-personel-alim-ilani"
+  },
   "ilangov:5d081bdc2475b05c": {
    "first_seen": "2026-12-07T04:09:46+03:00",
    "info": {
@@ -2691,6 +2759,26 @@
    "title": "Mersin Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı",
    "url": "https://www.ilan.gov.tr/ilan/2312500/kamu-akademik-personel-akademik-personel-alimlari-mersin universitesi rektorlugunden-ogretim-uyesi-alim-ilani"
   },
+  "ilangov:62f3384cbdec7fdd": {
+   "first_seen": "2026-12-07T22:23:38+03:00",
+   "info": {
+    "cities": [
+     "İstanbul"
+    ],
+    "education": "Ortaöğretim (Lise – P94), Lisans (P3), KPSS Şartsız",
+    "end": "2026-12-20",
+    "institution": "İstanbul Beykent Üniversitesi Rektörlüğü",
+    "link": "https://www.ilan.gov.tr/ilan/2316169/kamu-akademik-personel-akademik-personel-alimlari-istanbul-beykent-universitesi-rektorlugu-arastirma-gorevlisi-alim-ilani",
+    "positions": "Mühendis, Mimar",
+    "start": "2026-12-06",
+    "title": "İstanbul Beykent Üniversitesi Rektörlüğü Araştırma Görevlisi Alım İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "ilangov",
+   "status": "academic",
+   "title": "İstanbul Beykent Üniversitesi Rektörlüğü Araştırma Görevlisi Alım İlanı",
+   "url": "https://www.ilan.gov.tr/ilan/2316169/kamu-akademik-personel-akademik-personel-alimlari-istanbul-beykent-universitesi-rektorlugu-arastirma-gorevlisi-alim-ilani"
+  },
   "ilangov:641818f076ac6bc7": {
    "first_seen": "2026-12-07T04:09:46+03:00",
    "info": {
@@ -2730,6 +2818,26 @@
    "status": "academic",
    "title": "Burdur Mehmet Akif Ersoy Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı",
    "url": "https://www.ilan.gov.tr/ilan/2308111/kamu-akademik-personel-akademik-personel-alimlari-burdur mehmet akif ersoy universitesi rektorlugunden-ogretim-elemani-alim-ilani"
+  },
+  "ilangov:6700a5384f03a897": {
+   "first_seen": "2026-12-07T22:23:42+03:00",
+   "info": {
+    "cities": [
+     "Bolu"
+    ],
+    "education": "Ortaöğretim (Lise – P94)",
+    "end": "2027-01-08",
+    "institution": "Gerede Belediye Başkanlığı",
+    "link": "https://www.ilan.gov.tr/ilan/2316160/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-gerede-belediye-baskanligi-zabita-memuru-alim-ilani",
+    "positions": "Zabıta Memuru",
+    "start": "2027-01-06",
+    "title": "Gerede Belediye Başkanlığı Zabıta Memuru Alım İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "ilangov",
+   "status": "duplicate",
+   "title": "Gerede Belediye Başkanlığı Zabıta Memuru Alım İlanı",
+   "url": "https://www.ilan.gov.tr/ilan/2316160/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-gerede-belediye-baskanligi-zabita-memuru-alim-ilani"
   },
   "ilangov:697352addf14fc13": {
    "first_seen": "2026-12-07T04:32:51+03:00",
@@ -2810,6 +2918,26 @@
    "status": "academic",
    "title": "Nuh Naci Yazgan Üniversitesi Rektörlüğünden Öğretim Görevlisi Alım İlanı",
    "url": "https://www.ilan.gov.tr/ilan/2308019/kamu-akademik-personel-akademik-personel-alimlari-nuh naci yazgan universitesi rektorlugunden-ogretim-gorevlisi-alim-ilani"
+  },
+  "ilangov:73c0e1045a7a2a66": {
+   "first_seen": "2026-12-07T22:23:51+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "Lisans (P3)",
+    "end": "2026-12-18",
+    "institution": "Karayolları Genel Müdürlüğü",
+    "link": "https://www.ilan.gov.tr/ilan/2316143/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-karayollari genel mudurlugunden-mufettis-yardimcisi-alim-ilani",
+    "positions": "Mühendis, Müfettiş Yardımcısı",
+    "start": "2026-12-07",
+    "title": "Karayolları Genel Müdürlüğünden Müfettiş Yardımcısı Alım İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "ilangov",
+   "status": "duplicate",
+   "title": "Karayolları Genel Müdürlüğünden Müfettiş Yardımcısı Alım İlanı",
+   "url": "https://www.ilan.gov.tr/ilan/2316143/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-karayollari genel mudurlugunden-mufettis-yardimcisi-alim-ilani"
   },
   "ilangov:7516a6499c7dd28a": {
    "first_seen": "2026-12-07T04:09:46+03:00",
@@ -2981,6 +3109,46 @@
    "status": "baseline",
    "title": "Gündoğmuş Belediye Başkanlığı Memur Alım İlanı",
    "url": "https://www.ilan.gov.tr/ilan/2283105/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-gundogmus-belediye-baskanligi-memur-alim-ilani"
+  },
+  "ilangov:82c6f5468a92e0b2": {
+   "first_seen": "2026-12-07T22:23:29+03:00",
+   "info": {
+    "cities": [
+     "İstanbul"
+    ],
+    "education": "Lisans (P3), KPSS Şartsız",
+    "end": "2026-12-21",
+    "institution": "Yeditepe Üniversitesi Rektörlüğü",
+    "link": "https://www.ilan.gov.tr/ilan/2316209/kamu-akademik-personel-akademik-personel-alimlari-yeditepe universitesi rektorlugunden-ogretim-elemani-alim-ilani",
+    "positions": "Veteriner Hekim",
+    "start": null,
+    "title": "Yeditepe Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "ilangov",
+   "status": "academic",
+   "title": "Yeditepe Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı",
+   "url": "https://www.ilan.gov.tr/ilan/2316209/kamu-akademik-personel-akademik-personel-alimlari-yeditepe universitesi rektorlugunden-ogretim-elemani-alim-ilani"
+  },
+  "ilangov:839a0ff0f81ad464": {
+   "first_seen": "2026-12-07T22:23:45+03:00",
+   "info": {
+    "cities": [
+     "Adana"
+    ],
+    "education": "Lisans (P3), KPSS Şartsız",
+    "end": null,
+    "institution": "Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi Rektörlüğü",
+    "link": "https://www.ilan.gov.tr/ilan/2316154/kamu-akademik-personel-akademik-personel-alimlari-adana-alparslan-turkes-bilim-ve-teknoloji-universitesi-rektorlugu-ogretim-uyesi-alim-ilani",
+    "positions": "Mühendis, Mimar",
+    "start": null,
+    "title": "Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "ilangov",
+   "status": "academic",
+   "title": "Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
+   "url": "https://www.ilan.gov.tr/ilan/2316154/kamu-akademik-personel-akademik-personel-alimlari-adana-alparslan-turkes-bilim-ve-teknoloji-universitesi-rektorlugu-ogretim-uyesi-alim-ilani"
   },
   "ilangov:841718c88c6c5cb1": {
    "first_seen": "2026-12-07T04:09:46+03:00",
@@ -3282,6 +3450,26 @@
    "title": "Boğaziçi Üniversitesi Rektörlüğünden Öğretim Görevlisi Alım İlanı",
    "url": "https://www.ilan.gov.tr/ilan/2304191/kamu-akademik-personel-akademik-personel-alimlari-bogazici universitesi rektorlugunden-ogretim-gorevlisi-alim-ilani"
   },
+  "ilangov:9ee4dfae9af1fb43": {
+   "first_seen": "2026-12-07T22:23:44+03:00",
+   "info": {
+    "cities": [
+     "Kocaeli"
+    ],
+    "education": "Lisans (P3), KPSS Şartsız",
+    "end": "2026-12-21",
+    "institution": "Gebze Teknik Üniversitesi Rektörlüğü",
+    "link": "https://www.ilan.gov.tr/ilan/2316155/kamu-akademik-personel-akademik-personel-alimlari-gebze teknik universitesi rektorlugunden-ogretim-elemani-alim-ilani",
+    "positions": "Mühendis, Veteriner Hekim",
+    "start": null,
+    "title": "Gebze Teknik Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "ilangov",
+   "status": "academic",
+   "title": "Gebze Teknik Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı",
+   "url": "https://www.ilan.gov.tr/ilan/2316155/kamu-akademik-personel-akademik-personel-alimlari-gebze teknik universitesi rektorlugunden-ogretim-elemani-alim-ilani"
+  },
   "ilangov:9f5a7849e0705c33": {
    "first_seen": "2026-12-07T04:33:10+03:00",
    "info": {
@@ -3321,6 +3509,27 @@
    "status": "academic",
    "title": "Necmettin Erbakan Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı",
    "url": "https://www.ilan.gov.tr/ilan/2310970/kamu-akademik-personel-akademik-personel-alimlari-necmettin-erbakan-universitesi-rektorlugu-ogretim-elemani-alim-ilani"
+  },
+  "ilangov:a2b356dbf33fb7f6": {
+   "first_seen": "2026-12-07T22:23:37+03:00",
+   "info": {
+    "cities": [
+     "Ankara",
+     "Kocaeli"
+    ],
+    "education": "Lisans (P3), KPSS Şartsız",
+    "end": null,
+    "institution": "Gebze Teknik Üniversitesi Rektörlüğü",
+    "link": "https://www.ilan.gov.tr/ilan/2316166/kamu-akademik-personel-akademik-personel-alimlari-gebze teknik universitesi rektorlugunden-ogretim-uyesi-alim-ilani",
+    "positions": "Mühendis",
+    "start": null,
+    "title": "Gebze Teknik Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "ilangov",
+   "status": "academic",
+   "title": "Gebze Teknik Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı",
+   "url": "https://www.ilan.gov.tr/ilan/2316166/kamu-akademik-personel-akademik-personel-alimlari-gebze teknik universitesi rektorlugunden-ogretim-uyesi-alim-ilani"
   },
   "ilangov:a47d245370e29a13": {
    "first_seen": "2026-12-07T04:09:46+03:00",
@@ -3445,6 +3654,26 @@
    "title": "Eyyübiye Belediye Başkanlığı Zabıta Memuru Alım İlanı",
    "url": "https://www.ilan.gov.tr/ilan/2274512/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-eyyubiye-belediye-baskanligi-zabita-memuru-alim-ilani"
   },
+  "ilangov:b56b1f7dbdb2eb21": {
+   "first_seen": "2026-12-07T22:23:50+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "Lisans (P3)",
+    "end": null,
+    "institution": "Tarım ve Orman Bakanlığı",
+    "link": "https://www.ilan.gov.tr/ilan/2316149/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-tarim ve orman bakanligindan-uzman-yardimcisi-alim-ilani",
+    "positions": "Mühendis, Mimar, Uzman Yardımcısı",
+    "start": null,
+    "title": "Tarım ve Orman Bakanlığından Uzman Yardımcısı Alım İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "ilangov",
+   "status": "notified",
+   "title": "Tarım ve Orman Bakanlığından Uzman Yardımcısı Alım İlanı",
+   "url": "https://www.ilan.gov.tr/ilan/2316149/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-tarim ve orman bakanligindan-uzman-yardimcisi-alim-ilani"
+  },
   "ilangov:b64b8c227d30117a": {
    "first_seen": "2026-12-07T04:33:52+03:00",
    "info": {
@@ -3556,6 +3785,26 @@
    "title": "Karamanoğlu Mehmetbey Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı",
    "url": "https://www.ilan.gov.tr/ilan/2314191/kamu-akademik-personel-akademik-personel-alimlari-karamanoglu mehmetbey universitesi rektorlugunden-ogretim-uyesi-alim-ilani"
   },
+  "ilangov:c3d4d28f76272379": {
+   "first_seen": "2026-12-07T22:23:26+03:00",
+   "info": {
+    "cities": [
+     "İstanbul"
+    ],
+    "education": "Ortaöğretim (Lise – P94), Önlisans (P93), Lisans (P3)",
+    "end": "2026-12-25",
+    "institution": "İstanbul Üniversitesi",
+    "link": "https://www.ilan.gov.tr/ilan/2316219/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-t-c-istanbul-universitesi-cerrahpasa-rektorlugu-sozlesmeli-personel-alim-ilani",
+    "positions": "Destek Personeli, Sözleşmeli Personel, Teknisyen, Hemşire",
+    "start": null,
+    "title": "T.C. İstanbul Üniversitesi Cerrahpaşa Rektörlüğü Sözleşmeli Personel Alım İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "ilangov",
+   "status": "duplicate",
+   "title": "T.C. İstanbul Üniversitesi Cerrahpaşa Rektörlüğü Sözleşmeli Personel Alım İlanı",
+   "url": "https://www.ilan.gov.tr/ilan/2316219/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-t-c-istanbul-universitesi-cerrahpasa-rektorlugu-sozlesmeli-personel-alim-ilani"
+  },
   "ilangov:c533a1b77f7eb57c": {
    "first_seen": "2026-12-07T04:34:09+03:00",
    "info": {
@@ -3636,6 +3885,26 @@
    "title": "Çanakkale Onsekiz Mart Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı",
    "url": "https://www.ilan.gov.tr/ilan/2301171/kamu-akademik-personel-akademik-personel-alimlari-canakkale onsekiz mart universitesi rektorlugunden-ogretim-uyesi-alim-ilani"
   },
+  "ilangov:c8c7b3e4dc05c429": {
+   "first_seen": "2026-12-07T22:23:31+03:00",
+   "info": {
+    "cities": [
+     "Nevşehir"
+    ],
+    "education": "Lisans (P3), KPSS Şartsız",
+    "end": "2026-12-21",
+    "institution": "Kapadokya Üniversitesi Rektörlüğü",
+    "link": "https://www.ilan.gov.tr/ilan/2316208/kamu-akademik-personel-akademik-personel-alimlari-kapadokya-universitesi-rektorlugu-arastirma-gorevlisi-alim-ilani",
+    "positions": "",
+    "start": "2026-12-07",
+    "title": "Kapadokya Üniversitesi Rektörlüğü Araştırma Görevlisi Alım İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "ilangov",
+   "status": "academic",
+   "title": "Kapadokya Üniversitesi Rektörlüğü Araştırma Görevlisi Alım İlanı",
+   "url": "https://www.ilan.gov.tr/ilan/2316208/kamu-akademik-personel-akademik-personel-alimlari-kapadokya-universitesi-rektorlugu-arastirma-gorevlisi-alim-ilani"
+  },
   "ilangov:ca6f6d05f6c9a527": {
    "first_seen": "2026-12-07T04:33:03+03:00",
    "info": {
@@ -3663,6 +3932,26 @@
    "status": "expired",
    "title": "Tarsus Üniversitesi Rektörlüğü Öğretim Görevlisi Alım İlanı",
    "url": "https://www.ilan.gov.tr/ilan/2299827/kamu-akademik-personel-akademik-personel-alimlari-tarsus-universitesi-rektorlugu-ogretim-gorevlisi-alim-ilani"
+  },
+  "ilangov:ce485bb2ff1abe54": {
+   "first_seen": "2026-12-07T22:23:35+03:00",
+   "info": {
+    "cities": [
+     "Kırşehir"
+    ],
+    "education": "",
+    "end": null,
+    "institution": "Mucur Belediye Başkanlığı",
+    "link": "https://www.ilan.gov.tr/ilan/2316170/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-duzeltme-ilani-mucur-belediye-baskanligi-",
+    "positions": "Memur",
+    "start": null,
+    "title": "Düzeltme İlanı (Mucur Belediye Başkanlığı)"
+   },
+   "last_seen": "2026-12-07",
+   "site": "ilangov",
+   "status": "notified",
+   "title": "Düzeltme İlanı (Mucur Belediye Başkanlığı)",
+   "url": "https://www.ilan.gov.tr/ilan/2316170/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-duzeltme-ilani-mucur-belediye-baskanligi-"
   },
   "ilangov:cf90b74ea031f9a8": {
    "first_seen": "2026-12-07T04:09:46+03:00",
@@ -3704,6 +3993,26 @@
    "status": "baseline",
    "title": "Düzeltme İlanı (İzmir İli Bergama Belediye Başkanlığı)",
    "url": "https://www.ilan.gov.tr/ilan/2312484/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-duzeltme-ilani-izmir-ili-bergama-belediye-baskanligi-"
+  },
+  "ilangov:d0e26bee297638b8": {
+   "first_seen": "2026-12-07T22:23:40+03:00",
+   "info": {
+    "cities": [
+     "İstanbul"
+    ],
+    "education": "Ortaöğretim (Lise – P94), Lisans (P3), KPSS Şartsız",
+    "end": "2026-12-20",
+    "institution": "İstanbul Beykent Üniversitesi Rektörlüğü",
+    "link": "https://www.ilan.gov.tr/ilan/2316165/kamu-akademik-personel-akademik-personel-alimlari-istanbul-beykent-universitesi-rektorlugu-ogretim-uyesi-alim-ilani",
+    "positions": "",
+    "start": "2026-12-06",
+    "title": "İstanbul Beykent Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "ilangov",
+   "status": "academic",
+   "title": "İstanbul Beykent Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
+   "url": "https://www.ilan.gov.tr/ilan/2316165/kamu-akademik-personel-akademik-personel-alimlari-istanbul-beykent-universitesi-rektorlugu-ogretim-uyesi-alim-ilani"
   },
   "ilangov:d2232c7037fe8b17": {
    "first_seen": "2026-12-07T04:09:46+03:00",
@@ -4247,6 +4556,46 @@
    "title": "Tokat Tanoba Belediyesi Memur Alım İlanı 18.12.2026",
    "url": "https://iskur.gov.tr/medya/nqbjhtnz/tokat-tanoba-belediyesi-memur-al%C4%B1m-ilan%C4%B1-18122026.pdf"
   },
+  "iskur:0730d9e45fc43c4c": {
+   "first_seen": "2026-12-07T22:26:35+03:00",
+   "info": {
+    "cities": [
+     "Adana"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-10",
+    "institution": "",
+    "link": "https://iskur.gov.tr/medya/00ihinzh/ata-adana-tarim-akademi-anonim-%C5%9Firketi.pdf",
+    "positions": "",
+    "start": null,
+    "title": "ATA ADANA TARIM AKADEMİ ANONİM ŞİRKETİ"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "ATA ADANA TARIM AKADEMİ ANONİM ŞİRKETİ",
+   "url": "https://iskur.gov.tr/medya/00ihinzh/ata-adana-tarim-akademi-anonim-%C5%9Firketi.pdf"
+  },
+  "iskur:07602a1c89ae352a": {
+   "first_seen": "2026-12-07T22:26:50+03:00",
+   "info": {
+    "cities": [
+     "Denizli"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-10",
+    "institution": "",
+    "link": "https://iskur.gov.tr/medya/qidmtu3k/merkezefendi-temula%C5%9Ftica%C5%9F-10122026.pdf",
+    "positions": "",
+    "start": null,
+    "title": "MERKEZEFENDİ TEM.ULAŞ.TİC.A.Ş. 10.12.2026"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "MERKEZEFENDİ TEM.ULAŞ.TİC.A.Ş. 10.12.2026",
+   "url": "https://iskur.gov.tr/medya/qidmtu3k/merkezefendi-temula%C5%9Ftica%C5%9F-10122026.pdf"
+  },
   "iskur:07c2bc38b0ca472f": {
    "first_seen": "2026-12-07T01:06:45+03:00",
    "info": {
@@ -4427,6 +4776,26 @@
    "title": "İsper İstanbul Personel Yönetim A.Ş.",
    "url": "https://iskur.gov.tr/medya/czclobwa/isper-4-8.pdf"
   },
+  "iskur:1a1a4ba11e201a80": {
+   "first_seen": "2026-12-07T22:26:41+03:00",
+   "info": {
+    "cities": [
+     "Antalya"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-11",
+    "institution": "",
+    "link": "https://iskur.gov.tr/medya/qwhfmjbn/antalya-ula%C5%9F%C4%B1m-hiz-pet-san-ve-tic-a%C5%9F-11122026.pdf",
+    "positions": "",
+    "start": null,
+    "title": "Antalya Ulaşım Hizmetleri Petrol San. ve Tic. A.Ş."
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "Antalya Ulaşım Hizmetleri Petrol San. ve Tic. A.Ş.",
+   "url": "https://iskur.gov.tr/medya/qwhfmjbn/antalya-ula%C5%9F%C4%B1m-hiz-pet-san-ve-tic-a%C5%9F-11122026.pdf"
+  },
   "iskur:1adf1e09a4e96e0b": {
    "first_seen": "2026-12-07T01:07:01+03:00",
    "info": {
@@ -4507,6 +4876,26 @@
    "title": "ANKARA BELKA A.Ş.",
    "url": "https://iskur.gov.tr/medya/gekltedo/oto-lastik%C3%A7i.pdf"
   },
+  "iskur:25e2d4bd963c4660": {
+   "first_seen": "2026-12-07T22:26:39+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-07",
+    "institution": "",
+    "link": "https://iskur.gov.tr/medya/f2eimyzp/i%C5%9F-makinesi-op.pdf",
+    "positions": "",
+    "start": null,
+    "title": "ANKARA BELKA A.Ş."
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "ANKARA BELKA A.Ş.",
+   "url": "https://iskur.gov.tr/medya/f2eimyzp/i%C5%9F-makinesi-op.pdf"
+  },
   "iskur:2ca85c6d459ab799": {
    "first_seen": "2026-12-07T01:06:23+03:00",
    "info": {
@@ -4567,6 +4956,46 @@
    "title": "Hakimler ve Savcılar Kurulu Personel Alım İlanı 18.12.2026",
    "url": "https://iskur.gov.tr/medya/ghihzwco/hakimler-ve-savc%C4%B1lar-kurulu-personel-al%C4%B1m-ilan%C4%B1-18122026.pdf"
   },
+  "iskur:2e7c94d24275158e": {
+   "first_seen": "2026-12-07T22:26:42+03:00",
+   "info": {
+    "cities": [
+     "Antalya"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-15",
+    "institution": "",
+    "link": "https://iskur.gov.tr/medya/hnocgdoj/elmal%C4%B1.pdf",
+    "positions": "",
+    "start": null,
+    "title": "Elmalı Sosyal Yardımlaşma ve Dayanışma Vakfi"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "Elmalı Sosyal Yardımlaşma ve Dayanışma Vakfi",
+   "url": "https://iskur.gov.tr/medya/hnocgdoj/elmal%C4%B1.pdf"
+  },
+  "iskur:307b4026aba992b3": {
+   "first_seen": "2026-12-07T22:27:04+03:00",
+   "info": {
+    "cities": [
+     "Konya"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-14",
+    "institution": "",
+    "link": "https://iskur.gov.tr/medya/k3bpcrx0/ilan-formu-bey%C5%9Fehir.pdf",
+    "positions": "",
+    "start": null,
+    "title": "1253127"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "1253127",
+   "url": "https://iskur.gov.tr/medya/k3bpcrx0/ilan-formu-bey%C5%9Fehir.pdf"
+  },
   "iskur:30c0a93ffac24eb1": {
    "first_seen": "2026-12-07T01:07:12+03:00",
    "info": {
@@ -4587,6 +5016,46 @@
    "title": "Konya Konbeltaş İnşaat Taşımacılık Hizmet Danışmanlık Park İşletmeciliği ve Elektrik Üretim A.Ş",
    "url": "https://iskur.gov.tr/medya/2lchradv/konbelta%C5%9F%C5%9F.pdf"
   },
+  "iskur:335e4c7a7c34e422": {
+   "first_seen": "2026-12-07T22:26:36+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-07",
+    "institution": "",
+    "link": "https://iskur.gov.tr/medya/crklsbkp/anket-a%C5%9F.pdf",
+    "positions": "",
+    "start": null,
+    "title": "ANKARA ANKET A.Ş."
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "ANKARA ANKET A.Ş.",
+   "url": "https://iskur.gov.tr/medya/crklsbkp/anket-a%C5%9F.pdf"
+  },
+  "iskur:357c140daae3b79f": {
+   "first_seen": "2026-12-07T22:26:45+03:00",
+   "info": {
+    "cities": [
+     "Çanakkale"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-11",
+    "institution": "",
+    "link": "https://iskur.gov.tr/medya/isqk1ag0/doc09740720261207112102.pdf",
+    "positions": "",
+    "start": null,
+    "title": "Çanakkale Kentsel Hiz. Müh. Müt. Tic. ve San. A.Ş."
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "Çanakkale Kentsel Hiz. Müh. Müt. Tic. ve San. A.Ş.",
+   "url": "https://iskur.gov.tr/medya/isqk1ag0/doc09740720261207112102.pdf"
+  },
   "iskur:3837cd81e0dae11c": {
    "first_seen": "2026-12-07T01:05:10+03:00",
    "info": {
@@ -4606,6 +5075,26 @@
    "status": "notified",
    "title": "Türkiye Bilimler Akademisi TÜBA Uzmanı Alım İlanı 14.12.2026",
    "url": "https://iskur.gov.tr/medya/efodu4jr/tuerkiye-bilimler-akademisi-tueba-uzman%C4%B1-al%C4%B1m-ilan%C4%B1-14122026.pdf"
+  },
+  "iskur:392d0f0b74a559ef": {
+   "first_seen": "2026-12-07T22:27:08+03:00",
+   "info": {
+    "cities": [
+     "Sivas"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-11",
+    "institution": "Sivas Gölova Belediyesi",
+    "link": "https://iskur.gov.tr/medya/3z4hk0l3/sivas-goelova-belediyesi-personel-ltd-%C5%9Fti-11122026.pdf",
+    "positions": "",
+    "start": null,
+    "title": "Sivas Gölova Belediyesi Personel Ltd. Şti. 11.12.2026"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "Sivas Gölova Belediyesi Personel Ltd. Şti. 11.12.2026",
+   "url": "https://iskur.gov.tr/medya/3z4hk0l3/sivas-goelova-belediyesi-personel-ltd-%C5%9Fti-11122026.pdf"
   },
   "iskur:39b89f5a4f0eb17f": {
    "first_seen": "2026-12-07T01:05:54+03:00",
@@ -4734,6 +5223,26 @@
    "status": "notified",
    "title": "Kemer Belediyesi Personel Ltd. Şti.",
    "url": "https://iskur.gov.tr/medya/ha1lplnk/kemer-belediyesi-personel-ltd-%C5%9Fti-07122026.pdf"
+  },
+  "iskur:4a5c75bab74f22cc": {
+   "first_seen": "2026-12-07T22:26:27+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "",
+    "end": "2026-12-18",
+    "institution": "Karayolları Genel Müdürlüğü",
+    "link": "https://iskur.gov.tr/medya/pg4nbkwf/karayollar%C4%B1-genel-mueduerlue%C4%9Fue-muefetti%C5%9F-yard%C4%B1mc%C4%B1l%C4%B1%C4%9F%C4%B1-s%C4%B1nav-ilan%C4%B1-18122026.pdf",
+    "positions": "",
+    "start": null,
+    "title": "Karayolları Genel Müdürlüğü Müfettiş Yardımcılığı Sınav İlanı 18.12.2026"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "Karayolları Genel Müdürlüğü Müfettiş Yardımcılığı Sınav İlanı 18.12.2026",
+   "url": "https://iskur.gov.tr/medya/pg4nbkwf/karayollar%C4%B1-genel-mueduerlue%C4%9Fue-muefetti%C5%9F-yard%C4%B1mc%C4%B1l%C4%B1%C4%9F%C4%B1-s%C4%B1nav-ilan%C4%B1-18122026.pdf"
   },
   "iskur:4ca1e60c3c3be20d": {
    "first_seen": "2026-12-07T01:07:07+03:00",
@@ -4995,6 +5504,26 @@
    "title": "ANKARA BELKA A.Ş.",
    "url": "https://iskur.gov.tr/medya/0hajmg4j/fren-tamircisi.pdf"
   },
+  "iskur:5ac0b95ed5c799dd": {
+   "first_seen": "2026-12-07T22:26:48+03:00",
+   "info": {
+    "cities": [
+     "Denizli"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-08",
+    "institution": "PERAŞ DENİZLİ BÜYÜKŞEHİR BELEDİYESİ",
+    "link": "https://iskur.gov.tr/medya/fkuhlys2/pera%C5%9F-denizli-bueyuek%C5%9Fehir-belediyesi-tica%C5%9F-08122026.pdf",
+    "positions": "",
+    "start": null,
+    "title": "PERAŞ DENİZLİ BÜYÜKŞEHİR BELEDİYESİ TİC.A.Ş. 08.12.2026"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "PERAŞ DENİZLİ BÜYÜKŞEHİR BELEDİYESİ TİC.A.Ş. 08.12.2026",
+   "url": "https://iskur.gov.tr/medya/fkuhlys2/pera%C5%9F-denizli-bueyuek%C5%9Fehir-belediyesi-tica%C5%9F-08122026.pdf"
+  },
   "iskur:5b109a22f559b2dd": {
    "first_seen": "2026-12-07T01:06:41+03:00",
    "info": {
@@ -5014,6 +5543,26 @@
    "status": "notified",
    "title": "Isparta Davraz Turizm Sanayi ve Ticaret A.Ş. 09.12.2026",
    "url": "https://iskur.gov.tr/medya/lyjjywmz/isparta-davraz-turizm-sanayi-ve-ticaret-a%C5%9F-09122026.pdf"
+  },
+  "iskur:5c0f0b5e0bf8cd00": {
+   "first_seen": "2026-12-07T22:26:44+03:00",
+   "info": {
+    "cities": [
+     "Bolu"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-09",
+    "institution": "",
+    "link": "https://iskur.gov.tr/medya/epxjwzr4/img20261207_10492016.pdf",
+    "positions": "",
+    "start": null,
+    "title": "Bolu'yu Seviyorum Personel A.Ş. 09.12.2026"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "Bolu'yu Seviyorum Personel A.Ş. 09.12.2026",
+   "url": "https://iskur.gov.tr/medya/epxjwzr4/img20261207_10492016.pdf"
   },
   "iskur:5e14611759f1ef52": {
    "first_seen": "2026-12-07T01:06:06+03:00",
@@ -5054,6 +5603,26 @@
    "status": "notified",
    "title": "Şanlıurfa Eyyübiye Belediyesi Zabıta Memuru Alım ilanı 10.12.2026",
    "url": "https://iskur.gov.tr/medya/weyoserh/%C5%9Fanl%C4%B1urfa-eyyuebiye-belediyesi-zab%C4%B1ta-memuru-al%C4%B1m-ilan%C4%B1-10122026.pdf"
+  },
+  "iskur:609faa24b8f84636": {
+   "first_seen": "2026-12-07T22:26:25+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "",
+    "end": "2026-12-13",
+    "institution": "Doğa Koruma ve Milli Parklar Genel Müdürlüğü",
+    "link": "https://iskur.gov.tr/medya/jf2etkix/do%C4%9Fa-koruma-ve-milli-parklar-genel-mueduerlue%C4%9Fue-soezle%C5%9Fmeli-personel-al%C4%B1m-ilan%C4%B1-13122026.pdf",
+    "positions": "Sözleşmeli Personel",
+    "start": null,
+    "title": "Doğa Koruma ve Milli Parklar Genel Müdürlüğü Sözleşmeli Personel Alım İlanı 13.12.2026"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "Doğa Koruma ve Milli Parklar Genel Müdürlüğü Sözleşmeli Personel Alım İlanı 13.12.2026",
+   "url": "https://iskur.gov.tr/medya/jf2etkix/do%C4%9Fa-koruma-ve-milli-parklar-genel-mueduerlue%C4%9Fue-soezle%C5%9Fmeli-personel-al%C4%B1m-ilan%C4%B1-13122026.pdf"
   },
   "iskur:665e849086f265c1": {
    "first_seen": "2026-12-07T01:05:42+03:00",
@@ -5114,6 +5683,26 @@
    "status": "notified",
    "title": "ŞEKABEL GIDA GEÇİCİ İŞÇİ ALIMI",
    "url": "https://iskur.gov.tr/medya/fawhmtlk/%C5%9Fekabel-04122026.pdf"
+  },
+  "iskur:6a580236c584985e": {
+   "first_seen": "2026-12-07T22:26:58+03:00",
+   "info": {
+    "cities": [
+     "İstanbul"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-10",
+    "institution": "",
+    "link": "https://iskur.gov.tr/medya/2zcjxe03/isper-8-10.pdf",
+    "positions": "",
+    "start": null,
+    "title": "İsper İstanbul Personel Yönetim A.Ş."
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "İsper İstanbul Personel Yönetim A.Ş.",
+   "url": "https://iskur.gov.tr/medya/2zcjxe03/isper-8-10.pdf"
   },
   "iskur:6ad80732c5406fe4": {
    "first_seen": "2026-12-07T01:06:55+03:00",
@@ -5195,6 +5784,66 @@
    "title": "İstanbul Enerji Sanayi Ve Ticaret A.Ş.",
    "url": "https://iskur.gov.tr/medya/zd0defup/ilan.pdf"
   },
+  "iskur:74d1d5a8b7a116e7": {
+   "first_seen": "2026-12-07T22:26:56+03:00",
+   "info": {
+    "cities": [
+     "Mersin"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-10",
+    "institution": "MERSİN BÜYÜKŞEHİR BELEDİYESİ",
+    "link": "https://iskur.gov.tr/medya/gi5fb4t4/22062319_33159426-3-1.pdf",
+    "positions": "",
+    "start": null,
+    "title": "MERSİN BÜYÜKŞEHİR BELEDİYESİ SANAT VE BİLİM"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "MERSİN BÜYÜKŞEHİR BELEDİYESİ SANAT VE BİLİM",
+   "url": "https://iskur.gov.tr/medya/gi5fb4t4/22062319_33159426-3-1.pdf"
+  },
+  "iskur:795bbb48f2270b21": {
+   "first_seen": "2026-12-07T22:27:02+03:00",
+   "info": {
+    "cities": [
+     "Kocaeli"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-10",
+    "institution": "",
+    "link": "https://iskur.gov.tr/medya/m0zbh4ef/1-darica.pdf",
+    "positions": "",
+    "start": null,
+    "title": "Darıca Kent İnşaat A.Ş."
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "Darıca Kent İnşaat A.Ş.",
+   "url": "https://iskur.gov.tr/medya/m0zbh4ef/1-darica.pdf"
+  },
+  "iskur:7a47e2fb97c470be": {
+   "first_seen": "2026-12-07T22:27:01+03:00",
+   "info": {
+    "cities": [
+     "Kayseri"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-08",
+    "institution": "Kayseri Develi Belediyesi",
+    "link": "https://iskur.gov.tr/medya/e3kntrvy/develi-belediyesi-personel-a%C5%9F.pdf",
+    "positions": "",
+    "start": null,
+    "title": "Kayseri Develi Belediyesi Personel A.Ş."
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "Kayseri Develi Belediyesi Personel A.Ş.",
+   "url": "https://iskur.gov.tr/medya/e3kntrvy/develi-belediyesi-personel-a%C5%9F.pdf"
+  },
   "iskur:7bca01bc78e33764": {
    "first_seen": "2026-12-07T01:07:27+03:00",
    "info": {
@@ -5274,6 +5923,26 @@
    "status": "notified",
    "title": "Kırklareli Pınarhisar Belediyesi Personel Hizmetleri Ltd. Şti",
    "url": "https://iskur.gov.tr/medya/3ltcs3am/k%C4%B1rklareli-p%C4%B1narhisar-belediyesi-personel-hizmetleri-ltd-%C5%9Fti-2-3-3.pdf"
+  },
+  "iskur:80976ec25afcc6af": {
+   "first_seen": "2026-12-07T22:26:30+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "",
+    "end": "2027-01-11",
+    "institution": "Ankara Kalkınma Ajansı",
+    "link": "https://iskur.gov.tr/medya/s0zhpsfw/ankara-kalk%C4%B1nma-ajans%C4%B1-personel-al%C4%B1m-ilan%C4%B1-11012027.pdf",
+    "positions": "",
+    "start": null,
+    "title": "Ankara Kalkınma Ajansı Personel Alım İlanı 11.01.2027"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "Ankara Kalkınma Ajansı Personel Alım İlanı 11.01.2027",
+   "url": "https://iskur.gov.tr/medya/s0zhpsfw/ankara-kalk%C4%B1nma-ajans%C4%B1-personel-al%C4%B1m-ilan%C4%B1-11012027.pdf"
   },
   "iskur:8253dee20946a8ad": {
    "first_seen": "2026-12-07T01:06:22+03:00",
@@ -5374,6 +6043,26 @@
    "status": "notified",
    "title": "Manisa Akhisar Belediyesi Memur Alım ilanı 11.12.2026",
    "url": "https://iskur.gov.tr/medya/1hln1m0j/manisa-akhisar-belediyesi-memur-al%C4%B1m-ilan%C4%B1-11122026.pdf"
+  },
+  "iskur:874629a8dabc4af2": {
+   "first_seen": "2026-12-07T22:26:33+03:00",
+   "info": {
+    "cities": [
+     "Kastamonu"
+    ],
+    "education": "",
+    "end": "2027-01-14",
+    "institution": "Kuzey Anadolu Kalkınma Ajansı",
+    "link": "https://iskur.gov.tr/medya/wxucj2fs/kuzey-anadolu-kalk%C4%B1nma-ajans%C4%B1-personel-al%C4%B1m-ilan%C4%B1-14012027-kastamonu.pdf",
+    "positions": "",
+    "start": null,
+    "title": "Kuzey Anadolu Kalkınma Ajansı Personel Alım ilanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "Kuzey Anadolu Kalkınma Ajansı Personel Alım ilanı",
+   "url": "https://iskur.gov.tr/medya/wxucj2fs/kuzey-anadolu-kalk%C4%B1nma-ajans%C4%B1-personel-al%C4%B1m-ilan%C4%B1-14012027-kastamonu.pdf"
   },
   "iskur:8779f0602cdc2fa9": {
    "first_seen": "2026-12-07T01:05:21+03:00",
@@ -5554,6 +6243,26 @@
    "status": "notified",
    "title": "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
    "url": "https://iskur.gov.tr/medya/mldd3swk/antalya-guendo%C4%9Fmu%C5%9F-belediyesi-memur-al%C4%B1m-ilan%C4%B1-05012027.pdf"
+  },
+  "iskur:973819a3b2d6b09f": {
+   "first_seen": "2026-12-07T22:26:59+03:00",
+   "info": {
+    "cities": [
+     "İstanbul"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-11",
+    "institution": "",
+    "link": "https://iskur.gov.tr/medya/qjqnijv4/isper-kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m-ilan-formlar%C4%B1-hk_ek_kadin-ve-aile-hizmetleri-%C3%A7ocuk-geli%C5%9Fimcisi-2202612-199-7-11-aralik.pdf",
+    "positions": "",
+    "start": null,
+    "title": "İsper İstanbul Personel Yönetim A.Ş."
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "İsper İstanbul Personel Yönetim A.Ş.",
+   "url": "https://iskur.gov.tr/medya/qjqnijv4/isper-kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m-ilan-formlar%C4%B1-hk_ek_kadin-ve-aile-hizmetleri-%C3%A7ocuk-geli%C5%9Fimcisi-2202612-199-7-11-aralik.pdf"
   },
   "iskur:9959c687f10f0e28": {
    "first_seen": "2026-12-07T01:05:31+03:00",
@@ -5775,6 +6484,26 @@
    "title": "Muğla Ula Belediyesi Zabıta Memuru Alım İlanı 23.12.2026",
    "url": "https://iskur.gov.tr/medya/o02d3fjp/mu%C4%9Fla-ula-belediyesi-zab%C4%B1ta-memuru-al%C4%B1m-ilan%C4%B1-23122026.pdf"
   },
+  "iskur:aa63ac6517dbf6f7": {
+   "first_seen": "2026-12-07T22:27:05+03:00",
+   "info": {
+    "cities": [
+     "Muğla"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-11",
+    "institution": "Muğla Bodrum Belediyesi",
+    "link": "https://iskur.gov.tr/medya/gyvnbpim/mu%C4%9Fla-bodrum-belediyesi-personel-a%C5%9F-11122026.pdf",
+    "positions": "",
+    "start": null,
+    "title": "Muğla Bodrum Belediyesi Personel A.Ş.-11.12.2026"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "Muğla Bodrum Belediyesi Personel A.Ş.-11.12.2026",
+   "url": "https://iskur.gov.tr/medya/gyvnbpim/mu%C4%9Fla-bodrum-belediyesi-personel-a%C5%9F-11122026.pdf"
+  },
   "iskur:add1146dce5d87c6": {
    "first_seen": "2026-12-07T01:05:12+03:00",
    "info": {
@@ -5835,6 +6564,26 @@
    "title": "Oltu Belediyesi Personel Limited Şirketi (Veteriner Hekim)",
    "url": "https://iskur.gov.tr/medya/miqaasf1/oltu.pdf"
   },
+  "iskur:b7b872c64e7d560c": {
+   "first_seen": "2026-12-07T22:26:31+03:00",
+   "info": {
+    "cities": [
+     "Bolu"
+    ],
+    "education": "",
+    "end": "2027-01-08",
+    "institution": "Bolu Gerede Belediyesi",
+    "link": "https://iskur.gov.tr/medya/4iki3qfl/bolu-gerede-belediyesi-zab%C4%B1ta-memuru-al%C4%B1m-ilan%C4%B1-08012027.pdf",
+    "positions": "Zabıta Memuru",
+    "start": null,
+    "title": "Bolu Gerede Belediyesi Zabıta Memuru Alım İlanı 08.01.2027"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "Bolu Gerede Belediyesi Zabıta Memuru Alım İlanı 08.01.2027",
+   "url": "https://iskur.gov.tr/medya/4iki3qfl/bolu-gerede-belediyesi-zab%C4%B1ta-memuru-al%C4%B1m-ilan%C4%B1-08012027.pdf"
+  },
   "iskur:b99929f1b72d3ff3": {
    "first_seen": "2026-12-07T01:06:03+03:00",
    "info": {
@@ -5875,6 +6624,46 @@
    "title": "Sağlık Bakanlığı Müfettiş Yardımcılığı Sınav İlanı 31.12.2026",
    "url": "https://iskur.gov.tr/medya/q05mpr4a/sa%C4%9Fl%C4%B1k-bakanl%C4%B1%C4%9F%C4%B1-muefetti%C5%9F-yard%C4%B1mc%C4%B1l%C4%B1%C4%9F%C4%B1-s%C4%B1nav-ilan%C4%B1-31122026.pdf"
   },
+  "iskur:bc0f4dafc019b086": {
+   "first_seen": "2026-12-07T22:26:28+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "",
+    "end": "2026-12-31",
+    "institution": "Tarım ve Orman Bakanlığı",
+    "link": "https://iskur.gov.tr/medya/s23lea3x/tar%C4%B1m-ve-orman-bakanl%C4%B1%C4%9F%C4%B1-tar%C4%B1m-ve-orman-uzman-yard%C4%B1mc%C4%B1l%C4%B1%C4%9F%C4%B1-s%C4%B1nav-ilan%C4%B1-31122026.pdf",
+    "positions": "",
+    "start": null,
+    "title": "Tarım ve Orman Bakanlığı Tarım ve Orman Uzman Yardımcılığı Sınav İlanı 31.12.2026"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "Tarım ve Orman Bakanlığı Tarım ve Orman Uzman Yardımcılığı Sınav İlanı 31.12.2026",
+   "url": "https://iskur.gov.tr/medya/s23lea3x/tar%C4%B1m-ve-orman-bakanl%C4%B1%C4%9F%C4%B1-tar%C4%B1m-ve-orman-uzman-yard%C4%B1mc%C4%B1l%C4%B1%C4%9F%C4%B1-s%C4%B1nav-ilan%C4%B1-31122026.pdf"
+  },
+  "iskur:bc7e6bee248b6dba": {
+   "first_seen": "2026-12-07T22:27:07+03:00",
+   "info": {
+    "cities": [
+     "Samsun"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-07",
+    "institution": "",
+    "link": "https://iskur.gov.tr/medya/jbrn1d5f/ball%C4%B1ca-in%C5%9Faat3.pdf",
+    "positions": "",
+    "start": null,
+    "title": "Samsun Ballıca İnşaat Taahhüt İmar Turizm Nak. İth. İhr. Paz. A.Ş."
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "Samsun Ballıca İnşaat Taahhüt İmar Turizm Nak. İth. İhr. Paz. A.Ş.",
+   "url": "https://iskur.gov.tr/medya/jbrn1d5f/ball%C4%B1ca-in%C5%9Faat3.pdf"
+  },
   "iskur:bcf2206679c683c6": {
    "first_seen": "2026-12-07T01:06:52+03:00",
    "info": {
@@ -5894,6 +6683,26 @@
    "status": "notified",
    "title": "İstanbul Personel Yönetim A.Ş. (İSPER)",
    "url": "https://iskur.gov.tr/medya/pgrj5t4w/istanbul-personel-yoenetim-a%C5%9F-isper-kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ilan-formlar%C4%B1_ek_okul-oencesi-oe%C4%9Fretmeni-9-aral%C4%B1k.pdf"
+  },
+  "iskur:be9cb55c5086eced": {
+   "first_seen": "2026-12-07T22:27:10+03:00",
+   "info": {
+    "cities": [
+     "Tekirdağ"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-12",
+    "institution": "",
+    "link": "https://iskur.gov.tr/medya/edvktsud/saraykent-turizm-personel-hizmetleri-ticaret-ltd-%C5%9Fti-12122026.pdf",
+    "positions": "",
+    "start": null,
+    "title": "Saraykent Turizm, Personel Hizmetleri Ticaret Ltd. Şti. 12.12.2026"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "Saraykent Turizm, Personel Hizmetleri Ticaret Ltd. Şti. 12.12.2026",
+   "url": "https://iskur.gov.tr/medya/edvktsud/saraykent-turizm-personel-hizmetleri-ticaret-ltd-%C5%9Fti-12122026.pdf"
   },
   "iskur:c13ad96870400bec": {
    "first_seen": "2026-12-07T01:05:25+03:00",
@@ -5934,6 +6743,26 @@
    "status": "notified",
    "title": "DENİZLİ BÜYÜKŞEHİR BELEDİYESİ ULAŞIM A.Ş. 31.12.2026",
    "url": "https://iskur.gov.tr/medya/x4ipglyj/denizli-bueyuek%C5%9Fehir-belediyesi-ula%C5%9Fim-a%C5%9F-31122026.pdf"
+  },
+  "iskur:c7f8f04bbce2caa6": {
+   "first_seen": "2026-12-07T22:26:38+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-07",
+    "institution": "",
+    "link": "https://iskur.gov.tr/medya/5lzjjebx/engelli-muehendis.pdf",
+    "positions": "",
+    "start": null,
+    "title": "ANKARA BELKA A.Ş."
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "ANKARA BELKA A.Ş.",
+   "url": "https://iskur.gov.tr/medya/5lzjjebx/engelli-muehendis.pdf"
   },
   "iskur:d1572241337405af": {
    "first_seen": "2026-12-07T01:05:13+03:00",
@@ -5994,6 +6823,46 @@
    "status": "notified",
    "title": "Aydın Kuşadası Belediyesi Personel A.Ş. 09.12.2026",
    "url": "https://iskur.gov.tr/medya/kmnpoznl/ayd%C4%B1n-ku%C5%9Fadas%C4%B1-belediyesi-personel-a%C5%9F-09122026.pdf"
+  },
+  "iskur:d7f4ea88b2b2f39e": {
+   "first_seen": "2026-12-07T22:26:47+03:00",
+   "info": {
+    "cities": [
+     "Çankırı"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-11",
+    "institution": "Ilgaz Öğretmenevi Ve Akşam Sanat Okulu Müdürlüğü",
+    "link": "https://iskur.gov.tr/medya/wnbjk14o/%C3%A7ank%C4%B1r%C4%B1-ilgaz-oe%C4%9Fretmenevi-ve-ak%C5%9Fam-sanat-okulu-mueduerlue%C4%9Fue-11122026.pdf",
+    "positions": "Öğretmen",
+    "start": null,
+    "title": "Çankırı Ilgaz Öğretmenevi Ve Akşam Sanat Okulu Müdürlüğü"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "Çankırı Ilgaz Öğretmenevi Ve Akşam Sanat Okulu Müdürlüğü",
+   "url": "https://iskur.gov.tr/medya/wnbjk14o/%C3%A7ank%C4%B1r%C4%B1-ilgaz-oe%C4%9Fretmenevi-ve-ak%C5%9Fam-sanat-okulu-mueduerlue%C4%9Fue-11122026.pdf"
+  },
+  "iskur:e007d3c5ccebaf31": {
+   "first_seen": "2026-12-07T22:26:53+03:00",
+   "info": {
+    "cities": [
+     "Erzurum"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-08",
+    "institution": "",
+    "link": "https://iskur.gov.tr/medya/ydop1y5b/ejder.pdf",
+    "positions": "",
+    "start": null,
+    "title": "EJDER KAYAK MERKEZLERİ TURİZM İNŞAAT TAAHHÜT HAYVANCILIK DANIŞMANLIK ORGANİZASYON SANAYİ VE TİCARET ANONİM ŞİRKETİ (RESEPSİYON GÖREVLİSİ)"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "EJDER KAYAK MERKEZLERİ TURİZM İNŞAAT TAAHHÜT HAYVANCILIK DANIŞMANLIK ORGANİZASYON SANAYİ VE TİCARET ANONİM ŞİRKETİ (RESEPSİYON GÖREVLİSİ)",
+   "url": "https://iskur.gov.tr/medya/ydop1y5b/ejder.pdf"
   },
   "iskur:e04b3d2ba687dc70": {
    "first_seen": "2026-12-07T01:05:16+03:00",
@@ -6174,6 +7043,46 @@
    "status": "notified",
    "title": "Muğla Bodrum Belediyesi Gıda Enerji Eğ. Tur. İnş. San. ve Tic. A.Ş. (ENGELLİ) 11.12.2026",
    "url": "https://iskur.gov.tr/medya/ktabofvy/mu%C4%9Fla-bodrum-belediyesi-g%C4%B1da-enerji-e%C4%9F-tur-in%C5%9F-san-ve-tic-a%C5%9F-engelli-11122026.pdf"
+  },
+  "iskur:f3d645b34d0c072d": {
+   "first_seen": "2026-12-07T22:26:51+03:00",
+   "info": {
+    "cities": [
+     "Erzurum"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-08",
+    "institution": "ER TANSA ERZURUM BÜYÜKŞEHİR BELEDİYESİ",
+    "link": "https://iskur.gov.tr/medya/cirjamh4/ilan-formu-%C5%9Fofoer-yuek-ta%C5%9F%C4%B1ma-6122026.pdf",
+    "positions": "Şoför",
+    "start": null,
+    "title": "\" ER TANSA ERZURUM BÜYÜKŞEHİR BELEDİYESİ İNŞAAT TAAHHÜT OTOMOTİV PETROL ÜRÜNLERİ GIDA REKLAM VE ORGANİZASYON TİCARET SANAYİ ANONİM ŞİRKETİ (ERTANSA AŞ)(ŞOFÖR YÜK TAŞIMA)"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "\" ER TANSA ERZURUM BÜYÜKŞEHİR BELEDİYESİ İNŞAAT TAAHHÜT OTOMOTİV PETROL ÜRÜNLERİ GIDA REKLAM VE ORGANİZASYON TİCARET SANAYİ ANONİM ŞİRKETİ (ERTANSA AŞ)(ŞOFÖR YÜK TAŞIMA)",
+   "url": "https://iskur.gov.tr/medya/cirjamh4/ilan-formu-%C5%9Fofoer-yuek-ta%C5%9F%C4%B1ma-6122026.pdf"
+  },
+  "iskur:f44f2dacf7d1894c": {
+   "first_seen": "2026-12-07T22:26:55+03:00",
+   "info": {
+    "cities": [
+     "Erzurum"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-09",
+    "institution": "",
+    "link": "https://iskur.gov.tr/medya/3doj3wgo/kueltuer-a%C5%9F.pdf",
+    "positions": "",
+    "start": null,
+    "title": "ERZURUM KÜLTÜR TURİZM EĞİTİM REKLAM VE SANAT ÜRÜNLERİ SANAYİ TİCARET ANONİM ŞİRKETİ (SÜTHANE MANDIRA İŞÇİSİ)"
+   },
+   "last_seen": "2026-12-07",
+   "site": "iskur",
+   "status": "notified",
+   "title": "ERZURUM KÜLTÜR TURİZM EĞİTİM REKLAM VE SANAT ÜRÜNLERİ SANAYİ TİCARET ANONİM ŞİRKETİ (SÜTHANE MANDIRA İŞÇİSİ)",
+   "url": "https://iskur.gov.tr/medya/3doj3wgo/kueltuer-a%C5%9F.pdf"
   },
   "iskur:f569ca492da1e1ba": {
    "first_seen": "2026-12-07T01:06:54+03:00",
@@ -6655,6 +7564,26 @@
    "status": "baseline",
    "title": "ELAZIĞ İL ÖZEL İDARESİ 3 SÖZLEŞMELİ PERSONEL ALACAK ( 30 Kasım - 9 Aralık)",
    "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=buqABxtpxaex%2FsDFLaK7b%2FZsFJtWbyFa9ZApuZvLJQuFFhmAfmAL0ry18bnjxxQwjjU5boBH9owce5mM9yoUcPFKSWv5fwD0UeQYv2qq6b9I2m%2BPec0f63%2Fm2LNuf3w6"
+  },
+  "kamuilan:2e6de3112f8d0d1a": {
+   "first_seen": "2026-12-07T22:23:57+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "Lisans (P3)",
+    "end": "2026-12-31",
+    "institution": "TARIM VE ORMAN BAKANLIĞI",
+    "link": "https://kamuilan.sbb.gov.tr/",
+    "positions": "Mühendis, Mimar, Uzman Yardımcısı",
+    "start": "2026-12-14",
+    "title": "TARIM VE ORMAN BAKANLIĞI 24 TARIM VE ORMAN UZMAN YARDIMCISI ALACAK 14 Aralık - 31 Aralık"
+   },
+   "last_seen": "2026-12-07",
+   "site": "kamuilan",
+   "status": "duplicate",
+   "title": "TARIM VE ORMAN BAKANLIĞI 24 TARIM VE ORMAN UZMAN YARDIMCISI ALACAK 14 Aralık - 31 Aralık",
+   "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=re0kK%2FKprWLmjRHiEviv8OuhwWa0uLGD%2F7JUkQ1wgZz7hUsBmtTQpJEKLoHnOBdejZDXqKLFnlcEJmUOPgShhnaE0TwVUTzakegxJf%2FAJimhqk5YEcW%2BVrkphSLMSM8J"
   },
   "kamuilan:31b9e693f9c4c348": {
    "first_seen": "2026-12-07T00:56:06+03:00",
@@ -7386,6 +8315,28 @@
    "title": "DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ 406 SÖZLEŞMELİ PERSONEL ALACAK 4 Aralık - 13 Aralık",
    "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=O%2BvUvEjkmmGs2FpB5w3azg%2FTBoWu0BlNdBOcE5VEq20CGnlu33QChh7Pw7tahUc%2BhVin4WDa5brrD%2BVj3WPEk%2FhIA5%2FlVQQlpa45hI9h5FUU8CtP2JznUZFX2BntetZh"
   },
+  "kamuilan:7bf8a5524e0cee41": {
+   "first_seen": "2026-12-07T22:23:59+03:00",
+   "info": {
+    "cities": [
+     "Kastamonu",
+     "Çankırı",
+     "Sinop"
+    ],
+    "education": "Lisans (P3)",
+    "end": "2027-01-14",
+    "institution": "KUZEY ANADOLU KALKINMA AJANSI",
+    "link": "https://kamuilan.sbb.gov.tr/",
+    "positions": "Destek Personeli, Mühendis",
+    "start": "2026-12-24",
+    "title": "KUZEY ANADOLU KALKINMA AJANSI 4 ALACAK 24 Aralık - 14 Ocak"
+   },
+   "last_seen": "2026-12-07",
+   "site": "kamuilan",
+   "status": "duplicate",
+   "title": "KUZEY ANADOLU KALKINMA AJANSI 4 ALACAK 24 Aralık - 14 Ocak",
+   "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=aWJC3%2BbtIfa2te4Uq6GWg2Nlv0qr6AsJOmdCVyinPNgmUWi%2F%2BLAFRb1uIv5NU9MI6SQpOLJRctHtStXQ3zV17TG96TSegiobfUfQ1rwSZonEtw5EjV7%2Bm%2FUOA3T6tk%2Fz"
+  },
   "kamuilan:7d25a00c47b451a9": {
    "first_seen": "2026-12-07T00:44:40+03:00",
    "info": {
@@ -7412,6 +8363,29 @@
    "status": "academic",
    "title": "BARTIN ÜNİVERSİTESİ 4 ÖĞRETİM ELEMANI ALACAK ( 30 Kasım - 14 Aralık)",
    "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=bh58DKWRqzWUgGkSfAO%2BzDMmSJyIMwdhcv1t1fcgZrku0P3W5J0EWSrWBHDJUqCPV4HWDDjSxb4u0TbyQ2OmPaKP8R%2BiSjvyMGBns7ZV3HytMbmPAsXqgLM6xFNlhxY7"
+  },
+  "kamuilan:7f83e3dda7857d70": {
+   "first_seen": "2026-12-07T22:24:02+03:00",
+   "info": {
+    "cities": [
+     "Karabük",
+     "Giresun",
+     "Mersin",
+     "Batman"
+    ],
+    "education": "Lisans (P3)",
+    "end": "2027-01-27",
+    "institution": "SAFRANBOLU BELEDİYE BAŞKANLIĞI",
+    "link": "https://kamuilan.sbb.gov.tr/",
+    "positions": "Zabıta Memuru, Sözleşmeli Personel",
+    "start": "2027-01-25",
+    "title": "SAFRANBOLU BELEDİYE BAŞKANLIĞI 1 SÖZLEŞMELİ PERSONEL ALACAK ( 25 Ocak - 27 Ocak)"
+   },
+   "last_seen": "2026-12-07",
+   "site": "kamuilan",
+   "status": "notified",
+   "title": "SAFRANBOLU BELEDİYE BAŞKANLIĞI 1 SÖZLEŞMELİ PERSONEL ALACAK ( 25 Ocak - 27 Ocak)",
+   "url": "https://kamuilan.sbb.gov.tr/ilanDetay.aspx?kod=JqVNT33foJ47F3hsXglreCNrwKGYuL5Fsb%2FCcYNnQ7ljXdYn5SiFG7sodyTK19j1tofp3yj%2FNnpmh1%2BAAclqiVAdAyMWGhgxceXigKyoCs6bsBZlxq8bWlIY5vk05kM%2B"
   },
   "kamuilan:82fc0a8741086dff": {
    "first_seen": "2026-12-07T00:44:40+03:00",
@@ -8900,6 +9874,26 @@
    "title": "TARIM VE ORMAN BAKANLIĞI",
    "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=5f3773b0-4c3d-403d-9194-f5878d185959"
   },
+  "kariyerkapisi:6f7ab19e74e4653b": {
+   "first_seen": "2026-12-07T22:22:32+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "Lisans (P3)",
+    "end": "2026-12-23",
+    "institution": "KÜLTÜR VE TURİZM BAKANLIĞI",
+    "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=6d916fc5-05d8-4480-b0ba-fde8bce2c571",
+    "positions": "Mühendis, Mimar, Uzman Yardımcısı",
+    "start": "2026-12-09",
+    "title": "KÜLTÜR VE TURİZM BAKANLIĞI"
+   },
+   "last_seen": "2026-12-07",
+   "site": "kariyerkapisi",
+   "status": "duplicate",
+   "title": "KÜLTÜR VE TURİZM BAKANLIĞI",
+   "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=6d916fc5-05d8-4480-b0ba-fde8bce2c571"
+  },
   "kariyerkapisi:75a45c521039d00e": {
    "first_seen": "2026-12-07T01:00:45+03:00",
    "info": {
@@ -8967,6 +9961,26 @@
    "status": "notified",
    "title": "KARAYOLLARI GENEL MÜDÜRLÜĞÜ",
    "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=8b27a0d4-9c23-4999-92f2-90964dfa52f2"
+  },
+  "kariyerkapisi:8a76f9e8699ee167": {
+   "first_seen": "2026-12-07T22:22:57+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "Lisans (P3)",
+    "end": "2027-01-11",
+    "institution": "ANKARA KALKINMA AJANSI",
+    "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=7022fcd3-a485-44ee-ab68-bb56896925a1",
+    "positions": "Destek Personeli, Sözleşmeli Personel, Mimar",
+    "start": "2026-12-25",
+    "title": "ANKARA KALKINMA AJANSI"
+   },
+   "last_seen": "2026-12-07",
+   "site": "kariyerkapisi",
+   "status": "duplicate",
+   "title": "ANKARA KALKINMA AJANSI",
+   "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=7022fcd3-a485-44ee-ab68-bb56896925a1"
   },
   "kariyerkapisi:8d570385840f5a06": {
    "first_seen": "2026-12-07T01:00:57+03:00",
@@ -9088,6 +10102,26 @@
    "title": "YÜKSEKÖĞRETİM KALİTE KURULU BAŞKANLIĞI",
    "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=501d5938-7861-4c13-85d7-08c4109e5ed3"
   },
+  "kariyerkapisi:b6cfa8a8821b0fdc": {
+   "first_seen": "2026-12-07T22:22:46+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "Lisans (P3)",
+    "end": "2026-12-31",
+    "institution": "TARIM VE ORMAN BAKANLIĞI",
+    "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=0c36199b-a675-4ed5-b418-7df9decea6fa",
+    "positions": "Mühendis, Mimar, Uzman Yardımcısı",
+    "start": "2026-12-14",
+    "title": "TARIM VE ORMAN BAKANLIĞI"
+   },
+   "last_seen": "2026-12-07",
+   "site": "kariyerkapisi",
+   "status": "notified",
+   "title": "TARIM VE ORMAN BAKANLIĞI",
+   "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=0c36199b-a675-4ed5-b418-7df9decea6fa"
+  },
   "kariyerkapisi:bd2de3ad11b235e9": {
    "first_seen": "2026-12-07T01:00:20+03:00",
    "info": {
@@ -9168,6 +10202,26 @@
    "status": "notified",
    "title": "TÜRKİYE BİLİMLER AKADEMİSİ BAŞKANLIĞI (TÜBA)",
    "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=8dbcb0dd-73ab-4367-9f0c-52780d781b6d"
+  },
+  "kariyerkapisi:ecb42bfb3e25a451": {
+   "first_seen": "2026-12-07T22:22:16+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "Lisans (P3)",
+    "end": "2026-12-18",
+    "institution": "KARAYOLLARI GENEL MÜDÜRLÜĞÜ",
+    "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=4799e236-0689-457d-bc93-4f3117dd773f",
+    "positions": "Mühendis, Müfettiş Yardımcısı",
+    "start": "2026-12-07",
+    "title": "KARAYOLLARI GENEL MÜDÜRLÜĞÜ"
+   },
+   "last_seen": "2026-12-07",
+   "site": "kariyerkapisi",
+   "status": "duplicate",
+   "title": "KARAYOLLARI GENEL MÜDÜRLÜĞÜ",
+   "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=4799e236-0689-457d-bc93-4f3117dd773f"
   },
   "kariyerkapisi:ecc82a9b54822058": {
    "first_seen": "2026-12-07T01:00:03+03:00",
@@ -9702,6 +10756,26 @@
    "title": "Tarım ve Orman Bakanlığı Sözleşmeli Bilişim Personeli Alımı Sınav Duyurusu",
    "url": "https://www.tarimorman.gov.tr/PERGEM/Duyuru/647/Tarim-Ve-Orman-Bakanligi-Sozlesmeli-Bilisim-Personeli-Alimi-Sinav-Duyurusu"
   },
+  "tarim:49fc36f2bdb1d6eb": {
+   "first_seen": "2026-12-07T22:28:15+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "Lisans (P3)",
+    "end": null,
+    "institution": "TARIM VE ORMAN BAKANLIĞI",
+    "link": "https://www.tarimorman.gov.tr/PERGEM/Duyuru/651/Tarim-Ve-Orman-Uzman-Yardimciligi-Yarisma-Sinavi-Ilani",
+    "positions": "Mühendis, Mimar, Uzman Yardımcısı",
+    "start": null,
+    "title": "Tarım ve Orman Uzman Yardımcılığı Yarışma Sınavı İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "tarim",
+   "status": "notified",
+   "title": "Tarım ve Orman Uzman Yardımcılığı Yarışma Sınavı İlanı",
+   "url": "https://www.tarimorman.gov.tr/PERGEM/Duyuru/651/Tarim-Ve-Orman-Uzman-Yardimciligi-Yarisma-Sinavi-Ilani"
+  },
   "tarim:901b9ed9293408c3": {
    "first_seen": "2026-12-07T06:27:27+03:00",
    "last_seen": "2026-12-07",
@@ -9878,6 +10952,24 @@
    "title": "Kıyı Emniyeti Genel Müdürlüğü Türkiye İş Kurumu Üzerinden Sürekli İşçi Alım Duyurusu 19 Ekim 2026",
    "url": "https://www.uab.gov.tr/duyurular/kiyi-emniyeti-genel-mueduerluegue-tuerkiye-is-kurumu-uezerinden-suerekli-isci-alim-duyurusu"
   },
+  "uab:7eb28df33b3cb4f7": {
+   "first_seen": "2026-12-07T22:28:26+03:00",
+   "info": {
+    "cities": [],
+    "education": "",
+    "end": null,
+    "institution": "Karayolları Genel Müdürlüğü",
+    "link": "https://www.uab.gov.tr/duyurular/karayollari-genel-mudurlugu-teftis-kurulu-baskanligi-mufettis-yardimciligi-giris-sinavi-duyurusu",
+    "positions": "Mühendis, Müfettiş Yardımcısı",
+    "start": null,
+    "title": "Karayolları Genel Müdürlüğü Teftiş Kurulu Başkanlığı Müfettiş Yardımcılığı Giriş Sınavı Duyurusu 07 Aralık 2026"
+   },
+   "last_seen": "2026-12-07",
+   "site": "uab",
+   "status": "notified",
+   "title": "Karayolları Genel Müdürlüğü Teftiş Kurulu Başkanlığı Müfettiş Yardımcılığı Giriş Sınavı Duyurusu 07 Aralık 2026",
+   "url": "https://www.uab.gov.tr/duyurular/karayollari-genel-mudurlugu-teftis-kurulu-baskanligi-mufettis-yardimciligi-giris-sinavi-duyurusu"
+  },
   "uab:a62f1e376674d21a": {
    "first_seen": "2026-12-07T06:18:39+03:00",
    "last_seen": "2026-12-07",
@@ -9960,6 +11052,26 @@
    "title": "05 Kasım 2026 Perşembe ANTALYA İLİ AKSEKİ BELEDİYE BAŞKANLIĞINA İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI...",
    "url": "https://yerelyonetimler.csb.gov.tr/antalya-ili-akseki-belediye-baskanligina-ilk-defa-atanmak-uzere-memur-alim-ilani-duyuru-478744"
   },
+  "yerelyonetimler:38b304bc06d7a86e": {
+   "first_seen": "2026-12-07T22:27:20+03:00",
+   "info": {
+    "cities": [
+     "Niğde"
+    ],
+    "education": "",
+    "end": null,
+    "institution": "Aralık 2026 Pazartesi NİĞDE İLİ BOZKÖY BELEDİYE BAŞKANLIĞI",
+    "link": "https://yerelyonetimler.csb.gov.tr/nigde-ili-bozkoy-belediye-baskanligina-ilk-defa-atanmak-uzere-zabita-memuru-alim-ilani-duyuru-479597",
+    "positions": "Zabıta Memuru",
+    "start": null,
+    "title": "07 Aralık 2026 Pazartesi NİĞDE İLİ BOZKÖY BELEDİYE BAŞKANLIĞINA İLK DEFA ATANMAK ÜZERE ZABITA MEMURU ALIM İLANI..."
+   },
+   "last_seen": "2026-12-07",
+   "site": "yerelyonetimler",
+   "status": "notified",
+   "title": "07 Aralık 2026 Pazartesi NİĞDE İLİ BOZKÖY BELEDİYE BAŞKANLIĞINA İLK DEFA ATANMAK ÜZERE ZABITA MEMURU ALIM İLANI...",
+   "url": "https://yerelyonetimler.csb.gov.tr/nigde-ili-bozkoy-belediye-baskanligina-ilk-defa-atanmak-uzere-zabita-memuru-alim-ilani-duyuru-479597"
+  },
   "yerelyonetimler:421a7d0679265672": {
    "first_seen": "2026-12-07T01:01:39+03:00",
    "info": {
@@ -10027,6 +11139,26 @@
    "status": "notified",
    "title": "04 Aralık 2026 Cuma ZEYTİNBURNU BELEDİYE BAŞKANLIĞINA İLK DEFA ATANMAK ÜZERE ZABITA MEMURU ALIM İLANI...",
    "url": "https://yerelyonetimler.csb.gov.tr/zeytinburnu-belediye-baskanligina-ilk-defa-atanmak-uzere-zabita-memuru-alim-ilani-duyuru-479522"
+  },
+  "yerelyonetimler:b4034bcf5279b210": {
+   "first_seen": "2026-12-07T22:27:23+03:00",
+   "info": {
+    "cities": [
+     "Kırşehir"
+    ],
+    "education": "",
+    "end": null,
+    "institution": "07 Aralık 2026 Pazartesi MUCUR BELEDİYE BAŞKANLIĞI",
+    "link": "https://yerelyonetimler.csb.gov.tr/mucur-belediye-baskanligina-ilk-defa-atanmak-uzere-memur-alimi-duzeltme-ilani-duyuru-479596",
+    "positions": "Memur",
+    "start": null,
+    "title": "07 Aralık 2026 Pazartesi MUCUR BELEDİYE BAŞKANLIĞINA İLK DEFA ATANMAK ÜZERE MEMUR ALIMI DÜZELTME İLANI..."
+   },
+   "last_seen": "2026-12-07",
+   "site": "yerelyonetimler",
+   "status": "notified",
+   "title": "07 Aralık 2026 Pazartesi MUCUR BELEDİYE BAŞKANLIĞINA İLK DEFA ATANMAK ÜZERE MEMUR ALIMI DÜZELTME İLANI...",
+   "url": "https://yerelyonetimler.csb.gov.tr/mucur-belediye-baskanligina-ilk-defa-atanmak-uzere-memur-alimi-duzeltme-ilani-duyuru-479596"
   },
   "yerelyonetimler:c0db3acb734a5bf5": {
    "first_seen": "2026-12-07T01:01:26+03:00",
