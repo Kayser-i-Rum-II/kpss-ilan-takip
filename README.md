@@ -86,3 +86,16 @@ Kariyer Kapısı, Kamu İlan ve Yerel Yönetimler yurt dışı IP'lerine içerik
 - Windows Görev Zamanlayıcı'da **"KPSS Ilan Takip"** görevi bunu her gün 10:00'da, pencere açmadan çalıştırır
   (yalnızca şarjdayken; o saatte bilgisayar kapalıysa açılınca çalışır).
 - GitHub Actions'taki otomatik zamanlama kapalıdır; iş akışı yalnızca elle (Run workflow) çalıştırılabilir.
+
+## Bakanlık siteleri ve aynı ilanı eleme
+- **13 bakanlığın personel/duyuru sayfası** da taranır (Aile, Çalışma, Çevre-Şehircilik, Dışişleri, Gençlik-Spor,
+  Hazine-Maliye, İçişleri, Kültür-Turizm, Millî Eğitim, Sağlık, Tarım-Orman, Ticaret, Ulaştırma). Adresler
+  `config.py` içinde `_ministry(...)` satırlarındadır. Bu sayfalardaki duyuruların çoğu alım ilanı değildir:
+  yalnızca alım ilanına benzeyen başlıklar alınır (`MINISTRY_TITLE`), sonuç / sözlü sınav / yer değiştirme gibi
+  duyurular elenir, son başvuru tarihi bulunamayan ve 45 günden eski duyurular süresi geçmiş sayılır.
+  İlk taramada Telegram'a mesaj gönderilmez.
+- Eklenmeyenler: Adalet, Enerji, Sanayi (duyuru sayfaları otomatik okunamadı), Millî Savunma (site cevap vermiyor).
+- **Aynı ilan birden fazla kaynakta çıkarsa** (kurum + son başvuru tarihi + eğitim düzeyi aynıysa) tek kart olarak
+  gösterilir ve Telegram'a bir kez bildirilir. Kalan kaynak sırası: Kariyer Kapısı → Kamu İlan → ilan.gov.tr →
+  Resmi Gazete → bakanlık siteleri → İŞKUR (`config.DEDUPE_PRIORITY`). Elenen kaynakların linkleri kartın altında
+  "N kaynakta yayınlandı" notuyla durur. Son başvuru tarihi bilinmeyen ilanlar eşleştirilmez.

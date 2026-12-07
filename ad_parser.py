@@ -325,7 +325,10 @@ KEYWORDS = [
 NEGATIVE_TITLE = re.compile(
     r"sonuç|mülakat|sözlü sınav|yazılı sınav (?:yer|giriş|sonuç)|aday listesi|başarı listesi|"
     r"kesin liste|asıl ve yedek|yedek liste|tebligat|iptal|ihale|satış ilanı|satılacak|kiraya|kiralama|"
-    r"görevde yükselme|unvan değişikliği|sınav giriş belgesi|itiraz"
+    r"görevde yükselme|unvan değişikliği|ünvan değişikliği|sınav giriş belgesi|itiraz|"
+    # bakanlık duyuru sayfalarında alım ilanının ardından gelen süreç duyuruları
+    r"sözlü|uygulamalı sınav|başvuru sonuç|yedek aday|hak kazanan|çağrılacak|evrak teslim|taban puan|"
+    r"yer değiştirme|yer değişikliği|nakil|sınav tarih|sınav yer|alım süreci"
 )
 ACADEMIC = re.compile(r"öğretim üyesi|öğretim elemanı|öğretim görevlisi|araştırma görevlisi|akademik personel")
 
@@ -348,6 +351,32 @@ def rg_kind(text: str) -> str:
     ):
         return "academic"
     return "ok"
+
+
+_INST_NOISE = re.compile(r"t\.?\s?c\.?\s|rektörlüğü|rektörlük|[^0-9a-zçğıöşü]+")
+_LEVELS = ("P3", "P93", "P94", "İlköğretim")
+
+
+def dedupe_key(institution: str, end_iso: str | None, education: str) -> str | None:
+    """Farklı kaynaklardaki aynı ilanı eşleştirmek için anahtar: kurum + son başvuru tarihi +
+    eğitim düzeyleri. Kurum ya da tarih bilinmiyorsa eşleştirme yapılmaz (None)."""
+    inst = _INST_NOISE.sub("", tr_lower(institution or "") + " ")
+    if not end_iso or len(inst) < 6:
+        return None
+    levels = ",".join(k for k in _LEVELS if k in (education or ""))
+    return f"{inst}|{end_iso}|{levels}"
+
+
+def newest_past_date(text: str):
+    """Metindeki bugünden önceki en yeni tarih (duyurunun yayın tarihi için yaklaşık ölçü)."""
+    t = today()
+    past = [x for tok in _tokens(tr_lower(text or "")) for x in (tok.d1, tok.d2) if x and x <= t]
+    return max(past) if past else None
+
+
+def has_future_date(text: str) -> bool:
+    t = today()
+    return any(x and x > t for tok in _tokens(tr_lower(text or "")) for x in (tok.d1, tok.d2))
 
 
 def is_academic(title: str) -> bool:

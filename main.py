@@ -21,8 +21,10 @@ import time
 
 import config
 import webpage
-from ad_parser import (NOT_SPECIFIED, AdDetails, analyze, has_keyword, is_academic, is_expired, one_line, rg_kind,
-                       title_rejected)
+from datetime import timedelta
+
+from ad_parser import (NOT_SPECIFIED, AdDetails, analyze, dedupe_key, has_future_date, has_keyword, is_academic,
+                       is_expired, newest_past_date, one_line, rg_kind, title_rejected, today)
 from notifier import TelegramNotifier, format_first_run, format_full, format_resmi_gazete
 from scraper import Browser, Candidate, scrape_resmi_gazete, scrape_site_list
 from storage import SeenStore
@@ -45,13 +47,13 @@ def setup_logging():
 
 
 def baseline(site_key: str, name: str, cands: list[Candidate], store: SeenStore, notifier: TelegramNotifier,
-             show_items: bool = True):
+             show_items: bool = True, quiet: bool = False):
     """İlk tarama: mevcut ilanlar kaydedilir, tek tek bildirilmez; tek bir özet mesajı gider."""
     for c in cands:
         store.add(c.id, site_key, c.title, c.url, "baseline")
     store.mark_initialized(site_key)
     log.info("[%s] İLK ÇALIŞTIRMA: %d mevcut ilan kaydedildi, tek tek bildirilmedi.", site_key, len(cands))
-    if config.FIRST_RUN_SUMMARY_ITEMS > 0:
+    if config.FIRST_RUN_SUMMARY_ITEMS > 0 and not quiet:
         active = [c for c in cands if not is_expired(c.deadline)] if show_items else []
         active.sort(key=lambda c: (c.deadline is None, c.deadline.toordinal() if c.deadline else 0))
         notifier.send(format_first_run(name, len(cands), active[: config.FIRST_RUN_SUMMARY_ITEMS]))
@@ -62,6 +64,18 @@ def pdf_filename(title: str) -> str:
     return one_line(name, 80).rstrip(" .…") + ".pdf"
 
 
+def find_duplicate(store: SeenStore, site_key: str, dkey: str | None) -> dict | None:
+    """Aynı ilan başka bir kaynaktan daha önce kaydedilmiş mi? (kurum + son tarih + eğitim düzeyi)"""
+    if not dkey:
+        return None
+    for rec in store.data["ads"].values():
+        info = rec.get("info")
+        if (info and rec.get("site") != site_key and rec.get("status") in ("notified", "baseline", "duplicate")
+                and dedupe_key(info.get("institution"), info.get("end"), info.get("education")) == dkey):
+            return rec
+    return None
+
+
 def _clean(value: str) -> str:
     return "" if not value or value == NOT_SPECIFIED else value
 
@@ -70,7 +84,7 @@ def ad_info(c: Candidate, d: AdDetails, link: str, title: str | None = None) -> 
     """Web sayfasında gösterilecek ayrıntılar (seen_ads.json içine yazılır)."""
     cities = [x.strip() for x in c.cities.split(",") if x.strip()] if c.cities else list(d.city_list)
     return {
-        "title": one_line(title or c.title, 300),
+        "title": one_line(re.sub(r"(?i)\s*duyuru detayı için tıklayın\W*$", "", title or c.title), 300),
         "institution": _clean(one_line(d.institution, 150)),
         "positions": _clean(d.positions),
         "education": _clean(d.education),
@@ -201,8 +215,21 @@ def evaluate_text(site: dict, c: Candidate, text: str, pdf: bytes | None = None)
         details.end = c.deadline
     if c.cities:
         details.cities = c.cities
+    if details.institution == NOT_SPECIFIED and site.get("default_institution"):
+        details.institution = site["default_institution"]
     if details.expired:
         return "expired", details, pdf
+    if site.get("stale_days") and details.end is None:
+        # Bakanlık duyuru sayfalarında eski duyurular aylarca listede kalır: son başvuru tarihi
+        # bulunamadıysa ve metindeki en yeni tarih çok eskiyse (ileri tarih de yoksa) süresi geçmiş say.
+        blob = f"{c.title}\n{c.context}\n{text}"
+        limit = today() - timedelta(days=site["stale_days"])
+        published = newest_past_date(c.title)  # başlıkta yayın tarihi varsa o belirleyicidir
+        if published and published < limit:
+            return "expired", details, pdf
+        newest = newest_past_date(blob)
+        if not published and newest and newest < limit and not has_future_date(blob):
+            return "expired", details, pdf
     # Akademik ilanlar (öğretim üyesi vb.) KPSS dışıdır: bildirilmez, web sayfasında ayrı tutulur
     academic = not config.INCLUDE_ACADEMIC and (c.academic or is_academic(c.title))
     return ("academic" if academic else "ok"), details, pdf
@@ -212,12 +239,19 @@ def process_site(br: Browser, site: dict, store: SeenStore, notifier: TelegramNo
     key = site["key"]
     link_of = lambda c: site.get("public_url") or c.url  # noqa: E731
     cands = scrape_site_list(br, site)
+    if not cands and site.get("title_regex"):
+        # Bakanlık duyuru sayfalarında o an açık alım ilanı olmaması normaldir. Kaynak yine de
+        # "takipte" sayılır ki ileride çıkan ilk ilan kaydedilip geçilmesin, bildirilsin.
+        log.info("[%s] şu an alım ilanı yok", key)
+        if not store.is_initialized(key):
+            store.mark_initialized(key)
+        return 0
     if not cands:
         log.warning("[%s] Hiç ilan linki bulunamadı — site yapısı değişmiş olabilir "
                     "(python main.py --debug --site %s ile kontrol edin).", key, key)
         return 0
     if not store.is_initialized(key):
-        baseline(key, site["name"], cands, store, notifier)
+        baseline(key, site["name"], cands, store, notifier, quiet=site.get("quiet_baseline", False))
         return 0
 
     for c in cands:
@@ -241,6 +275,13 @@ def process_site(br: Browser, site: dict, store: SeenStore, notifier: TelegramNo
             if status == "expired":
                 log.info("[%s] süresi geçmiş, atlandı: %s", key, c.title[:80])
             store.add(c.id, key, c.title, c.url, status)
+            continue
+
+        info = ad_info(c, details, link_of(c))
+        dup = find_duplicate(store, key, dedupe_key(info["institution"], info["end"], info["education"]))
+        if dup:  # aynı ilan başka kaynaktan zaten geldi: tekrar bildirme, sayfada tek kart olarak görünür
+            log.info("[%s] başka kaynakta var (%s), bildirilmedi: %s", key, dup.get("site"), c.title[:70])
+            store.add(c.id, key, c.title, c.url, "duplicate", info)
             continue
 
         attach = pdf if site.get("attach_pdf") else None

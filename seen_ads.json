@@ -1,5 +1,1475 @@
 {
  "ads": {
+  "aile:02a8fd22e946ef32": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "02 Aralık 2022 Aile ve Sosyal Hizmetler Bakanlığı Aile ve Sosyal Hizmetler Uzman Yardımcılığı Sözlü Sınavı Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/uzman_mulakat"
+  },
+  "aile:066269cfcbe8c825": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "06 Ocak 2025 Kömür ve Linyit Madenlerinin Yer Altı İşlerinde Meydana Gelen İş Kazası Sonucunda Hayatını Kaybeden Sigortalıların Yakınlarının Kamuda İstihdamına İlişkin Usul ve Esaslar Hakkında Yönetme",
+   "url": "https://www.aile.gov.tr/duyurular/komur-ve-linyit-madenlerinin"
+  },
+  "aile:177723ad73d5e2ec": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "20 Mayıs 2026 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden Yararlananların İstihdamına İlişkin Yerleştirme Sonuçları (20.05.2026)",
+   "url": "https://www.aile.gov.tr/duyurular/2828-sayili-kanun-kapsaminda-sosyal-hizmet-modellerinden-yararlananlarin-istihdamina-iliskin-yerlestirme-sonuclari-20-05-2026"
+  },
+  "aile:1bbebd1ae3bf5469": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "26 Haziran 2025 2025 Yılı Engelli, Eski Hükümlü/Terörle Mücadelede Malul Sayılmayacak Şekilde Yaralananların (TMY) Sürekli İşçi (Temizlik Görevlisi) Olarak İstihdam Edilmesine Yönelik Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/2025-yili-engelli-eski-hukumlu-terorle-mucadelede-malul-sayilmayacak-sekilde-yaralananlarin-tmy-surekli-isci-temizlik-gorevlisi-olarak-istihdam-edilmesine-yonelik-duyuru"
+  },
+  "aile:1cae861a979f7d1d": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "22 Nisan 2024 Sözleşmeli Bilişim Personeli Alım İlanı",
+   "url": "https://www.aile.gov.tr/duyurular/sozlesmeli-bilisim-personeli-alim-ilani"
+  },
+  "aile:2039ae837907da39": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "11 Nisan 2023 SOSYAL HİZMETLER KANUNU KAPSAMINDA İSTİHDAM EDİLECEKLER İÇİN 2023 YILI I.(MAYIS) DÖNEM TERCİH İŞLEMLERİ BAŞLIYOR",
+   "url": "https://www.aile.gov.tr/duyurular/sosyal-hizmetler-kanunu-kapsaminda-istihdam-edilecekler-icin-2023-yili-i-mayis-donem-tercih-islemleri-basliyor"
+  },
+  "aile:230f267e360c9097": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "03 Mayıs 2023 Müfettiş Yardımcılığı Giriş Sınavı Nihai Sonuçları",
+   "url": "https://www.aile.gov.tr/duyurular/mufettis-yardimciligi-giris-sinavi"
+  },
+  "aile:26f28f71e75649ee": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "25 Aralık 2023 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden Yararlananların İstihdamına İlişkin Yerleştirme Sonuçları",
+   "url": "https://www.aile.gov.tr/duyurular/2828-sayili-kanun-kapsaminda-sosyal-hizmet-modellerinden-yararlananlarin-istihdamina-iliskin-yerlestirme-sonuclari-6-1"
+  },
+  "aile:28308d33002f445b": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "27 Eylül 2023 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden Yararlananların İstihdamına İlişkin Yerleştirme Sonuçları",
+   "url": "https://www.aile.gov.tr/duyurular/2828-sayili-kanun-kapsaminda-sosyal-hizmet-modellerinden-yararlananlarin-istihdamina-iliskin-yerlestirme-sonuclari-6"
+  },
+  "aile:2aad1425720e9982": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "29 Eylül 2020 ASDEP Alımı Sözlü Sınav Kesin Sonuç ve Tercih Duyurusu ASDEP Alımı Sözlü Sınav Kesin Sonuç ve Tercih Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/asdep-alimi-sozlu-sinav-kesin-sonuc-ve-tercih-duyurusu"
+  },
+  "aile:2b6803a6d17af2b7": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "22 Mayıs 2024 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden Yararlananların İstihdamına İlişkin Yerleştirme Sonuçları",
+   "url": "https://www.aile.gov.tr/duyurular/2828-sayili-kanun-kapsaminda-sosyal-hizmet-modellerinden-yararlananlarin-istihdamina-iliskin-yerlestirme-sonuclari-22-05-2024"
+  },
+  "aile:2c88eb7b6c879e96": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "30 Kasım 2023 Sosyal Hizmetler Kanunu Kapsamında İstihdam Edilecekler İçin 2023 Yılı III. Dönem Tercih İşlemleri Başlıyor 2828 sayılı Sosyal Hizmetler Kanununun Ek 1 inci Maddesi kapsamında tanınan is",
+   "url": "https://www.aile.gov.tr/duyurular/sosyal-hizmetler-kanunu-kapsaminda-istihdam-edilecekler-icin-2023-yili-iii-donem-tercih-islemleri-basliyor"
+  },
+  "aile:2e2740214ad7d8e6": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "12 Ocak 2022 Aile ve Sosyal Hizmetler Bakanlığı Sözleşmeli Personel Alım İlanı Askerlik Şartı Kontrolüne İlişkin Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-sozlesmeli-personel-alim-ilani-askerlik-sarti-kontrolune-iliskin-duyuru"
+  },
+  "aile:2f4e883ee7d7ae33": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "07 Nisan 2025 Kömür ve Linyit Madenlerinin Yer Altı İşlerinde Meydana Gelen İş Kazası Sonucunda Hayatını Kaybeden Sigortalıların Yakınlarının Kamuda İstihdamına İlişkin Usul ve Esaslar Hakkında Yönetm",
+   "url": "https://www.aile.gov.tr/duyurular/komur-ve-linyit-madenlerinin-3"
+  },
+  "aile:304c9da5f86c5d85": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "06 Aralık 2023 Facility for Refugees in Turkey (FRIT II) Projesi Danışman Personel Alım İlanı",
+   "url": "https://www.aile.gov.tr/duyurular/facility-for-refugees-in-turkey-frit-ii-projesi-danisman-personel-alim-ilani"
+  },
+  "aile:360a31137658e779": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "08 Eylül 2025 SOSYAL HİZMETLER KANUNU KAPSAMINDA İSTİHDAM EDİLECEKLER İÇİN 2025 YILI II. DÖNEM TERCİH İŞLEMLERİ BAŞLIYOR 2828 sayılı Sosyal Hizmetler Kanununun Ek 1 inci Maddesi kapsamında tanınan ist",
+   "url": "https://www.aile.gov.tr/duyurular/sosyal-hizmetler-kanunu-kapsaminda-istihdam-edilecekler-icin-2025-yili-ii-donem-tercih-islemleri-basliyor2"
+  },
+  "aile:37eccc5fe192c059": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "05 Aralık 2019 Çalışma İzin/Kimlik Belgesi, Özel Zarf ve Broşür Baskı İşi Hizmet Alımı",
+   "url": "https://www.aile.gov.tr/duyurular/05122019_01_nolu_duyuru"
+  },
+  "aile:3c45aedec6677fd8": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "15 Aralık 2025 AİLE VE SOSYAL HİZMETLER BAKANLIĞI 3.000 SÖZLEŞMELİ PERSONEL ALIM İLANI",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-3-000-sozlesmeli-personel-alim-ilani"
+  },
+  "aile:3e9df599cca9f7d2": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "19 Kasım 2024 Aile ve Sosyal Hizmetler Bakanlığı 2024 Yılı 2.390 Sözleşmeli Personel Alımı Kapsamında Yerleşen Adaylardan İstenilen Belgelere İlişkin Duyuru Bakanlığımızca gerçekleştirilen 2.390 sözle",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-2024-yili-2-390-sozlesmeli-personel-alimi-kapsaminda-yerlesen-adaylardan-istenilen-belgelere-iliskin-duyuru"
+  },
+  "aile:3f7468eca031cfb1": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "05 Kasım 2024 Aile ve Sosyal Hizmetler Bakanlığı Müfettiş Yardımcılığı Giriş Sınavı (2023/1) Sonuçları ile İlgili Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-mufettis-yardimciligi-giris-sinavi-2023-1-sonuclari-ile-ilgili-duyuru"
+  },
+  "aile:3f7d7327f234395d": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "26 Nisan 2019 Aile, Çalışma ve Sosyal Hizmetler Bakanlığı Görevde Yükselme ve Unvan Değişikliği Sınavı Sözlü Sınav Duyurusu Aile, Çalışma ve Sosyal Hizmetler Bakanlığı Görevde Yükselme ve Unvan Değişi",
+   "url": "https://www.aile.gov.tr/duyurular/26042019_01_nolu_duyuru"
+  },
+  "aile:42225a242179436c": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "30 Nisan 2026 SOSYAL HİZMETLER KANUNU KAPSAMINDA İSTİHDAM EDİLECEKLER İÇİN 2026 YILI I. DÖNEM TERCİH İŞLEMLERİ BAŞLIYOR",
+   "url": "https://www.aile.gov.tr/duyurular/sosyal-hizmetler-kanunu-kapsaminda-istihdam-edilecekler-icin-2026-yili-i-donem-tercih-islemleri-basliyor"
+  },
+  "aile:45bc8c22383ffa17": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "24 Aralık 2019 SGK Denetmen Yardımcısı ve İŞKUR İstihdam Uzman Yardımcısı Sınav Sonuçları Açıklandı Aile, Çalışma ve Sosyal Hizmetler Bakanlığı bünyesinde görev yapacak 400 SGK Denetmen Yardımcısı ve ",
+   "url": "https://www.aile.gov.tr/duyurular/sgk-denetmen-yardimcisi-ve-iskur-istihdam-uzman-yardimcisi-sinav-sonuclari-aciklandi"
+  },
+  "aile:479d9b173d71f1a6": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "15 Ekim 2024 AİLE VE SOSYAL HİZMETLER BAKANLIĞI 2390 SÖZLEŞMELİ PERSONEL ALIM İLANI",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-2390-sozlesmeli-personel-alim-ilani"
+  },
+  "aile:47c722e2f86a9d64": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "28 Kasım 2024 SOSYAL HİZMETLER KANUNU KAPSAMINDA İSTİHDAM EDİLECEKLER İÇİN 2024 YILI III. DÖNEM TERCİH İŞLEMLERİ",
+   "url": "https://www.aile.gov.tr/duyurular/sosyal-hizmetler-kanunu-kapsaminda-istihdam-edilecekler-icin-2024-yili-iii-donem-tercih-islemleri"
+  },
+  "aile:481015e6d26814d9": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "08 Mayıs 2023 Aile ve Sosyal Hizmetler Bakanlığı (2431) Sözleşmeli Personel Alımı Başvuru Süresinin Uzatılması Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/2431_sure_uzatimi"
+  },
+  "aile:4e531d77917b05ca": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "02 Haziran 2023 AİLE VE SOSYAL HİZMETLER BAKANLIĞI 2431 SÖZLEŞMELİ PERSONEL ALIM SONUÇ DUYURUSU",
+   "url": "https://www.aile.gov.tr/duyurular/2431_sonuc"
+  },
+  "aile:4ebf07365d4fc0ee": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "17 Mayıs 2022 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden Yararlananların İstihdamına İlişkin Yerleştirme Sonuçları",
+   "url": "https://www.aile.gov.tr/duyurular/2828-sayili-kanun-kapsaminda-sosyal-hizmet-modellerinden-yararlananlarin-istihdamina-iliskin-yerlestirme-sonuclari-2"
+  },
+  "aile:504d08411b303131": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "14 Eylül 2026 SOSYAL HİZMETLER KANUNU KAPSAMINDA İSTİHDAM EDİLECEKLER İÇİN 2026 YILI EYLÜL DÖNEMİ TERCİH İŞLEMLERİ BAŞLIYOR SOSYAL HİZMETLER KANUNU KAPSAMINDA İSTİHDAM EDİLECEKLER İÇİN 2026 YILI EYLÜL",
+   "url": "https://www.aile.gov.tr/duyurular/sosyal-hizmetler-kanunu-kapsaminda-istihdam-edilecekler-icin-2026-yili-eylul-donemi-tercih-islemleri-basliyor"
+  },
+  "aile:50db36779194ec52": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "24 Nisan 2023 Aile ve Sosyal Hizmetler Bakanlığı Müfettiş Yardımcılığı Giriş Sınavı Sonuç Listeleri",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-mufettis-yardimciligi-giris-sinavi-sonuc-listeleri-1"
+  },
+  "aile:51208aba803dac1c": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "26 Aralık 2022 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden Yararlananların İstihdamına İlişkin Yerleştirme Sonuçları",
+   "url": "https://www.aile.gov.tr/duyurular/2828-sayili-kanun-kapsaminda-sosyal-hizmet-modellerinden-yararlananlarin-istihdamina-iliskin-yerlestirme-sonuclari-4"
+  },
+  "aile:576858e15db4b26e": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "09 Kasım 2023 Aile ve Sosyal Hizmetler Bakanlığı 2431 Sözleşmeli Personel Alımını Yedek Olarak Kazananlar İçin Tercih Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/2431-sozlesmeli-personel-yedek-yerlestirme"
+  },
+  "aile:578c9ca617d40366": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "25 Haziran 2025 2025 Yılı Engelli, Eski Hükümlü/Terörle Mücadelede Malul Sayılmayacak Şekilde Yaralananların (TMY) Sürekli İşçi (Temizlik Görevlisi) Olarak İstihdam Edilmesine Yönelik Sözlü Sınava Gir",
+   "url": "https://www.aile.gov.tr/duyurular/2025-yili-engelli-eski-hukumlu-terorle-mucadelede-malul-sayilmayacak-sekilde-yaralananlarin"
+  },
+  "aile:5a855ecd68c65505": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "05 Aralık 2022 SOSYAL HİZMETLER KANUNU KAPSAMINDA İSTİHDAM EDİLECEKLER İÇİN 2022 YILI III.(ARALIK) DÖNEM TERCİH İŞLEMLERİ BAŞLIYOR",
+   "url": "https://www.aile.gov.tr/duyurular/sosyal-hizmetler-kanunu-kapsaminda-istihdam-edilecekler-icin-tercih-islemleri"
+  },
+  "aile:5c9934e1f8e26cb9": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "25 Ağustos 2025 Aile ve Sosyal Hizmetler Bakanlığı Görevde Yükselme ve Ünvan Değişikliği Sözlü Sınav Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sozlu-sinav-duyurusu"
+  },
+  "aile:5ca5c15873c3071a": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "03 Şubat 2025 AİLE VE SOSYAL HİZMETLER BAKANLIĞI AİLE VE SOSYAL HİZMETLER UZMAN YARDIMCILIĞI SÖZLÜ SINAVI DUYURUSU Ankara-Türkiye",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-aile-ve-sosyal-hizmetler-uzman-yardimciligi-sozlu-sinavi-duyurusu-1"
+  },
+  "aile:60179f77281b0a75": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "27 Aralık 2021 Aile ve Sosyal Hizmetler Bakanlığı Müfettiş Yardımcılığı Giriş Sınavı Aile ve Sosyal Hizmetler Bakanlığı Müfettiş Yardımcılığı Giriş Sınavı",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-mufettis-yardimciligi-giris-sinavi"
+  },
+  "aile:61ce0dff60c1d3b7": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "30 Aralık 2021 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden Yararlananların İstihdamına İlişkin Yerleştirme Sonuçları",
+   "url": "https://www.aile.gov.tr/duyurular/2828-sayili-kanun-kapsaminda-sosyal-hizmet-modellerinden-yararlananlarin-istihdamina-iliskin-yerlestirme-sonuclari-30-12-2021"
+  },
+  "aile:663c4220071a1cae": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "28 Nisan 2025 AİLE VE SOSYAL HİZMETLER BAKANLIĞI GÖREVDE YÜKSELME VE ÜNVAN DEĞİŞİKLİĞİ SINAV DUYURUSU",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinav-duyurusu-1"
+  },
+  "aile:668ba0e82273e3a2": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "07 Mayıs 2026 AİLE VE SOSYAL HİZMETLER BAKANLIĞI 680 SÖZLEŞMELİ PERSONEL ALIM İLANI",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-680-sozlesmeli-personel-alim-ilani"
+  },
+  "aile:66e26c4410b07f31": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "12 Haziran 2025 AİLE VE SOSYAL HİZMETLER BAKANLIĞI GÖREVDE YÜKSELME VE ÜNVAN DEĞİŞİKLİĞİ YAZILI SINAV DUYURUSU AİLE VE SOSYAL HİZMETLER BAKANLIĞI GÖREVDE YÜKSELME VE ÜNVAN DEĞİŞİKLİĞİ YAZILI SINAV DUY",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-yazili-sinav-duyurusu"
+  },
+  "aile:6761f56b673d96df": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "25 Nisan 2019 Bakan Selçuk: “Uzman Klinik Psikoloğumuz 24 Saat Çocuğumuzun ve Ailemizin Yanında Kalacak” Bakan Selçuk: “Uzman Klinik Psikoloğumuz 24 Saat Çocuğumuzun ve Ailemizin Yanında Kalacak”",
+   "url": "https://www.aile.gov.tr/duyurular/25042019_01_nolu_duyuru"
+  },
+  "aile:68c6659e438f75e4": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "07 Şubat 2022 Müfettiş Yardımcılığı Giriş Sınavı İle İlgili Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/mufettis-yardimciligi-giris-sinavi-ile-ilgili-duyuru"
+  },
+  "aile:690062e364d5aa71": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "22 Mayıs 2026 AİLE VE SOSYAL HİZMETLER BAKANLIĞI 24 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIMI BAŞVURU SONUÇLARI İLE UYGULAMALI VE SÖZLÜ SINAV DUYURUSU",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-24-sozlesmeli-bilisim-personeli-alimi-basvuru-sonuclari-ile-uygulamali-ve-sozlu-sinav-duyurusu"
+  },
+  "aile:6a5b37b1ab026eb8": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "21 Eylül 2022 AİLE VE SOSYAL HİZMETLER BAKANLIĞI SÖZLEŞMELİ İŞARET DİLİ TERCÜMANI ALIM İLANI",
+   "url": "https://www.aile.gov.tr/duyurular/sozlesmeli_isaret_dili_alimi2"
+  },
+  "aile:6e43db4be2ee7ab1": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "26 Nisan 2024 SOSYAL HİZMETLER KANUNU KAPSAMINDA İSTİHDAM EDİLECEKLER İÇİN 2024 YILI I. DÖNEM TERCİH İŞLEMLERİ BAŞLIYOR",
+   "url": "https://www.aile.gov.tr/duyurular/sosyal-hizmetler-kanunu-kapsaminda-istihdam-edilecekler-icin-2024-yili-i-donem-tercih-islemleri-basliyor"
+  },
+  "aile:6f9e25b1e31e38a4": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "02 Aralık 2022 AİLE VE SOSYAL HİZMETLER BAKANLIĞI SÖZLEŞMELİ PERSONEL ALIM İLANI",
+   "url": "https://www.aile.gov.tr/duyurular/145_sozlesmeli"
+  },
+  "aile:6fcf8052bfe739db": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "08 Mart 2019 Aile, Çalışma ve Sosyal Hizmetler Bakanlığı Sözleşmeli Avukat Alımı Sözlü Sınavına Katılacak Adaylara İlişkin Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/08032019-01-duyuru"
+  },
+  "aile:72b7ea93201fb9c9": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "01 Şubat 2023 Aile ve Sosyal Hizmetler Bakanlığı 4175 Sözleşmeli Personel Alımı Sözlü Sınavını Yedek Olarak Kazananlar İçin 2.Yerleştirme Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-4175-sozlesmeli-personel-alimi-sozlu-sinavini-yedek-olarak-kazananlar-icin-2-yerlestirme-duyurusu"
+  },
+  "aile:7356429cfb37793e": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "14 Eylül 2020 Sosyal Hizmetler Kanunu Kapsamında İstihdam Edilecekler İçin 2020 Eylül Tercih Klavuzu",
+   "url": "https://www.aile.gov.tr/duyurular/09_14_2020_1_nolu_duyuru"
+  },
+  "aile:7535ce270fcd3a01": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "15 Ekim 2021 Sosyal Hizmetler Kanunu kapsamında istihdam edilecekler için 2021 yılı 2. dönem tercih işlemleri başlıyor. 2828 sayılı Sosyal Hizmetler Kanununun Ek 1 inci Maddesi kapsamında tanınan isti",
+   "url": "https://www.aile.gov.tr/duyurular/sosyal-hizmetler-kanunu-kapsaminda-istihdam-edilecekler-icin-2021-yili-2-donem-tercih-islemleri-basliyor"
+  },
+  "aile:758ea262d6e63848": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "07 Haziran 2024 Aile ve Sosyal Hizmetler Bakanlığı Sözleşmeli Bilişim Personeli Sözlü Sınav Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/sozlesmeli-bilisim-personeli-alimi-mulakata-davet"
+  },
+  "aile:76ac6889bd9120ba": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "16 Ocak 2026 Aile ve Sosyal Hizmetler Bakanlığı 3.000 Sözleşmeli Personel Alımı Kapsamında Yerleşen Adaylardan İstenilen Belgelere İlişkin Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-3-000-sozlesmeli-personel-alimi-kapsaminda-yerlesen-adaylardan-istenilen-belgelere-iliskin-duyuru"
+  },
+  "aile:77b2ddb079a9c213": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "11 Aralık 2021 Sosyal Hizmetler Kanunu Kapsamında İstihdam Edilecekler için 2021 Yılı III. Dönem Tercih İşlemleri Başlıyor 2828 sayılı Sosyal Hizmetler Kanununun Ek 1 inci Maddesi kapsamında tanınan i",
+   "url": "https://www.aile.gov.tr/duyurular/sosyal-hizmetler-kanunu-kapsaminda-istihdam-edilecekler-icin-2021-yili-iii-donem-tercih-islemleri-basliyor"
+  },
+  "aile:77f8f6076ed431a3": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "31 Mayıs 2021 Sosyal Hizmetler Kanunu Kapsamında İstihdam Edilecekler İçin 2021 Mayıs Dönemi Tercih İşlemleri Başladı Ankara, Türkiye",
+   "url": "https://www.aile.gov.tr/duyurular/sosyal-hizmetler-kanunu-kapsaminda-istihdam-edilecekler-icin-2021-mayis-donemi-tercih-islemleri-basladi-2"
+  },
+  "aile:7924309a14053035": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "03 Mayıs 2023 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden Yararlananların İstihdamına İlişkin Yerleştirme Sonuçları",
+   "url": "https://www.aile.gov.tr/duyurular/2828-sayili-kanun-kapsaminda-sosyal-hizmet-modellerinden-yararlananlarin-istihdamina-iliskin-yerlestirme-sonuclari-5"
+  },
+  "aile:79498e8911409187": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "19 Eylül 2019 T.C. Aile, Çalışma ve Sosyal Hizmetler Bakanlığı Sözleşmeli Avukat Alımı Sözlü Sınav Sonuç ve Tercih Duyurusu T.C. Aile, Çalışma ve Sosyal Hizmetler Bakanlığı Sözleşmeli Avukat Alımı Söz",
+   "url": "https://www.aile.gov.tr/duyurular/sozlesmeli-avukat-alimi-sozlu-sinav-sonuc-ve-tercih-duyurusu"
+  },
+  "aile:7e5f3aecd52ec040": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "25 Nisan 2025 Sosyal Hizmetler Kanunu Kapsamında İstihdam Edilecekler için 2025 Yılı 1. Dönem Tercih İşlemleri Başlıyor",
+   "url": "https://www.aile.gov.tr/duyurular/sosyal-hizmetler-kanunu-kapsaminda-istihdam-edilecekler-icin-2025-yili-1-donem-tercih-islemleri-basliyor"
+  },
+  "aile:7ff8ae2b719e34b7": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "07 Ekim 2026 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden Yararlananların İstihdamına İlişkin Yerleştirme Sonuçları (7.10.2026)",
+   "url": "https://www.aile.gov.tr/duyurular/2828-sayili-kanun-kapsaminda-sosyal-hizmet-modellerinden-yararlananlarin-istihdamina-iliskin-yerlestirme-sonuclari-7-10-2026"
+  },
+  "aile:82670ec1b2ce92ce": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "04 Kasım 2022 Aile ve Sosyal Hizmetler Bakanlığı Sözleşmeli İşaret Dili Tercümanı Mesleki Uygulama Sınav Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/isaret_dili_sinav_duyurusu"
+  },
+  "aile:83341ac66cc9bfd3": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "24 Aralık 2024 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden Yararlananların İstihdamına İlişkin Yerleştirme Sonuçları (24.12.2024)",
+   "url": "https://www.aile.gov.tr/duyurular/2828-sayili-kanun-kapsaminda-sosyal-hizmet-modellerinden-yararlananlarin-istihdamina-iliskin-yerlestirme-sonuclari-24-12-2024"
+  },
+  "aile:8389e71b173eaf46": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "23 Şubat 2024 Kömür ve Linyit Madenlerinin Yer Altı İşlerinde Meydana Gelen İş Kazası Sonucunda Hayatını Kaybeden Sigortalıların Yakınlarının Kamuda İstihdamına İlişkin Usul ve Esaslar Hakkında Yönetm",
+   "url": "https://www.aile.gov.tr/duyurular/istenilen_belgelere_iliskin_duyuru"
+  },
+  "aile:879871c26f9394af": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "02 Ekim 2025 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden Yararlananların İstihdamına İlişkin Yerleştirme Sonuçları (02.10.2025) 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden Ya",
+   "url": "https://www.aile.gov.tr/duyurular/2828-sayili-kanun-kapsaminda-sosyal-hizmet-modellerinden-yararlananlarin-istihdamina-iliskin-yerlestirme-sonuclari-02-10-2025"
+  },
+  "aile:88c56695f622a709": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "14 Ekim 2022 Aile ve Sosyal Hizmetler Bakanlığı Sözleşmeli Bilişim Personeli Alım İlanı",
+   "url": "https://www.aile.gov.tr/duyurular/sozlesmeli_bilisim_alimi"
+  },
+  "aile:88c75ca6bd692e79": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "13 Haziran 2025 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden Yararlananların İstihdamına İlişkin Yerleştirme Sonuçları (13.06.2025)",
+   "url": "https://www.aile.gov.tr/duyurular/2828-sayili-kanun-kapsaminda-sosyal-hizmet-modellerinden-yararlananlarin-istihdamina-iliskin-yerlestirme-sonuclari-13-06-2025"
+  },
+  "aile:899000dcb48407b8": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "17 Nisan 2025 Aile ve Sosyal Hizmetler Uzman Yardımcılığı Giriş Sınavı Sonuçlarına Göre Atanmaya Hak Kazanan Adaylara İlişkin Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-uzman-yardimciligi-giris-sinavi-sonuclarina-gore-atanmaya-hak-kazanan-adaylara-iliskin-duyuru"
+  },
+  "aile:8ab2385dfc410187": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "30 Aralık 2025 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden Yararlananların İstihdamına İlişkin Yerleştirme Sonuçları (30.12.2025) 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden ",
+   "url": "https://www.aile.gov.tr/duyurular/2828-sayili-kanun-kapsaminda-sosyal-hizmet-modellerinden-yararlananlarin-istihdamina-iliskin-yerlestirme-sonuclari-30-12-2025"
+  },
+  "aile:8b841175087510e6": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "01 Aralık 2022 Aile ve Sosyal Hizmetler Bakanlığı Görevde Yükselme ve Unvan Değişikliği Sözlü Sınav Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/gyud-sozlu-sinav-duyurusu"
+  },
+  "aile:8e8464369b88dae7": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "13 Aralık 2022 Müfettiş Yardımcılığı Giriş Sınavına Katılmaya Hak Kazanan Adaylarla İlgili Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/mufettis-yardimciligi-giris-sinavina-katilmaya-hak-kazanan-adaylarla-ilgili-duyuru-1"
+  },
+  "aile:93247db697745246": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "09 Eylül 2019 Aile, Çalışma ve Sosyal Hizmetler Bakanlığı Sözleşmeli Bilişim Personeli Giriş Sınavı İlanı Aile, Çalışma ve Sosyal Hizmetler Bakanlığı Sözleşmeli Bilişim Personeli Giriş Sınavı İlanı",
+   "url": "https://www.aile.gov.tr/duyurular/09092019_01_nolu-sozlesmelibilisimpersoneli_sinav_duyurusu"
+  },
+  "aile:99f192a5b34d7302": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "12 Kasım 2024 Aile ve Sosyal Hizmetler Bakanlığı Müfettiş Yardımcılığı Giriş Sınavı Nihai Sonuçları ile İlgili Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-mufettis-yardimciligi-giris-sinavi-nihai-sonuclari-ile-ilgili-duyuru"
+  },
+  "aile:9a646b03be2e8981": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "26 Ocak 2022 Müfettiş Yardımcılığı Giriş Sınavına Katılmaya Hak Kazanan Adaylarla İlgili Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/mufettis-yardimciligi-giris-sinavina-katilmaya-hak-kazanan-adaylarla-ilgili-duyuru"
+  },
+  "aile:9b5c0cc53a099057": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "03 Eylül 2024 Sosyal Hizmetler Kanunu Kapsamında İstihdam Edilecekler İçin 2024 Yılı II. Dönem Tercih İşlemleri Başlıyor",
+   "url": "https://www.aile.gov.tr/duyurular/sosyal-hizmetler-kanunu-kapsaminda-istihdam-edilecekler-icin-2024-yili-ii-donem-tercih-islemleri-basliyor"
+  },
+  "aile:9d92ed1221e1298d": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "29 Ocak 2019 Sözleşmeli Avukat Alım Duyurusu Ankara, Türkiye",
+   "url": "https://www.aile.gov.tr/duyurular/29012019-01-nolu-duyuru"
+  },
+  "aile:9e76afc005203c63": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "20 Mayıs 2022 Aile ve Sosyal Hizmetler Bakanlığı Sözleşmeli Personel Alımı Tercih Duyurusu Aile ve Sosyal Hizmetler Bakanlığı Sözleşmeli Personel Alımı Tercih Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-sozlesmeli-personel-alimi-tercih-duyurusu"
+  },
+  "aile:a3e4c76858660235": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "10 Şubat 2020 İş Sağlığı ve Güvenliği Genel Müdürlüğü Sözleşmeli Personel Seçme Sınavı İlanı Ankara, Türkiye",
+   "url": "https://www.aile.gov.tr/duyurular/is-sagligi-ve-guvenligi-genel-mudurlugu-sozlesmeli-personel-secme-sinavi-ilani"
+  },
+  "aile:a54e43f5624b5a5f": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "01 Haziran 2026 AİLE VE SOSYAL HİZMETLER BAKANLIĞI 680 SÖZLEŞMELİ PERSONEL ALIM SONUÇ DUYURUSU",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-680-sozlesmeli-personel-alim-sonuc-duyurusu"
+  },
+  "aile:a9b170369fa41379": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "23 Kasım 2022 AİLE VE SOSYAL HİZMETLER BAKANLIĞI SÖZLEŞMELİ BİLİŞİM PERSONELİ SÖZLÜ SINAV DUYURUSU",
+   "url": "https://www.aile.gov.tr/duyurular/bilisim_sozlu_sinav2"
+  },
+  "aile:a9e4357e9f057b26": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "11 Nisan 2022 SOSYAL HİZMETLER KANUNU KAPSAMINDA İSTİHDAM EDİLECEKLER İÇİN 2022 YILI I. DÖNEM TERCİH İŞLEMLERİ BAŞLIYOR",
+   "url": "https://www.aile.gov.tr/duyurular/sosyal-hizmetler-kanunu-kapsaminda-istihdam-edilecekler-icin-2022-yili-i-donem-tercih-islemleri-basliyor"
+  },
+  "aile:b137a6e383034b61": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "21 Eylül 2020 ASDEP Alımı Sözlü Sınavı Sonuç Duyurusu ASDEP Alımı Sözlü Sınavı Sonuç Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/21092020_01_nolu_duyuru"
+  },
+  "aile:b24af7d0f5a80710": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "03 Kasım 2022 Aile ve Sosyal Hizmetler Bakanlığı Uzman Yardımcısı Alım İlanı",
+   "url": "https://www.aile.gov.tr/duyurular/uzman_yardimcisi_alimi"
+  },
+  "aile:b4947dc084bb8151": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "25 Şubat 2022 Aile ve Sosyal Hizmetler Bakanlığı Sözleşmeli Personel Sözlü Sınav Duyurusu Aile ve Sosyal Hizmetler Bakanlığı Sözleşmeli Personel Sözlü Sınav Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-sozlesmeli-personel-sozlu-sinav-duyurusu"
+  },
+  "aile:b56a042dc3ce7c1d": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "16 Haziran 2021 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden Yararlananların İstihdamına İlişkin Yerleştirme Sonuçları Ankara, Turkey",
+   "url": "https://www.aile.gov.tr/duyurular/2828-sayili-kanun-kapsaminda-sosyal-hizmet-modellerinden-yararlananlarin-istihdamina-iliskin-yerlestirme-sonuclari"
+  },
+  "aile:b84fba6ff040e387": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "20 Şubat 2024 Aile ve Sosyal Hizmetler Bakanlığı 8000 Sözleşmeli Personel Alım İlanı",
+   "url": "https://www.aile.gov.tr/duyurular/8000-sozlesmeli-personel-alim-ilani"
+  },
+  "aile:ba57e3fc8d700fc1": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "12 Nisan 2018 375 SAYILI KHK'NIN GEÇİCİ 24. MADDESİ UYARINCA İŞÇİ STATÜSÜNE GEÇİRİLEN İŞÇİLERİN ÜCRET İLE DİĞER MALİ VE SOSYAL HAKLARININ BELİRLENMESİNDE ESAS ALINACAK TOPLU İŞ SÖZLEŞMESİ HÜKÜMLERİ",
+   "url": "https://www.aile.gov.tr/duyurular/0185"
+  },
+  "aile:bb58171253faa973": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "23 Şubat 2024 Müfettiş Yardımcılığı Giriş Sınavına Katılmaya Hak Kazanan Adaylarla İlgili Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/mufettis-yardimciligi-giris-sinavina-katilmaya-hak-kazanan-adaylarla-ilgili-duyuru-2"
+  },
+  "aile:c128f4c85f8c2746": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "15 Ocak 2026 Aile ve Sosyal Hizmetler Bakanlığı 3.000 Sözleşmeli Personel Alımı Tavan ve Taban Puanları Hakkında Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-3-000-sozlesmeli-personel-alimi-tavan-ve-taban-puanlari-hakkinda-duyuru"
+  },
+  "aile:c4ddf1210c839a3b": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "07 Nisan 2024 Aile ve Sosyal Hizmetler Bakanlığı 2024 Yılı 8.000 Sözleşmeli Personel Alımı Kapsamında Asil Sıradan Yerleşen Adaylardan İstenilen Belgelere İlişkin Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/2024-1-alim-sonuclarinin-aciklanmasi"
+  },
+  "aile:c66df6c257e15707": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "04 Eylül 2024 Aile ve Sosyal Hizmetler Bakanlığı Sözleşmeli Bilişim Personeli Alımı Sonuç Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-sozlesmeli-bilisim-personeli-alimi-sonuc-duyurusu"
+  },
+  "aile:c78f58ceb531c88f": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "06 Mayıs 2022 Sözleşmeli Personel Alımı Sözlü Sınavı Sonuç Duyurusu Sözleşmeli Personel Alımı Sözlü Sınavı Sonuç Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/sozlesmeli-personel-alimi-sozlu-sinavi-sonuc-duyurusu"
+  },
+  "aile:c8dd5d528c919f1d": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "26 Nisan 2023 AİLE VE SOSYAL HİZMETLER BAKANLIĞI 2431 SÖZLEŞMELİ PERSONEL ALIM İLANI",
+   "url": "https://www.aile.gov.tr/duyurular/2431_sp_alimi"
+  },
+  "aile:ca2a35e5c34df4b0": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "02 Haziran 2026 AİLE VE SOSYAL HİZMETLER BAKANLIĞI 680 SÖZLEŞMELİ PERSONEL ALIMI TAVAN VE TABAN PUANLARI HAKKINDA DUYURU",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-680-sozlesmeli-personel-alimi-tavan-ve-taban-puanlari-hakkinda-duyuru"
+  },
+  "aile:ca5db31d9f593ae6": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "27 Eylül 2022 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden Yararlananların İstihdamına İlişkin Yerleştirme Sonuçları",
+   "url": "https://www.aile.gov.tr/duyurular/2828-sayili-kanun-kapsaminda-sosyal-hizmet-modellerinden-yararlananlarin-istihdamina-iliskin-yerlestirme-sonuclari-3"
+  },
+  "aile:caa5c3b86c5f13fd": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "21 Ekim 2022 Aile ve Sosyal Hizmetler Bakanlığı (4175) Sözleşmeli Personel Alımı Sözlü Sınavını Yedek Olarak Kazanlar İçin Yerleştirme Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/yedek_yerlestirme_duyurusu"
+  },
+  "aile:cc80d037012dbbf5": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "03 Haziran 2022 Aile ve Sosyal Hizmetler Bakanlığı Müfettiş Yardımcılığı Giriş Sınavı Sonuç Listeleri",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-mufettis-yardimciligi-giris-sinavi-sonuc-listeleri"
+  },
+  "aile:cd281bff78883b93": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "09 Ocak 2023 AİLE VE SOSYAL HİZMETLER BAKANLIĞI SÖZLEŞMELİ PERSONEL ALIM SONUÇ DUYURUSU(145)",
+   "url": "https://www.aile.gov.tr/duyurular/145_sozlesmeli_sonuc"
+  },
+  "aile:ce669e7b9474aa0b": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "08 Aralık 2022 Aile ve Sosyal Hizmetler Bakanlığı Aile ve Sosyal Hizmetler Uzman Yardımcılığı Sözlü Sınavı Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-aile-ve-sosyal-hizmetler-uzman-yardimciligi-sozlu-sinavi-duyurusu"
+  },
+  "aile:d06896607ec73054": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "04 Mart 2022 Aile ve Sosyal Hizmetler Bakanlığı Sözleşmeli Personel Alım İlanı Aile ve Sosyal Hizmetler Bakanlığı Sözleşmeli Personel Alım İlanı",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-sozlesmeli-personel-alim-ilani"
+  },
+  "aile:d713b7e8dfdf0bba": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "28 Şubat 2025 Kömür ve Linyit Madenlerinin Yer Altı İşlerinde Meydana Gelen İş Kazası Sonucunda Hayatını Kaybeden Sigortalıların Yakınlarının Kamuda İstihdamına İlişkin Usul ve Esaslar Hakkında Yönetm",
+   "url": "https://www.aile.gov.tr/duyurular/komur-ve-linyit-madenlerinin-2"
+  },
+  "aile:d8a27aafac312ee7": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "04 Ekim 2019 Ulusal İstihdam, Beceri Eğitim Sempozyumu’na Davet Ankara’da 5-6 Kasım 2019 tarihlerinde ÇASGEM ve Ankara Hacı Bayram Veli Üniversitesi işbirliğiyle düzenlenecek Ulusal İ...",
+   "url": "https://www.aile.gov.tr/duyurular/04102019_01-nolu-duyuru"
+  },
+  "aile:da95fed8f389596f": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "04 Temmuz 2023 Aile ve Sosyal Hizmetler Bakanlığı 2023 Yılı 2.431 Sözleşmeli Personel Alımı Kapsamında ASİL Sırada Yerleşen Adaylardan İstenilen Belgelere İlişkin Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/2431_belge_teslimi_uzatimi"
+  },
+  "aile:daa80bdf43165aa8": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "14 Haziran 2022 Aile ve Sosyal Hizmetler Bakanlığı Müfettiş Yardımcılığı Giriş Sınavı Kesin Sonuçları İle İlgili Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-mufettis-yardimciligi-giris-sinavi-kesin-sonuclari-ile-ilgili-duyuru"
+  },
+  "aile:db063365bdb8c1d2": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "25 Aralık 2023 Aile ve Sosyal Hizmetler Bakanlığı Müfettiş Yardımcılığı Giriş Sınavı Duyurusu Aile ve Sosyal Hizmetler Bakanlığı Rehberlik ve Teftiş Başkanlığında istihdam edilmek üzere Aile ve Sosyal",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-mufettis-yardimciligi-giris-sinavi-duyurusu"
+  },
+  "aile:db0c1babe3cb1018": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "17 Ağustos 2022 AİLE VE SOSYAL HİZMETLER BAKANLIĞI GÖREVDE YÜKSELME VE UNVAN DEĞİŞİKLİĞİ YAZILI SINAV DUYURUSU",
+   "url": "https://www.aile.gov.tr/duyurular/gorevde_yukselme_yazili_duyuru"
+  },
+  "aile:dc8b1a7c319608b1": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "27 Temmuz 2022 Aile ve Sosyal Hizmetler Bakanlığı Görevde Yükselme ve Unvan Değişikliği Sınav Duyurusu Aile ve Sosyal Hizmetler Bakanlığı Görevde Yükselme ve Unvan Değişikliği Sınav Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinav-duyurusu"
+  },
+  "aile:e0455fef0338c40a": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "21 Ağustos 2023 SOSYAL HİZMETLER KANUNU KAPSAMINDA İSTİHDAM EDİLECEKLER İÇİN 2023 YILI II. DÖNEM TERCİH İŞLEMLERİ BAŞLIYOR",
+   "url": "https://www.aile.gov.tr/duyurular/sosyal-hizmetler-kanunu-kapsaminda-istihdam-edilecekler-icin-2023-yili-ii-donem-tercih-islemleri-basliyor"
+  },
+  "aile:e04e716f40c252ca": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "28 Kasım 2025 SOSYAL HİZMETLER KANUNU KAPSAMINDA İSTİHDAM EDİLECEKLER İÇİN 2025 YILI III. DÖNEM TERCİH İŞLEMLERİ BAŞLIYOR 2828 sayılı Sosyal Hizmetler Kanununun Ek 1 inci Maddesi kapsamında tanınan is",
+   "url": "https://www.aile.gov.tr/duyurular/sosyal-hizmetler-kanunu-kapsaminda-istihdam-edilecekler-icin-2025-yili-iil-donem-tercih-islemleri-basliyor"
+  },
+  "aile:e08ba54929753095": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "05 Aralık 2023 Aile ve Sosyal Hizmetler Bakanlığı 2023 Yılı 2.431 Sözleşmeli Personel Alımı Kapsamında Yedek Sıradan Yerleşen Adaylardan İstenilen Belgelere İlişkin Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/2431-sozlesmeli-personel-alimi-yedek-yerlestirme"
+  },
+  "aile:e13a8133f7e5f47d": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "03 Kasım 2021 2828 Sayılı Kanun Kapsamında Sosyal Hizmet Modellerinden Yararlananların İstihdamına İlişkin Yerleştirme Sonuçları",
+   "url": "https://www.aile.gov.tr/duyurular/2828-sayili-kanun-kapsaminda-sosyal-hizmet-modellerinden-yararlananlarin-istihdamina-iliskin-yerlestirme-sonuclari-1"
+  },
+  "aile:e296de120a8cb4a9": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "24 Nisan 2024 Müfettiş Yardımcılığı Giriş Sınavı",
+   "url": "https://www.aile.gov.tr/duyurular/mufettis-yardimciligi-giris-sinavi-1"
+  },
+  "aile:e432d90377596190": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "15 Ocak 2026 AİLE VE SOSYAL HİZMETLER BAKANLIĞI 3000 SÖZLEŞMELİ PERSONEL ALIM SONUÇ DUYURUSU",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-3000-sozlesmeli-personel-alim-sonuc-duyurusu"
+  },
+  "aile:ea371eccbacfc098": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "11 Kasım 2022 Aile ve Sosyal Hizmetler Bakanlığı Müfettiş Yardımcılığı Giriş Sınavı İlanı Resmi Gazetede Yayımlandı",
+   "url": "https://www.aile.gov.tr/duyurular/mufettis_yardimci_giris_sinavi"
+  },
+  "aile:ea506bf0a7776754": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "12 Nisan 2018 375 SAYILI KHK'NIN GEÇİCİ 23. MADDESİ UYARINCA İDARELERCE SÜREKLİ İŞÇİ KADROLARINA GEÇİRİLEN İŞÇİLERİN ÜCRET İLE DİĞER MALİ VE SOSYAL HAKLARININ BELİRLENMESİNDE ESAS ALINACAK TOPLU İŞ SÖ",
+   "url": "https://www.aile.gov.tr/duyurular/0186"
+  },
+  "aile:ebb9a42d3fc5dd73": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "22 Aralık 2022 Aile ve Sosyal Hizmetler Bakanlığı Müfettiş Yardımcılığı Giriş Sınavı (2022/2) ile İlgili Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/mufettis-yardimciligi-giris-sinavi-2022-2-ile-ilgili-duyuru"
+  },
+  "aile:ec294c2c291e620a": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "07 Eylül 2022 SOSYAL HİZMETLER KANUNU KAPSAMINDA İSTİHDAM EDİLECEKLER İÇİN 2022 YILI II.(EYLÜL) DÖNEM TERCİH İŞLEMLERİ BAŞLIYOR",
+   "url": "https://www.aile.gov.tr/duyurular/sosyal-hizmetler-kanunu-kapsaminda-istihdam-edilecekler-icin-2022-yili-ii-eylul-donem-tercih-islemleri-basliyor"
+  },
+  "aile:ec648e5f79aa9e67": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "02 Haziran 2026 Aile ve Sosyal Hizmetler Bakanlığı 2026 Yılı 680 Sözleşmeli Personel Alımı Kapsamında Yerleşen Adaylardan İstenilen Belgelere İlişkin Duyuru",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-2026-yili-680-sozlesmeli-personel-alimi-kapsaminda-yerlesen-adaylardan-istenilen-belgelere-iliskin-duyuru"
+  },
+  "aile:ec769a7a07e953a7": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "16 Aralık 2024 Aile ve Sosyal Hizmetler Bakanlığı Uzman Yardımcılığı Alım İlanı",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-uzman-yardimciligi-alim-ilani-1"
+  },
+  "aile:efb734ed492bfa76": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "irrelevant",
+   "title": "18 Kasım 2024 AİLE VE SOSYAL HİZMETLER BAKANLIĞI 2390 SÖZLEŞMELİ PERSONEL ALIM SONUÇ DUYURUSU AİLE VE SOSYAL HİZMETLER BAKANLIĞI 2390 SÖZLEŞMELİ PERSONEL ALIM SONUÇ DUYURUSU",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-2390-sozlesmeli-personel-alim-sonuc-duyurusu"
+  },
+  "aile:f15fc7fa32ae056c": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "03 Haziran 2022 Aile ve Sosyal Hizmetler Bakanlığı (4175) Sözleşmeli Personel Alımı Yerleştirme Duyurusu Aile ve Sosyal Hizmetler Bakanlığı (4175) Sözleşmeli Personel Alımı Yerleştirme Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-4175-sozlesmeli-personel-alimi-yerlestirme-duyurusu"
+  },
+  "aile:f44caec01d936ba7": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "21 Mayıs 2022 Aile ve Sosyal Hizmetler Bakanlığı Sözleşmeli Bilişim Personeli Yazılı Sınav Duyurusu Aile ve Sosyal Hizmetler Bakanlığı Sözleşmeli Bilişim Personeli Yazılı Sınav Duyurusu",
+   "url": "https://www.aile.gov.tr/duyurular/aile-ve-sosyal-hizmetler-bakanligi-sozlesmeli-bilisim-personeli-yazili-sinav-duyurusu"
+  },
+  "aile:f919136bd40447b9": {
+   "first_seen": "2026-12-07T06:17:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "aile",
+   "status": "expired",
+   "title": "17 Şubat 2026 Sözleşmeli Bilişim Personeli Alım İlanı",
+   "url": "https://www.aile.gov.tr/duyurular/sozlesmeli-bilisim-personeli-alim-ilani-1"
+  },
+  "csbpersonel:0b650d8b4e568da8": {
+   "first_seen": "2026-12-07T06:17:47+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csbpersonel",
+   "status": "irrelevant",
+   "title": "03 Aralık 2026 Perşembe Coğrafi Bilgi Sistemi Uzman Yardımcısı Sözlü Sınav İlanı...",
+   "url": "https://personeldb.csb.gov.tr/cografi-bilgi-sistemi-uzman-yardimcisi-sozlu-sinav-ilani-duyuru-479358"
+  },
+  "csbpersonel:431feb8a2add9cdf": {
+   "first_seen": "2026-12-07T06:17:47+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csbpersonel",
+   "status": "irrelevant",
+   "title": "24 Ağustos 2026 Pazartesi Milli Emlak Denetmen Yardımcısı Sözlü Sınav İlanı...",
+   "url": "https://personeldb.csb.gov.tr/milli-emlak-denetmen-yardimcisi-sozlu-sinav-ilani-duyuru-476927"
+  },
+  "csbpersonel:641486220c1520f8": {
+   "first_seen": "2026-12-07T06:17:47+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csbpersonel",
+   "status": "expired",
+   "title": "08 Eylül 2026 Salı Coğrafi Bilgi Sistemi Uzman Yardımcısı Alım İlanı...",
+   "url": "https://personeldb.csb.gov.tr/cografi-bilgi-sistemi-uzman-yardimcisi-alim-ilani-duyuru-477426"
+  },
+  "csbpersonel:740b1f2c5e107b0a": {
+   "first_seen": "2026-12-07T06:17:47+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csbpersonel",
+   "status": "irrelevant",
+   "title": "05 Ekim 2026 Pazartesi Görevde Yükselme Sınav İlanı...",
+   "url": "https://personeldb.csb.gov.tr/gorevde-yukselme-sinav-ilani-duyuru-477990"
+  },
+  "csbpersonel:aa434877c61670bb": {
+   "first_seen": "2026-12-07T06:17:47+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csbpersonel",
+   "status": "irrelevant",
+   "title": "27 Temmuz 2026 Pazartesi Milli Emlak Uzman Yardımcısı Sözlü Sınav İlanı...",
+   "url": "https://personeldb.csb.gov.tr/milli-emlak-uzman-yardimcisi-sozlu-sinav-ilani-duyuru-476461"
+  },
+  "csgb:048ff67950104597": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "27 Ekim 2023 Çalışma ve Sosyal Güvenlik Bakanlığı Görevde Yükselme Sınavı Duyurusu Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/27-10-2023"
+  },
+  "csgb:1077fde97c61269f": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "expired",
+   "title": "11 Aralık 2023 Sözleşmeli Programcı ve Çözümleyici Alım İlanı Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/11-12-2023"
+  },
+  "csgb:297ad03c6c71ee1d": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "expired",
+   "title": "09 Mayıs 2025 Sözleşmeli Bilişim Personeli Alım İlanı Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/09052025"
+  },
+  "csgb:338a214ba3b19e0a": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "24 Haziran 2026 29 MART 2026 TARİHİNDE YAPILAN İŞ MÜFETTİŞ YARDIMCILIĞI GİRİŞ SINAVININ YAZILI AŞAMASI SONUÇLARI İLE SÖZLÜ AŞAMAYA İLİŞKİN DUYURU Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/24062026"
+  },
+  "csgb:497e4df6b287efe3": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "15 Nisan 2026 Çalışma ve Sosyal Güvenlik Bakanlığı Görevde Yükselme ve Unvan Değişikliği Sınav Duyurusu Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/calisma-ve-sosyal-guvenlik-bakanligi-gorevde-yukselme-ve-unvan-degisikligi-sinav-duyurusu"
+  },
+  "csgb:4f663d8f0d627108": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "expired",
+   "title": "03 Ocak 2025 Yazılım İş Analisti Bireysel Danışmanlık Hizmet Alımı İlanı Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/03-01-2025"
+  },
+  "csgb:53a5965e9b926945": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "10 Mart 2026 Çalışma Uzman Yardımcılığı Giriş Sınavı Başvuru Değerlendirme Sonuçları Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/calisma-uzman-yardimciligi-giris-sinavi-basvuru-degerlendirme-sonuclari"
+  },
+  "csgb:53aaff0ecd9d7c03": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "expired",
+   "title": "09 Haziran 2023 Rehberlik ve Teftiş Başkanlığı İş Müfettişi Yardımcılığı Giriş Sınavı İlanı Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/09-06-2023"
+  },
+  "csgb:561626414059ae5a": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "11 Nisan 2023 Çalışma Uzman Yardımcılığı Giriş Sınavı Sonuçlarına Göre Atanmaya Hak Kazanan Adaylara İlişkin Duyuru Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/11-04-2023"
+  },
+  "csgb:58c74f264463a0ff": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "18 Mayıs 2026 Görevde Yükselme ve Ünvan Değişikliği Sınavı Yazılı Sınav Duyurusu Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/gorevde-yukselme-ve-unvan-degisikligi-sinavi-yazili-sinav-duyurusu"
+  },
+  "csgb:60d60827b58a8601": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "expired",
+   "title": "15 Şubat 2023 İş Müfettişi Yardımcılığı Giriş Sınavı Erteleme Duyurusu Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/15-02-2023"
+  },
+  "csgb:65e59b7bf90a9301": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "20 Ocak 2023 Görevde Yükselme ve Unvan Değişikliği Sözlü Sınav Duyurusu Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/20-01-2023"
+  },
+  "csgb:6e220a8b522e9ed0": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "expired",
+   "title": "30 Aralık 2025 ÇALIŞMA UZMAN YARDIMCISI GİRİŞ SINAV İLANI Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/calisma-uzman-yardimcisi-giris-sinav-ilani"
+  },
+  "csgb:6f15d8739951c3b9": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "expired",
+   "title": "26 Aralık 2025 T.C. ÇALIŞMA VE SOSYAL GÜVENLİK BAKANLIĞI REHBERLİK VE TEFTİŞ BAŞKANLIĞI İŞ MÜFETTİŞ YARDIMCILIĞI GİRİŞ SINAVI DUYURUSU Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/26122025"
+  },
+  "csgb:6f6e332ec695902a": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "15 Nisan 2026 ÇALIŞMA UZMAN YARDIMCISI GİRİŞ SINAVI SONUÇ DUYURUSU Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/calisma-uzman-yardimcisi-giris-sinavi-sonuc-duyurusu"
+  },
+  "csgb:733f45031a85adc9": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "21 Aralık 2023 Çalışma ve Sosyal Güvenlik Bakanlığı Görevde Yükselme Yazılı Sınavı Duyurusu Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/21-12-2023"
+  },
+  "csgb:7c7a61a3f5818bcd": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "expired",
+   "title": "01 Kasım 2025 Sözleşmeli Bilişim Personeli Alım İlanı Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/01112025"
+  },
+  "csgb:7d2a9d481cfe73a2": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "03 Temmuz 2026 Görevde Yükselme ve Ünvan Değişikliği Sözlü Sınav Duyurusu Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/gorevde-yukselme-ve-unvan-degisikligi-sozlu-sinav-duyurusu"
+  },
+  "csgb:83262530189c054d": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "expired",
+   "title": "04 Ekim 2026 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/sozlesmeli-bilisim-personeli-alim-ilani"
+  },
+  "csgb:89c9b7dbaf87fd83": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "expired",
+   "title": "11 Eylül 2024 Çalışma ve Sosyal Güvenlik Bakanlığı Sözleşmeli Bilişim Personeli Alım İlanı Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/11-09-2024"
+  },
+  "csgb:8b15b2eb3bf1b098": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "expired",
+   "title": "27 Ocak 2025 İşgücü Piyasasına Geçişin Desteklenmesi Projesi (İSDEP II) Kapsamında Bireysel Danışmanlık Hizmet Alımı İlanı Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/27012025"
+  },
+  "csgb:a39df4d811579d71": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "08 Mart 2023 Çalışma Uzman Yardımcılığı Giriş Sınavı Sınav Tarihi ve Yeri Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/08-03-2023"
+  },
+  "csgb:a45f475a4e27d8f6": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "01 Şubat 2024 Çalışma ve Sosyal Güvenlik Bakanlığı Görevde Yükselme Sözlü Sınavı Duyurusu Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/01-02-2024"
+  },
+  "csgb:a5b92c4afe391698": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "11 Ağustos 2026 29 Mart 2026 Tarihinde Yazılı Aşaması, 20-31 Temmuz 2026 Tarihleri Arasında Sözlü Aşaması Yapılan İş Müfettişi Yardımcılığı Giriş Sınavını Kazananlara İlişkin Duyuru Duyuru detayı için",
+   "url": "https://www.csgb.gov.tr/duyurular/11082026"
+  },
+  "csgb:aeb38fd9a4551cb4": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "expired",
+   "title": "13 Ocak 2023 Bir Süre Önce İflas Eden SAUDI OGER Şirketi’nde Çalışan İşçilerimizin Alacakları Hakkında Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/13-01-2023"
+  },
+  "csgb:aee1f836fbcee3ec": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "17 Şubat 2023 Çalışma Uzman Yardımcılığı Giriş Sınavı Başvuru Değerlendirme Sonuçları Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/17-02-2023"
+  },
+  "csgb:b0d53c13c7ee1c4e": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "15 Aralık 2023 12 Ağustos 2023 Tarihinde Yazılı Kısmı, 20-29 Kasım 2023 Tarihleri Arasında Sözlü Kısmı Yapılan İş Müfettişi Yardımcılığı Giriş Sınavını Kazananlara İlişkin Duyuru Duyuru detayı için tı",
+   "url": "https://www.csgb.gov.tr/duyurular/15-12-2023"
+  },
+  "csgb:b1efec5fa4b2ed08": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "11 Mart 2026 Çalışma Uzman Yardımcılığı Giriş Sınavı Sınav Tarihi ve Yeri Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/calisma-uzman-yardimciligi-giris-sinavi-sinav-tarihi-ve-yeri"
+  },
+  "csgb:b43b5a17ef6b362a": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "16 Ekim 2023 12 Ağustos 2023 tarihinde yapılan İş Müfettişi Yardımcılığı Giriş Sınavının Yazılı Aşamasında Başarılı Olanlar ve Sözlü Kısım İle İlgili Duyuru Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/16-10-2023"
+  },
+  "csgb:bdfd4104b52abbcd": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "11 Mart 2026 İŞ MÜFETTİŞ YARDIMCILIĞI GİRİŞ SINAVI YAZILI KISMINA KATILMAYA HAK KAZANANLARA İLİŞKİN DUYURU Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/11032026"
+  },
+  "csgb:c0bf765290bcb4b1": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "expired",
+   "title": "04 Kasım 2023 Sözleşmeli Bilişim Personeli Alım İlanı Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/04-11-2023"
+  },
+  "csgb:c6b54cf660d7031d": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "expired",
+   "title": "13 Mart 2026 Sözleşmeli Bilişim Personeli Alım İlanı Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/13032026"
+  },
+  "csgb:d15b715acf2eba71": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "expired",
+   "title": "05 Ekim 2023 Sosyal Güvenlik Kurumu Personel Alımı Hakkında Duyuru Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/05-10-2023"
+  },
+  "csgb:d8f20e01d4c03b1e": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "29 Mart 2024 İşgücü Piyasasına Geçişin Desteklenmesi Projesi (İSDEP II) (Hibe No.: TF0B7815) Uluslararası İşgücü Genel Müdürlüğü Bilgi Teknolojileri Sistem Merkezi Yedekleme Cihazı ve Yazılımı Mal Alı",
+   "url": "https://www.csgb.gov.tr/duyurular/29-03-2024"
+  },
+  "csgb:eae026adb8b311f4": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "25 Temmuz 2023 İş Müfettişi Yardımcılığı Giriş Sınavı Yazılı Kısmına Katılmaya Hak Kazananlara İlişkin Duyuru Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/25-07-2023"
+  },
+  "csgb:eefe5511172f962e": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "24 Nisan 2026 Çalışma Uzman Yardımcılığı Giriş Sınavı Sonuçlarına Göre Atanmaya Hak Kazanan Adaylara İlişkin Duyuru Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/calisma-uzman-yardimciligi-giris-sinavi-sonuclarina-gore-atanmaya-hak-kazanan-adaylara-iliskin-duyuru"
+  },
+  "csgb:ef25198f921495c9": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "irrelevant",
+   "title": "29 Mart 2023 Çalışma Uzman Yardımcılığı Giriş Sınavı Sonuçları Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/29-03-2023"
+  },
+  "csgb:f4ead05163aff448": {
+   "first_seen": "2026-12-07T06:17:43+03:00",
+   "last_seen": "2026-12-07",
+   "site": "csgb",
+   "status": "expired",
+   "title": "24 Ocak 2024 Çalışma Ve Sosyal Güvenlik Bakanlığı Sözleşmeli Büro Ve Destek Personeli Alım İlanı Duyuru detayı için tıklayın.",
+   "url": "https://www.csgb.gov.tr/duyurular/24-01-2024"
+  },
+  "disisleri:905d75e25ddeaf20": {
+   "first_seen": "2026-12-07T06:18:01+03:00",
+   "info": {
+    "cities": [],
+    "education": "KPSS Şartsız",
+    "end": null,
+    "institution": "Dışişleri Bakanlığı",
+    "link": "https://www.mfa.gov.tr/tc-disisleri-bakanligi-aday-konsolosluk-ve-ihtisas-memurlugu-(kim)-giris-sinavi-duyurusu--13-agustos-2026.tr.mfa",
+    "positions": "Memur",
+    "start": null,
+    "title": "T.C. Dışişleri Bakanlığı Aday Konsolosluk ve İhtisas Memurluğu (KİM) Giriş Sınavı Duyurusu, 13 Ağustos 2026"
+   },
+   "last_seen": "2026-12-07",
+   "site": "disisleri",
+   "status": "baseline",
+   "title": "T.C. Dışişleri Bakanlığı Aday Konsolosluk ve İhtisas Memurluğu (KİM) Giriş Sınavı Duyurusu, 13 Ağustos 2026",
+   "url": "https://www.mfa.gov.tr/tc-disisleri-bakanligi-aday-konsolosluk-ve-ihtisas-memurlugu-(kim)-giris-sinavi-duyurusu--13-agustos-2026.tr.mfa"
+  },
+  "disisleri:91736e3ca0cad2c3": {
+   "first_seen": "2026-12-07T06:18:01+03:00",
+   "last_seen": "2026-12-07",
+   "site": "disisleri",
+   "status": "irrelevant",
+   "title": "T.C. Dışişleri Bakanlığı Aday Konsolosluk ve İhtisas Memurluğu Giriş Sınavı Yazılı Aşamasına Katılmaya Hak Kazananlar Listesi, 24 Eylül 2026",
+   "url": "https://www.mfa.gov.tr/tc-disisleri-bakanligi-aday-konsolosluk-ve-ihtisas-memurlugu-giris-sinavi-yazili-asamasina-katilmaya-hak-kazananlar-listesi--24-eylul-2026.tr.mfa"
+  },
+  "gsb:07bbfec5fb71ff8b": {
+   "first_seen": "2026-12-07T06:27:13+03:00",
+   "last_seen": "2026-12-07",
+   "site": "gsb",
+   "status": "irrelevant",
+   "title": "2026 YILI SÖZLEŞMELİ YURT YÖNETİM PERSONELİ ve GENÇLİK ÇALIŞANI ALIMI SÖZLÜ SINAV DUYURUSU 2 Ekim 2026",
+   "url": "https://www.gsb.gov.tr/tr/duyuru/303398-2026-yili-sozlesmeli-yurt-yonetim-personeli-ve-genclik-calisani-alimi-sozlu-sinav-duyurusu"
+  },
+  "gsb:11a8c93e4204a94b": {
+   "first_seen": "2026-12-07T06:27:13+03:00",
+   "last_seen": "2026-12-07",
+   "site": "gsb",
+   "status": "expired",
+   "title": "2026 YILI SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIMI DUYURUSU 18 Eylül 2026",
+   "url": "https://www.gsb.gov.tr/tr/duyuru/303073-2026-yili-sozlesmeli-bilisim-personeli-alimi-duyurusu"
+  },
+  "gsb:6a651002f2236d39": {
+   "first_seen": "2026-12-07T06:27:13+03:00",
+   "last_seen": "2026-12-07",
+   "site": "gsb",
+   "status": "irrelevant",
+   "title": "2026 YILI SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIMI SÖZLÜ/UYGULAMALI SINAV DUYURUSU 9 Kasım 2026",
+   "url": "https://www.gsb.gov.tr/tr/duyuru/305326-2026-yili-sozlesmeli-bilisim-personeli-alimi-sozluuygulamali-sinav-duyurusu"
+  },
+  "gsb:71808a80e66aa2c8": {
+   "first_seen": "2026-12-07T06:27:13+03:00",
+   "last_seen": "2026-12-07",
+   "site": "gsb",
+   "status": "irrelevant",
+   "title": "2026 YILI SÜREKLİ İŞÇİ ALIMI SÖZLÜ SINAV SONUÇ DUYURUSU 19 Ağustos 2026",
+   "url": "https://www.gsb.gov.tr/tr/duyuru/302554-2026-yili-surekli-isci-alimi-sozlu-sinav-sonuc-duyurusu"
+  },
+  "gsb:72b8fb6572d32da3": {
+   "first_seen": "2026-12-07T06:27:13+03:00",
+   "last_seen": "2026-12-07",
+   "site": "gsb",
+   "status": "irrelevant",
+   "title": "2026 YILI SÖZLEŞMELİ DİYETİSYEN, PSİKOLOG VE SOSYAL ÇALIŞMACI ALIMI SÖZLÜ SINAV DUYURUSU 23 Ekim 2026",
+   "url": "https://www.gsb.gov.tr/tr/duyuru/304956-2026-yili-sozlesmeli-diyetisyen-psikolog-ve-sosyal-calismaci-alimi-sozlu-sinav-duyurusu"
+  },
+  "gsb:b3b7029ed2424619": {
+   "first_seen": "2026-12-07T06:27:13+03:00",
+   "last_seen": "2026-12-07",
+   "site": "gsb",
+   "status": "irrelevant",
+   "title": "2026 YILI GÖREVDE YÜKSELME VE ÜNVAN DEĞİŞİKLİĞİ SINAVI SÖZLÜ SINAV DUYURUSU 12 Kasım 2026",
+   "url": "https://www.gsb.gov.tr/tr/duyuru/305422-2026-yili-gorevde-yukselme-ve-unvan-degisikligi-sinavi-sozlu-sinav-duyurusu"
+  },
+  "gsb:dd2425330bf3bb1b": {
+   "first_seen": "2026-12-07T06:27:13+03:00",
+   "last_seen": "2026-12-07",
+   "site": "gsb",
+   "status": "irrelevant",
+   "title": "2026 YILI SÖZLEŞMELİ ANTRENÖR ALIMI SÖZLÜ VE UYGULAMALI SINAV DUYURUSU 7 Eylül 2026",
+   "url": "https://www.gsb.gov.tr/tr/duyuru/302877-2026-yili-sozlesmeli-antrenor-alimi-sozlu-ve-uygulamali-sinav-duyurusu"
+  },
+  "hmb:3f81524a0c9ea403": {
+   "first_seen": "2026-12-07T06:18:09+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "KPSS Şartsız",
+    "end": null,
+    "institution": "Hazine ve Maliye Bakanlığı",
+    "link": "https://www.hmb.gov.tr/duyuru/stajyer-hazine-kontrolorlugu-giris-sinavi-duzeltme-ilani",
+    "positions": "",
+    "start": null,
+    "title": "Stajyer Hazine Kontrolörlüğü Giriş Sınavı Düzeltme İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "hmb",
+   "status": "baseline",
+   "title": "Stajyer Hazine Kontrolörlüğü Giriş Sınavı Düzeltme İlanı",
+   "url": "https://www.hmb.gov.tr/duyuru/stajyer-hazine-kontrolorlugu-giris-sinavi-duzeltme-ilani"
+  },
+  "hmb:abd1991d3bd910c3": {
+   "first_seen": "2026-12-07T06:18:09+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "KPSS Şartsız",
+    "end": null,
+    "institution": "Hazine ve Maliye Bakanlığı",
+    "link": "https://www.hmb.gov.tr/duyuru/stajyer-hazine-kontrolorlugu-giris-sinavi-ilani-3",
+    "positions": "",
+    "start": null,
+    "title": "Stajyer Hazine Kontrolörlüğü Giriş Sınav İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "hmb",
+   "status": "baseline",
+   "title": "Stajyer Hazine Kontrolörlüğü Giriş Sınav İlanı",
+   "url": "https://www.hmb.gov.tr/duyuru/stajyer-hazine-kontrolorlugu-giris-sinavi-ilani-3"
+  },
+  "icisleri:0498df63381b3037": {
+   "first_seen": "2026-12-07T06:18:12+03:00",
+   "last_seen": "2026-12-07",
+   "site": "icisleri",
+   "status": "irrelevant",
+   "title": "2026 YILI MERKEZ VE TAŞRA TEŞKİLATINDA ÇALIŞTIRILMAK ÜZERE 4/B SÖZLEŞMELİ PERSONEL ALIMINA İLİŞKİN SÖZLÜ SINAV DUYURUSU",
+   "url": "https://www.icisleri.gov.tr/2026-yili-merkez-ve-tasra-teskilatinda-calistirilmak-uzere-4b-sozlesmeli-personel-alimina-iliskin-sozlu-sinav-duyurusu"
+  },
+  "icisleri:75575fe7980c3e86": {
+   "first_seen": "2026-12-07T06:18:12+03:00",
+   "info": {
+    "cities": [
+     "Ankara"
+    ],
+    "education": "KPSS Şartsız",
+    "end": "2026-12-07",
+    "institution": "İçişleri Bakanlığı",
+    "link": "https://www.icisleri.gov.tr/kaymakam-adayligi-sinav-ilani-2027",
+    "positions": "",
+    "start": "2026-12-01",
+    "title": "Kaymakam Adaylığı Sınav İlanı"
+   },
+   "last_seen": "2026-12-07",
+   "site": "icisleri",
+   "status": "baseline",
+   "title": "Kaymakam Adaylığı Sınav İlanı",
+   "url": "https://www.icisleri.gov.tr/kaymakam-adayligi-sinav-ilani-2027"
+  },
+  "icisleri:8b758b7e3141f721": {
+   "first_seen": "2026-12-07T06:18:12+03:00",
+   "last_seen": "2026-12-07",
+   "site": "icisleri",
+   "status": "irrelevant",
+   "title": "İçişleri Bakanlığı Bakanlık Merkez Ve Taşra Teşkilatı Personeli Görevde Yükselme Ve Ünvan Değişikliği Sınav Duyurusu",
+   "url": "https://www.icisleri.gov.tr/icisleri-bakanligi-bakanlik-merkez-ve-tasra-teskilati-personeli-gorevde-yukselme-ve-unvan-degisikligi-sinav-duyurusu"
+  },
   "ilangov:035273a444290163": {
    "first_seen": "2026-12-07T04:34:27+03:00",
    "info": {
@@ -7792,6 +9262,40 @@
    "title": "GELİR İDARESİ BAŞKANLIĞI",
    "url": "https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505"
   },
+  "meb:6c4759f6d9666b77": {
+   "first_seen": "2026-12-07T06:18:21+03:00",
+   "last_seen": "2026-12-07",
+   "site": "meb",
+   "status": "expired",
+   "title": "14 Ağu 2026 10:26 Millî Eğitim Bakanlığı Sözleşmeli Bilişim Personeli Alımı",
+   "url": "https://personel.meb.gov.tr/www/milli-egitim-bakanligi-sozlesmeli-bilisim-personeli-alimi/icerik/1760/tr"
+  },
+  "meb:e8292ac1f04e971b": {
+   "first_seen": "2026-12-07T06:18:21+03:00",
+   "info": {
+    "cities": [],
+    "education": "KPSS Şartsız",
+    "end": null,
+    "institution": "Millî Eğitim Bakanlığı",
+    "link": "https://personel.meb.gov.tr/www/duyurular/kategori/2",
+    "positions": "Sözleşmeli Personel, Bilişim Personeli",
+    "start": null,
+    "title": "MİLLÎ EĞİTİM AKADEMİSİ SÖZLEŞMELİ EĞİTİM PERSONELİ İSTİHDAMINA İLİŞKİN KILAVUZ YAYIMLANDI"
+   },
+   "last_seen": "2026-12-07",
+   "site": "meb",
+   "status": "baseline",
+   "title": "MİLLÎ EĞİTİM AKADEMİSİ SÖZLEŞMELİ EĞİTİM PERSONELİ İSTİHDAMINA İLİŞKİN KILAVUZ YAYIMLANDI",
+   "url": "https://personel.meb.gov.tr/www/duyurular/kategori/2"
+  },
+  "meb:f0b124cf6c450f66": {
+   "first_seen": "2026-12-07T06:18:21+03:00",
+   "last_seen": "2026-12-07",
+   "site": "meb",
+   "status": "expired",
+   "title": "01 Ara 2026 10:09 MİLLÎ EĞİTİM AKADEMİSİ SÖZLEŞMELİ EĞİTİM PERSONELİ İSTİHDAMINA İLİŞKİN KILAVUZ YAYIMLANDI",
+   "url": "https://www.meb.gov.tr/milli-egitim-akademisine-sozlesmeli-egitim-personeli-alimi-icin-kilavuz-yayimlandi//haber/42719/tr"
+  },
   "resmigazete:05565953bb22fd9c": {
    "first_seen": "2026-12-07T01:02:41+03:00",
    "info": {
@@ -8164,6 +9668,258 @@
    "title": "Karayolları Genel Müdürlüğünden:",
    "url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261207-4-1.pdf"
   },
+  "saglik:497ef9ca5862d1da": {
+   "first_seen": "2026-12-07T06:18:25+03:00",
+   "info": {
+    "cities": [],
+    "education": "",
+    "end": null,
+    "institution": "YÖNETİM HİZMETLERİ GENEL MÜDÜRLÜĞÜ",
+    "link": "https://yhgm.saglik.gov.tr/TR-128795/mufettis-yardimciligi-giris-sinavi-duyurusu.html",
+    "positions": "",
+    "start": null,
+    "title": "Müfettiş Yardımcılığı Giriş Sınavı Duyurusu"
+   },
+   "last_seen": "2026-12-07",
+   "site": "saglik",
+   "status": "baseline",
+   "title": "Müfettiş Yardımcılığı Giriş Sınavı Duyurusu",
+   "url": "https://yhgm.saglik.gov.tr/TR-128795/mufettis-yardimciligi-giris-sinavi-duyurusu.html"
+  },
+  "tarim:0cae47d66899d9a8": {
+   "first_seen": "2026-12-07T06:27:27+03:00",
+   "last_seen": "2026-12-07",
+   "site": "tarim",
+   "status": "irrelevant",
+   "title": "Sözleşmeli Bilişim Personeli Alım Süreci Hakkında Duyuru",
+   "url": "https://www.tarimorman.gov.tr/PERGEM/Duyuru/650/Sozlesmeli-Bilisim-Personeli-Alim-Sureci-Hakkinda-Duyuru"
+  },
+  "tarim:27148aab28d68179": {
+   "first_seen": "2026-12-07T06:27:27+03:00",
+   "last_seen": "2026-12-07",
+   "site": "tarim",
+   "status": "expired",
+   "title": "Tarım ve Orman Bakanlığı Sözleşmeli Bilişim Personeli Alımı Sınav Duyurusu",
+   "url": "https://www.tarimorman.gov.tr/PERGEM/Duyuru/647/Tarim-Ve-Orman-Bakanligi-Sozlesmeli-Bilisim-Personeli-Alimi-Sinav-Duyurusu"
+  },
+  "tarim:901b9ed9293408c3": {
+   "first_seen": "2026-12-07T06:27:27+03:00",
+   "last_seen": "2026-12-07",
+   "site": "tarim",
+   "status": "irrelevant",
+   "title": "Tarım ve Orman Bakanlığı Sözleşmeli Gemi Adamı Uygulamalı Sınav İlanı",
+   "url": "https://www.tarimorman.gov.tr/PERGEM/Duyuru/639/Tarim-Ve-Orman-Bakanligi-Sozlesmeli-Gemi-Adami-Uygulamali-Sinav-Ilani"
+  },
+  "tarim:a4a0d9abddab96aa": {
+   "first_seen": "2026-12-07T06:27:27+03:00",
+   "last_seen": "2026-12-07",
+   "site": "tarim",
+   "status": "irrelevant",
+   "title": "Tarım ve Orman Bakanlığı Sözleşmeli Bilişim Personeli Alımı Başvuru Sonuçları",
+   "url": "https://www.tarimorman.gov.tr/PERGEM/Duyuru/649/Tarim-Ve-Orman-Bakanligi-Sozlesmeli-Bilisim-Personeli-Alimi-Basvuru-Sonuclari"
+  },
+  "ticaret:07afe3a4889c32e1": {
+   "first_seen": "2026-12-07T06:18:34+03:00",
+   "last_seen": "2026-12-07",
+   "site": "ticaret",
+   "status": "irrelevant",
+   "title": "14 KASIM 2025 TARİHLİ PERSONEL ALIM İLANI BAŞVURU VE YERLEŞTİRME SONUÇLARINA İLİŞKİN DUYURU",
+   "url": "https://personel.ticaret.gov.tr/duyurular/14-kasim-2025-tarihli-personel-alim-ilani-basvuru-ve-yerlestirme-sonuclarina-iliskin-duyuru-17-12-2025"
+  },
+  "ticaret:16eecbea4061b6dc": {
+   "first_seen": "2026-12-07T06:18:34+03:00",
+   "last_seen": "2026-12-07",
+   "site": "ticaret",
+   "status": "expired",
+   "title": "SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIMINA İLİŞKİN DUYURU",
+   "url": "https://personel.ticaret.gov.tr/duyurular/sozlesmeli-bilisim-personeli-alimina-iliskin-duyuru-31072026"
+  },
+  "ticaret:1858329cb8e4ade4": {
+   "first_seen": "2026-12-07T06:18:34+03:00",
+   "last_seen": "2026-12-07",
+   "site": "ticaret",
+   "status": "irrelevant",
+   "title": "SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIMI BAŞVURU SONUÇLARINA İLİŞKİN DUYURU",
+   "url": "https://personel.ticaret.gov.tr/duyurular/sozlesmeli-bilisim-personeli-alimi-basvuru-sonuclarina-iliskin-duyuru-26-11-2025"
+  },
+  "ticaret:2bb424422d69a546": {
+   "first_seen": "2026-12-07T06:18:34+03:00",
+   "last_seen": "2026-12-07",
+   "site": "ticaret",
+   "status": "irrelevant",
+   "title": "14 Kasım 2025 Tarihli Personel Alım İlanı Kapsamında (Kpss Puan Üstünlüğü Esas Alınmak Suretiyle Yerleşen) Yedek Adaylara İlişkin Duyuru",
+   "url": "https://personel.ticaret.gov.tr/duyurular/14-kasim-2025-tarihli-personel-alim-ilani-kapsaminda-kpss-puan-ustunlugu-esas-alinmak-suretiyle-yerlesen-yedek-adaylara-iliskin-duyuru-06-01-2026"
+  },
+  "ticaret:38925ff49ab1849b": {
+   "first_seen": "2026-12-07T06:18:34+03:00",
+   "last_seen": "2026-12-07",
+   "site": "ticaret",
+   "status": "irrelevant",
+   "title": "988 KİŞİLİK PERSONEL ALIM İLANI KAPSAMINDA SÖZLEŞMELİ MUAYENE MEMURU VE SÖZLEŞMELİ GÜMRÜK MUHAFAZA MEMURU BAŞVURU SONUÇLARINA İLİŞKİN DUYURU",
+   "url": "https://personel.ticaret.gov.tr/duyurular/988-kisilik-personel-alim-ilani-kapsaminda-sozlesmeli-muayene-memuru-ve-sozlesmeli-gumruk-muhafaza-memuru-basvuru-sonuclarina-iliskin-duyuru-21-04-2025"
+  },
+  "ticaret:3c92e463f3afffc7": {
+   "first_seen": "2026-12-07T06:18:34+03:00",
+   "last_seen": "2026-12-07",
+   "site": "ticaret",
+   "status": "irrelevant",
+   "title": "988 KİŞİLİK PERSONEL ALIM İLANI KAPSAMINDA YERLEŞTİRME SONUÇLARINA İLİŞKİN DUYURU",
+   "url": "https://personel.ticaret.gov.tr/duyurular/988-kisilik-personel-alim-ilani-kapsaminda-yerlestirme-sonuclarina-iliskin-duyuru-21-4-20250"
+  },
+  "ticaret:5e12edc7e8c5dfe3": {
+   "first_seen": "2026-12-07T06:18:34+03:00",
+   "last_seen": "2026-12-07",
+   "site": "ticaret",
+   "status": "expired",
+   "title": "TİCARET UZMAN YARDIMCISI ALIMINA İLİŞKİN DUYURU",
+   "url": "https://personel.ticaret.gov.tr/duyurular/ticaret-uzman-yardimcisi-alimina-iliskin-duyuru-21-11-2025"
+  },
+  "ticaret:6ec409692cf2761d": {
+   "first_seen": "2026-12-07T06:18:34+03:00",
+   "last_seen": "2026-12-07",
+   "site": "ticaret",
+   "status": "expired",
+   "title": "SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIMINA İLİŞKİN DUYURU",
+   "url": "https://personel.ticaret.gov.tr/duyurular/sozlesmeli-bilisim-personeli-alimina-iliskin-duyuru-30-09-2025"
+  },
+  "ticaret:7c1e13477c58492c": {
+   "first_seen": "2026-12-07T06:18:34+03:00",
+   "last_seen": "2026-12-07",
+   "site": "ticaret",
+   "status": "irrelevant",
+   "title": "2025 YILI GÖREVDE YÜKSELME SINAV İLANI",
+   "url": "https://personel.ticaret.gov.tr/duyurular/2025-yili-gorevde-yukselme-sinav-ilani-19-09-2025"
+  },
+  "ticaret:82aede85231ceb65": {
+   "first_seen": "2026-12-07T06:18:34+03:00",
+   "last_seen": "2026-12-07",
+   "site": "ticaret",
+   "status": "irrelevant",
+   "title": "14 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIMI SÖZLÜ/UYGULAMALI SINAV TARİHİ DEĞİŞİKLİĞİ HAKKINDA DUYURU",
+   "url": "https://personel.ticaret.gov.tr/duyurular/14-sozlesmeli-bilisim-personeli-alimi-sozlu-uygulamali-sinav-tarihi-degisikligi-hakkinda-duyuru08122025"
+  },
+  "ticaret:832b71560f0d87bd": {
+   "first_seen": "2026-12-07T06:18:34+03:00",
+   "last_seen": "2026-12-07",
+   "site": "ticaret",
+   "status": "irrelevant",
+   "title": "Sözleşmeli Bilişim Personeli Alımı Başvuru Sonuçlarına İlişkin Duyuru",
+   "url": "https://personel.ticaret.gov.tr/duyurular/sozlesmeli-bilisim-personeli-alimi-basvuru-sonuclarina-iliskin-duyuru-01-10-2026"
+  },
+  "ticaret:8df730e3d6af7250": {
+   "first_seen": "2026-12-07T06:18:34+03:00",
+   "last_seen": "2026-12-07",
+   "site": "ticaret",
+   "status": "irrelevant",
+   "title": "988 KİŞİLİK PERSONEL ALIM İLANI KAPSAMINDA (KPSS PUAN ÜSTÜNLÜĞÜ ESAS ALINMAK SURETİYLE) YERLEŞEN YEDEK ADAYLARA İLİŞKİN DUYURU",
+   "url": "https://personel.ticaret.gov.tr/duyurular/988-kisilik-personel-alim-ilani-kapsaminda-kpss-puan-ustunlugu-esas-alinmak-suretiyle-yerlesen-yedek-adaylara-iliskin-duyuru-04-08-2025"
+  },
+  "ticaret:9011be9a529205c9": {
+   "first_seen": "2026-12-07T06:18:34+03:00",
+   "last_seen": "2026-12-07",
+   "site": "ticaret",
+   "status": "irrelevant",
+   "title": "BAKANLIĞIMIZ KİMYAGER ALIMI BAŞVURU VE YERLEŞTİRME SONUÇLARINA İLİŞKİN DUYURU",
+   "url": "https://personel.ticaret.gov.tr/duyurular/bakanligimiz-kimyager-alimi-basvuru-ve-yerlestirme-sonuclarina-iliskin-duyuru-25-02-2025"
+  },
+  "ticaret:9855b1bb77a1a81b": {
+   "first_seen": "2026-12-07T06:18:34+03:00",
+   "last_seen": "2026-12-07",
+   "site": "ticaret",
+   "status": "expired",
+   "title": "PERSONEL ALIM DUYURUSU",
+   "url": "https://personel.ticaret.gov.tr/duyurular/personel-alim-duyurusu-14-03-2025"
+  },
+  "ticaret:d9bca94b6abb3fb0": {
+   "first_seen": "2026-12-07T06:18:34+03:00",
+   "last_seen": "2026-12-07",
+   "site": "ticaret",
+   "status": "expired",
+   "title": "SÖZLEŞMELİ GÜMRÜK MUHAFAZA MEMURU ALIMINA İLİŞKİN DUYURU",
+   "url": "https://personel.ticaret.gov.tr/duyurular/sozlesmeli-gumruk-muhafaza-memuru-alimina-iliskin-duyuru-04-08-2025"
+  },
+  "ticaret:dca2d225324f291e": {
+   "first_seen": "2026-12-07T06:18:34+03:00",
+   "last_seen": "2026-12-07",
+   "site": "ticaret",
+   "status": "irrelevant",
+   "title": "Ticaret Uzman Yardımcılığı Giriş Sınavı Başvuru Sonuçlarına İlişkin Duyuru",
+   "url": "https://personel.ticaret.gov.tr/duyurular/ticaret-uzman-yardimciligi-giris-sinavi-basvuru-sonuclarina-iliskin-duyuru-24-12-2025"
+  },
+  "ticaret:eb71d35ce88468eb": {
+   "first_seen": "2026-12-07T06:18:34+03:00",
+   "last_seen": "2026-12-07",
+   "site": "ticaret",
+   "status": "expired",
+   "title": "PERSONEL ALIMI DUYURUSU",
+   "url": "https://personel.ticaret.gov.tr/duyurular/personel-alimi-duyurusu-14-11-2025"
+  },
+  "uab:4aecd6757eaf8505": {
+   "first_seen": "2026-12-07T06:18:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "uab",
+   "status": "expired",
+   "title": "Karayolları Genel Müdürlüğü Personel Dairesi Başkanlığı Açıktan Personel Alım İlanı 27 Temmuz 2026",
+   "url": "https://www.uab.gov.tr/duyurular/karayollari-genel-mueduerluegue-personel-dairesi-baskanligi-aciktan-personel-alim-ilani"
+  },
+  "uab:65bcbf22717288ca": {
+   "first_seen": "2026-12-07T06:18:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "uab",
+   "status": "expired",
+   "title": "Karayolları Genel Müdürlüğüne Bağlı İşyerlerine 50 İşçi Personel Alımı 21 Eylül 2026",
+   "url": "https://www.uab.gov.tr/duyurular/karayollari-genel-mueduerlueguene-bagli-isyerlerine-50-isci-personel-alimi"
+  },
+  "uab:6ed780a099a9dd07": {
+   "first_seen": "2026-12-07T06:18:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "uab",
+   "status": "expired",
+   "title": "Kıyı Emniyeti Genel Müdürlüğü Türkiye İş Kurumu Üzerinden Sürekli İşçi Alım Duyurusu 19 Ekim 2026",
+   "url": "https://www.uab.gov.tr/duyurular/kiyi-emniyeti-genel-mueduerluegue-tuerkiye-is-kurumu-uezerinden-suerekli-isci-alim-duyurusu"
+  },
+  "uab:a62f1e376674d21a": {
+   "first_seen": "2026-12-07T06:18:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "uab",
+   "status": "expired",
+   "title": "Kıyı Emniyeti Genel Müdürlüğü Türkiye İş Kurumu (İŞKUR) Üzerinden Sürekli İşçi Alım Duyurusu 17 Ağustos 2026",
+   "url": "https://www.uab.gov.tr/duyurular/kiyi-emniyeti-genel-mueduerluegue-tuerkiye-is-kurumu-iskur-uezerinden-suerekli-isci-alim-duyurusu-7"
+  },
+  "uab:b513bb8f605c1545": {
+   "first_seen": "2026-12-07T06:18:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "uab",
+   "status": "expired",
+   "title": "Kıyı Emniyeti Genel Müdürlüğü Türkiye İş Kurumu (İŞKUR) Üzerinden Sürekli İşçi Alım Duyurusu 13 Temmuz 2026",
+   "url": "https://www.uab.gov.tr/duyurular/kiyi-emniyeti-genel-mueduerluegue-tuerkiye-is-kurumu-iskur-uezerinden-suerekli-isci-alim-duyurusu-6"
+  },
+  "uab:d064024aa0da2aef": {
+   "first_seen": "2026-12-07T06:18:39+03:00",
+   "info": {
+    "cities": [],
+    "education": "",
+    "end": "2026-12-17",
+    "institution": "Karayolları Genel Müdürlüğü",
+    "link": "https://www.uab.gov.tr/duyurular/karayollari-genel-mudurlugu-sozlesmeli-personel-istihdam-edilmesine-iliskin-duyuru-1",
+    "positions": "Sözleşmeli Personel",
+    "start": "2026-12-03",
+    "title": "Karayolları Genel Müdürlüğü Sözleşmeli Personel İstihdam Edilmesine İlişkin Duyuru (1) 03 Aralık 2026"
+   },
+   "last_seen": "2026-12-07",
+   "site": "uab",
+   "status": "baseline",
+   "title": "Karayolları Genel Müdürlüğü Sözleşmeli Personel İstihdam Edilmesine İlişkin Duyuru (1) 03 Aralık 2026",
+   "url": "https://www.uab.gov.tr/duyurular/karayollari-genel-mudurlugu-sozlesmeli-personel-istihdam-edilmesine-iliskin-duyuru-1"
+  },
+  "uab:e5c7ba5125c5746d": {
+   "first_seen": "2026-12-07T06:18:39+03:00",
+   "last_seen": "2026-12-07",
+   "site": "uab",
+   "status": "expired",
+   "title": "Sivil Havacılık Genel Müdürlüğü Sözleşmeli Personel Alımı 04 Eylül 2026",
+   "url": "https://www.uab.gov.tr/duyurular/sivil-havacilik-genel-mueduerluegue-soezlesmeli-personel-alimi-1"
+  },
   "yerelyonetimler:10a2925a3ea361ff": {
    "first_seen": "2026-12-07T01:01:36+03:00",
    "info": {
@@ -8360,7 +10116,20 @@
   "iskur",
   "resmigazete",
   "kamuilan",
-  "ilangov"
+  "ilangov",
+  "aile",
+  "csgb",
+  "csbpersonel",
+  "disisleri",
+  "hmb",
+  "icisleri",
+  "meb",
+  "saglik",
+  "ticaret",
+  "uab",
+  "gsb",
+  "tarim",
+  "ktb"
  ],
  "version": 1
 }

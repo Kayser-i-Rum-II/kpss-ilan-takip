@@ -151,6 +151,71 @@ SITES = [
     },
 ]
 
+# ---------------------------------------------------------------------------
+# Bakanlıkların personel / duyuru sayfaları
+# Bu sayfalarda alım ilanı dışında çok sayıda duyuru (sonuç, sözlü sınav, yer değiştirme...) bulunur:
+#   - title_regex yalnızca alım ilanına benzeyen başlıkları alır,
+#   - ad_parser.NEGATIVE_TITLE sonuç / sözlü sınav vb. duyuruları eler,
+#   - stale_days: son başvuru tarihi bulunamayan ve sayfadaki en yeni tarihi bu kadar günden eski
+#     olan duyuru "süresi geçmiş" sayılır (eski duyurular listede aylarca durur),
+#   - quiet_baseline: ilk taramada Telegram'a özet mesajı gönderilmez.
+# ---------------------------------------------------------------------------
+# (?<![harf]) : "Halim", "talim" gibi kelimelerin içindeki "alım/alim" eşleşmesin
+MINISTRY_TITLE = (r"(?<![a-zçğıöşü])al[ıi]m[ıi]?(?:n[ıa])?(?: |$)|(?<![a-zçğıöşü])alınacak|(?<![a-zçğıöşü])alacak"
+                  r"|giriş sınav|sınav[ıi]? ilan|sınav[ıi]? duyurusu|personel temin|istihdam")
+
+
+def _ministry(key, name, list_url, domains, patterns):
+    return {
+        "key": key, "name": name, "list_urls": [list_url], "domains": domains, "detail_patterns": patterns,
+        "title_regex": MINISTRY_TITLE, "keyword_filter": False, "wait_selector": None,
+        "quiet_baseline": True, "stale_days": 45, "default_institution": name,
+    }
+
+
+SITES += [
+    _ministry("aile", "Aile ve Sosyal Hizmetler Bakanlığı", "https://www.aile.gov.tr/duyurular",
+              ["aile.gov.tr"], [r"(?i)aile\.gov\.tr/duyurular/[^/?#]+"]),
+    _ministry("csgb", "Çalışma ve Sosyal Güvenlik Bakanlığı", "https://www.csgb.gov.tr/duyurular/",
+              ["csgb.gov.tr"], [r"(?i)csgb\.gov\.tr/duyurular/[^/?#]+"]),
+    _ministry("csbpersonel", "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı", "https://personel.csb.gov.tr/duyurular",
+              ["csb.gov.tr"], [r"(?i)-duyuru-\d+"]),
+    _ministry("disisleri", "Dışişleri Bakanlığı", "https://www.mfa.gov.tr/default.tr.mfa",
+              ["mfa.gov.tr"], [r"(?i)mfa\.gov\.tr/[^?#]+\.tr\.mfa"]),
+    _ministry("gsb", "Gençlik ve Spor Bakanlığı", "https://www.gsb.gov.tr/tr/duyurular",
+              ["gsb.gov.tr"], [r"(?i)/tr/duyuru/\d+"]),
+    _ministry("hmb", "Hazine ve Maliye Bakanlığı", "https://www.hmb.gov.tr/kategori/sinav-duyurulari",
+              ["hmb.gov.tr"], [r"(?i)hmb\.gov\.tr/duyuru/"]),
+    _ministry("icisleri", "İçişleri Bakanlığı", "https://www.icisleri.gov.tr/duyurular",
+              ["icisleri.gov.tr"], [r"(?i)icisleri\.gov\.tr/[a-z0-9-]{12,}$"]),
+    _ministry("ktb", "Kültür ve Turizm Bakanlığı", "https://www.ktb.gov.tr/TR-178232/sinav-duyurulari.html",
+              ["ktb.gov.tr"], [r"(?i)ktb\.gov\.tr/TR-\d+/"]),
+    _ministry("meb", "Millî Eğitim Bakanlığı", "https://personel.meb.gov.tr/",
+              ["meb.gov.tr"], [r"(?i)meb\.gov\.tr/.+"]),
+    _ministry("saglik", "Sağlık Bakanlığı", "https://yhgm.saglik.gov.tr/TR-10084/duyurular.html",
+              ["saglik.gov.tr"], [r"(?i)saglik\.gov\.tr/TR-\d+/"]),
+    _ministry("tarim", "Tarım ve Orman Bakanlığı", "https://www.tarimorman.gov.tr/PERGEM",
+              ["tarimorman.gov.tr"], [r"(?i)/PERGEM/Duyuru/\d+"]),
+    _ministry("ticaret", "Ticaret Bakanlığı", "https://personel.ticaret.gov.tr/duyurular",
+              ["ticaret.gov.tr"], [r"(?i)personel\.ticaret\.gov\.tr/duyurular/[^/?#]+"]),
+    _ministry("uab", "Ulaştırma ve Altyapı Bakanlığı", "https://www.uab.gov.tr/duyurular",
+              ["uab.gov.tr"], [r"(?i)uab\.gov\.tr/duyurular/[^/?#]+"]),
+]
+
+# Aynı ilan birden fazla kaynakta çıkarsa hangisi kalsın (öndeki kalır). Listede olmayan
+# kaynaklar (bakanlık siteleri) iskur'dan önce, diğerlerinden sonra gelir.
+DEDUPE_PRIORITY = ["kariyerkapisi", "kamuilan", "ilangov", "resmigazete"]
+DEDUPE_LAST = ["iskur"]
+
+
+def source_rank(site_key: str) -> int:
+    if site_key in DEDUPE_PRIORITY:
+        return DEDUPE_PRIORITY.index(site_key)
+    if site_key in DEDUPE_LAST:
+        return 1000 + DEDUPE_LAST.index(site_key)
+    return 500
+
+
 RESMI_GAZETE = {
     "key": "resmigazete",
     "name": "Resmi Gazete",
