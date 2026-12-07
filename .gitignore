@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+logs/
+debug/
+seen_ads.json.tmp
+.venv/

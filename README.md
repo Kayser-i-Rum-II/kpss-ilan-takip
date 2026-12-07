@@ -1,0 +1,52 @@
+# KPSS Kamu İlanı Takip Botu
+
+6 resmi kaynaktaki aktif kamu personel alımı ilanlarını tarar, yeni ilanları Telegram'a bildirir.
+
+| Kaynak | Ne yapılıyor |
+|---|---|
+| Kariyer Kapısı | Tüm aktif ilanlar + detay analizi |
+| ilan.gov.tr | Personel alım ilanları, anahtar kelime filtresi + detay |
+| kamuilan.sbb.gov.tr | Tüm aktif ilanlar + detay analizi |
+| İŞKUR | Kamu memur + kurum dışı kamu işçi ilanları (PDF dahil) |
+| Resmi Gazete | Günlük "Çeşitli İlanlar" → sadece başlık, kurum, link |
+| Yerel Yönetimler (ÇŞİDB) | Belediye/mahalli idare duyuruları, anahtar kelime filtresi |
+
+## Dosyalar
+- `main.py` – akış (ilk çalıştırma, yeni ilan tespiti, bildirim)
+- `scraper.py` – Playwright + BeautifulSoup kazıma, PDF metni okuma
+- `ad_parser.py` – tarih, eğitim (P94/P93/P3/KPSS şartsız), il, kurum, kadro çıkarımı
+- `notifier.py` – Telegram mesajları
+- `storage.py` – `seen_ads.json`
+- `config.py` – site adresleri ve link desenleri (**site yapısı değişirse burayı düzenleyin**)
+
+## Kurulum (yerel)
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python -m playwright install chromium
+cp .env.example .env        # token ve chat id'yi yazın
+python main.py --test-telegram
+python main.py              # ilk çalıştırma: sadece kaydeder
+```
+
+## Faydalı komutlar
+- `python main.py --dry-run` → mesajları ekrana basar, kayıt tutmaz
+- `python main.py --debug --site kamuilan` → liste sayfasının HTML'i ve ekran görüntüsü `debug/` klasörüne
+- `python main.py --reset-site iskur` → siteyi ilk çalıştırma moduna döndürür
+
+## Bilinmesi gerekenler
+- Link desenleri genel tutuldu; bir site logda sürekli "Hiç ilan linki bulunamadı" diyorsa
+  `--debug` ile sayfayı inceleyip `config.py` içindeki `list_urls` / `detail_patterns` değerini güncelleyin.
+  Özellikle **ilan.gov.tr kategori adresini** tarayıcıda açıp kontrol edin.
+- Bazı kamu siteleri yurt dışı IP'lerini engelleyebilir. GitHub Actions sunucuları yurt dışında olduğu için
+  bir site Actions'ta sürekli hata verip bilgisayarınızda çalışıyorsa, o siteyi kendi bilgisayarınızda
+  (cron / Görev Zamanlayıcı) veya self-hosted runner ile çalıştırın.
+- Bitiş tarihi bulunamayan ilanlar elenmez, "İlan detayında belirtilmemiş" yazılır.
+- Şehir tespiti metindeki il adlarına dayanır; kurum adresindeki il de listeye girebilir.
+- **İlk çalıştırma:** bir kaynak ilk kez tarandığında mevcut ilanlar tek tek bildirilmez; kaynak başına tek bir
+  "Kaynak takibe alındı" özet mesajı gelir (`FIRST_RUN_SUMMARY_ITEMS`, 0 = kapalı). Sonraki çalıştırmalarda
+  yalnızca yeni çıkan ilanlar bildirilir.
+- **İŞKUR:** ilanlar haritadan il seçilince listelendiği için program ilanı olan her ilin sayfasını ayrı ayrı açar
+  (~2 dk sürer). PDF'ler otomatik indirmeye kapalı; il ve son başvuru tarihi liste tablosundan alınır.
+- **Kamu İlan (SBB):** linklerdeki `kod=` her yüklemede değiştiği için ilan kimliği başlıktan üretilir (`id_from`).
+- **Resmi Gazete:** başlıklar yalnızca kurum adı olduğundan her ilanın PDF metni okunup personel alımı olanlar seçilir.
