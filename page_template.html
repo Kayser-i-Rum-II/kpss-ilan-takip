@@ -29,6 +29,13 @@
     display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; position: sticky; top: 0; z-index: 5; }
   header.top h1 { font-size: 19px; margin: 0; font-weight: 650; }
   header.top .meta { color: var(--muted); font-size: 13px; }
+  header.top a.switch { font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid var(--line);
+    border-radius: 999px; padding: 3px 12px; background: var(--bg); }
+  header.top a.switch:hover { border-color: var(--accent); }
+  .notice { background: var(--amber-soft); color: var(--amber); padding: 9px 24px; font-size: 13.5px;
+    border-bottom: 1px solid var(--line); }
+  .badge.miss { background: var(--amber-soft); color: var(--amber); font-weight: 600; }
+  .missing { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 12.5px; color: var(--muted); }
   header.top .count { margin-left: auto; font-size: 13px; color: var(--muted); }
   header.top .count b { color: var(--text); font-size: 15px; }
 
@@ -110,8 +117,10 @@
 <header class="top">
   <h1>Kamu İlan Takip</h1>
   <span class="meta" id="updated"></span>
+  <a class="switch" id="switch" hidden></a>
   <span class="count" id="count"></span>
 </header>
+<div class="notice" id="notice" hidden></div>
 
 <div class="layout">
   <aside>
@@ -174,10 +183,11 @@
   });
 
   var saved = {};
-  try { saved = JSON.parse(localStorage.getItem("kpssView") || "{}"); } catch (e) {}
-  var st = { site: null, city: null, q: "", edu: {}, group: saved.group || "site", sort: saved.sort || "end",
+  var VIEW = DATA.view || "main", STORE_KEY = "kpssView:" + VIEW;
+  try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) {}
+  var st = { site: null, city: null, q: "", edu: {}, group: saved.group || (VIEW === "eksik" ? "city" : "site"), sort: saved.sort || "end",
              nation: saved.nation !== false, cityFind: "" };
-  function persist() { try { localStorage.setItem("kpssView", JSON.stringify({ group: st.group, sort: st.sort, nation: st.nation })); } catch (e) {} }
+  function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ group: st.group, sort: st.sort, nation: st.nation })); } catch (e) {} }
 
   function match(a, skip) {
     if (skip !== "site" && st.site && a.site !== st.site) return false;
@@ -214,12 +224,17 @@
     if (a.pos) rows += "<dt>Kadro</dt><dd>" + esc(a.pos) + "</dd>";
     if (a.edu) rows += "<dt>Eğitim</dt><dd>" + esc(a.edu) + "</dd>";
     if (dates) rows += "<dt>Başvuru</dt><dd>" + esc(dates) + "</dd>";
+    var miss = [];
+    if (!a.edu) miss.push("Eğitim / KPSS türü");
+    if (!a.end) miss.push("Son başvuru tarihi");
+    var missHtml = VIEW === "eksik" && miss.length ? '<div class="missing">Eksik: ' + miss.map(function (m) {
+      return '<span class="badge miss">' + m + "</span>"; }).join("") + "</div>" : "";
     var byTitle = a.site === "kamuilan";
     return '<article class="card"><div class="row1"><span class="src">' + esc(srcName[a.site] || a.site) + "</span><span>" +
       (a.isNew ? '<span class="badge new">Yeni</span>' : "") + badge + "</span></div>" +
       "<h3>" + esc(a.title) + "</h3>" +
       (a.inst && low(a.title).indexOf(low(a.inst)) < 0 ? '<div class="inst">' + esc(a.inst) + "</div>" : "") +
-      (rows ? '<dl class="kv">' + rows + "</dl>" : "") +
+      (rows ? '<dl class="kv">' + rows + "</dl>" : "") + missHtml +
       '<div class="foot"><span class="hint">' + (byTitle ? "Bu sitede ilan, başlığından bulunur" : "") + "</span>" +
       '<a class="open" target="_blank" rel="noopener" href="' + esc(a.link) + '">' + (byTitle ? "Siteyi aç" : "İlanı aç") + "</a></div></article>";
   }
@@ -306,6 +321,19 @@
 
   // Kurulum
   document.getElementById("updated").textContent = DATA.generated ? "Son güncelleme: " + DATA.generated : "";
+  if (VIEW === "eksik") {
+    document.title = "Eksik bilgili ilanlar – Kamu İlan Takip";
+    document.querySelector("header.top h1").textContent = "Eksik bilgili ilanlar";
+    var nt = document.getElementById("notice");
+    nt.hidden = false;
+    nt.textContent = "Bu sayfadaki ilanların eğitim düzeyi (KPSS türü) ya da son başvuru tarihi ilan metninden " +
+      "çıkarılamadı. İlanı açıp kendiniz inceleyin; eksik alan her kartta sarı etiketle belirtilir.";
+  }
+  if (DATA.other) {
+    var sw = document.getElementById("switch");
+    sw.hidden = false; sw.href = DATA.other.href;
+    sw.textContent = DATA.other.label + " (" + DATA.other.count + ") →";
+  }
   document.getElementById("foot").innerHTML = "Bilgiler ilan metinlerinden otomatik çıkarılır; şehir, eğitim ve tarih hatalı ya da eksik olabilir. " +
     "Başvurmadan önce mutlaka ilanın aslını okuyun. Kaynaklar: " + DATA.sources.map(function (s) {
       return '<a target="_blank" rel="noopener" href="' + esc(s.url) + '">' + esc(s.name) + "</a>"; }).join(" · ");

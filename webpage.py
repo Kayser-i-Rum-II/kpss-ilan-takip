@@ -58,21 +58,40 @@ def collect(store) -> list[dict]:
     return items
 
 
-def build(store, path: str) -> int:
-    items = collect(store)
-    data = {
-        "generated": datetime.now(TZ).strftime("%d.%m.%Y %H:%M"),
-        "sources": _sources(),
-        "ads": items,
-    }
+def is_incomplete(item: dict) -> bool:
+    """Eğitim düzeyi ya da son başvuru tarihi çıkarılamamış ilan (elle incelenecek)."""
+    return not item["edu"] or not item["end"]
+
+
+def _write(path: str, template: str, data: dict):
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    with open(TEMPLATE, encoding="utf-8") as f:
-        html = f.read()
-    assert "/*__DATA__*/null" in html, "page_template.html içinde veri yer tutucusu yok"
-    html = html.replace("/*__DATA__*/null", payload)
+    html = template.replace("/*__DATA__*/null", payload)
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
     os.replace(tmp, path)
+
+
+def build(store, path: str) -> int:
+    """İki sayfa üretir:
+      <path>                    → bilgisi tam ilanlar
+      <klasör>/eksik/index.html → eğitim ya da son başvuru tarihi boş olanlar (şehre göre gruplu)
+    """
+    items = collect(store)
+    complete = [i for i in items if not is_incomplete(i)]
+    incomplete = [i for i in items if is_incomplete(i)]
+    with open(TEMPLATE, encoding="utf-8") as f:
+        template = f.read()
+    assert "/*__DATA__*/null" in template, "page_template.html içinde veri yer tutucusu yok"
+    base = {"generated": datetime.now(TZ).strftime("%d.%m.%Y %H:%M"), "sources": _sources()}
+    folder = os.path.dirname(path) or "."
+    _write(path, template, {
+        **base, "view": "main", "ads": complete,
+        "other": {"href": "eksik/index.html", "label": "Eksik bilgili ilanlar", "count": len(incomplete)},
+    })
+    _write(os.path.join(folder, "eksik", "index.html"), template, {
+        **base, "view": "eksik", "ads": incomplete,
+        "other": {"href": "../index.html", "label": "Bilgisi tam ilanlar", "count": len(complete)},
+    })
     return len(items)

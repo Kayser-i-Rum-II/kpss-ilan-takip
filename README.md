@@ -62,3 +62,6 @@ göre gruplama, şehir/kaynak/eğitim filtresi, arama ve son başvuru tarihine g
 - `python main.py --backfill` kayıtlı ilanların eksik ayrıntılarını (şehir, tarih, kurum) tek seferde tamamlar;
   normal çalışmada bu, site başına `BACKFILL_PER_RUN` (40) ilanla sınırlıdır.
 - Sayfanın tasarımı `page_template.html`, veri hazırlığı `webpage.py` içindedir.
+- **Eksik bilgili ilanlar ayrı tutulur:** eğitim düzeyi ya da son başvuru tarihi çıkarılamayan ilanlar ana sayfada
+  gösterilmez; `docs/eksik/index.html` sayfasında, şehre göre gruplu ve eksik alanı etiketli olarak listelenir.
+  İki sayfa üst bardaki bağlantıyla birbirine geçer.
