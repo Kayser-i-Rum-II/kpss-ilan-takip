@@ -51,29 +51,31 @@ python main.py              # ilk çalıştırma: sadece kaydeder
 - **Kamu İlan (SBB):** linklerdeki `kod=` her yüklemede değiştiği için ilan kimliği başlıktan üretilir (`id_from`).
 - **Resmi Gazete:** başlıklar yalnızca kurum adı olduğundan her ilanın PDF metni okunup personel alımı olanlar seçilir.
 
-## Web sayfası (tüm ilanlar, kaynak ve şehre göre)
-Program her çalıştığında `docs/index.html` dosyasını yeniden üretir: yayındaki tüm ilanlar; kaynağa veya şehre
-göre gruplama, şehir/kaynak/eğitim filtresi, arama ve son başvuru tarihine göre sıralama.
+## Web sayfası (harita üzerinde il il ilanlar)
+Program her çalıştığında `docs/` altındaki üç sayfayı yeniden üretir:
 
-- **Bilgisayarda:** `docs/index.html` dosyasına çift tıklayın (internet gerekmez, tek dosya).
-- **Her yerden (telefon dahil):** GitHub'da *Settings → Pages → Deploy from a branch → `main` / `/docs`* seçin;
-  sayfa `https://<kullanıcı>.github.io/<repo>/` adresinde yayınlanır ve her Actions çalışmasında güncellenir.
-- `python main.py --build-page` siteleri taramadan sadece sayfayı yeniden üretir.
-- `python main.py --backfill` kayıtlı ilanların eksik ayrıntılarını (şehir, tarih, kurum) tek seferde tamamlar;
-  normal çalışmada bu, site başına `BACKFILL_PER_RUN` (40) ilanla sınırlıdır.
-- Sayfanın tasarımı `page_template.html`, veri hazırlığı `webpage.py` içindedir.
-- **Eksik bilgili ilanlar ayrı tutulur:** eğitim düzeyi ya da son başvuru tarihi çıkarılamayan ilanlar ana sayfada
-  gösterilmez; `docs/eksik/index.html` sayfasında, şehre göre gruplu ve eksik alanı etiketli olarak listelenir.
-  İki sayfa üst bardaki bağlantıyla birbirine geçer.
-- **Eğitim / KPSS ayrımı:** sayfalarda ilanlar Lisans (P3), Önlisans (P93), Ortaöğretim (P94) ve KPSS şartsız olarak
-  gruplanır ve sol menüden süzülür. "KPSS şartsız" bir çıkarımdır: ilan işçi alımıysa ya da okunan ilan metninde
-  KPSS hiç geçmiyorsa verilir (`ad_parser.education_with_kpss`). Yalnızca KPSS şartsız olduğu bilinen ama eğitim
-  düzeyi çıkarılamayan ilanlar "eksik" sayfasında kalır.
-- **ilan.gov.tr:** yalnızca "Personel Alımı" listesi taranır (`/ilan/tum-ilanlar/personel-alimi?ats=5`, tüm sayfalar);
-  ihale vb. ilanlar alınmaz. Şehir, listedeki kurum ilinden değil ilan metninden çıkarılır.
-- **Akademik ilanlar ayrı tutulur:** öğretim üyesi / öğretim elemanı / araştırma görevlisi ilanları Telegram'a
-  gönderilmez; `docs/akademik/index.html` sayfasında listelenir. `.env` içinde `INCLUDE_ACADEMIC=1` yapılırsa
-  normal ilan gibi işlenir ve bildirilir.
+- `docs/index.html` — **açılış:** iki büyük buton (KPSS · Memuriyet, Akademik Alım).
+- `docs/kpss/index.html` — **Türkiye haritası:** her ilin üzerinde ilan sayısı (zemin koyulaştıkça ilan artar).
+  İmleçle ilin üzerine gelince kalan süreye göre döküm açılır (kırmızı: bugün son gün, sarı: 1–3 gün,
+  yeşil: 4 gün ve üzeri, gri: tarih yok). İle tıklayınca ilanları altta listelenir; arama, eğitim/KPSS,
+  kaynak filtresi ve sıralama vardır. Sağdaki "Kalan süreye göre" paneli ilanları aciliyete göre süzer.
+  Eğitim düzeyi ya da son başvuru tarihi çıkarılamayan ilanlar sağdaki **"Eksik bilgili ilanlar"** panelinde durur.
+- `docs/akademik/index.html` — aynı düzen, akademik personel ilanları (Telegram'a gönderilmez).
+
+Nasıl açılır:
+- **Bilgisayarda:** `docs/index.html` dosyasına çift tıklayın (internet gerekmez).
+- **Her yerden:** GitHub'da *Settings → Pages → Deploy from a branch → `main` / `/docs`*.
+
+Dosyalar: `landing_template.html` (açılış), `page_template.html` (harita sayfası), `webpage.py` (veri hazırlığı),
+`turkiye_harita.json` (il sınırları; kaynak: dnomak/svg-turkiye-haritasi, MIT lisansı, © 2015 Doğukan Güven Nomak).
+`python main.py --build-page` siteleri taramadan sayfaları yeniden üretir; `--backfill` eksik ayrıntıları tamamlar.
+
+Sınıflandırma kuralları:
+- **Eğitim / KPSS:** Lisans (P3), Önlisans (P93), Ortaöğretim (P94), KPSS şartsız. "KPSS şartsız" bir çıkarımdır:
+  ilan işçi alımıysa ya da okunan ilan metninde KPSS hiç geçmiyorsa verilir (`ad_parser.education_with_kpss`).
+- **Akademik:** öğretim üyesi / öğretim elemanı / araştırma görevlisi ilanları. `.env` içinde `INCLUDE_ACADEMIC=1`
+  yapılırsa normal ilan gibi işlenir ve bildirilir.
+- **ilan.gov.tr:** yalnızca "Personel Alımı" listesi taranır (tüm sayfalar); şehir ilan metninden çıkarılır.
 
 ## Otomatik çalıştırma (bilgisayarda, günlük)
 Kariyer Kapısı, Kamu İlan ve Yerel Yönetimler yurt dışı IP'lerine içerik vermediği için bot GitHub Actions'ta

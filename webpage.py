@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 import config
 from ad_parser import TZ, today
 
-TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "page_template.html")
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 # Bitiş tarihi bilinmeyen ilan, listede en son bu kadar gün önce görüldüyse hâlâ yayında sayılır
 STALE_DAYS = 3
@@ -68,9 +68,11 @@ def is_incomplete(item: dict) -> bool:
     return not any(k in item["edu"] for k in EDU_LEVEL_KEYS) or not item["end"]
 
 
-def _write(path: str, template: str, data: dict):
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    html = template.replace("/*__DATA__*/null", payload)
+def _dump(data) -> str:
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def _write(path: str, html: str):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
@@ -78,31 +80,45 @@ def _write(path: str, template: str, data: dict):
     os.replace(tmp, path)
 
 
+def _read(name: str) -> str:
+    with open(os.path.join(HERE, name), encoding="utf-8") as f:
+        return f.read()
+
+
 def build(store, path: str) -> int:
     """Üç sayfa üretir:
-      <path>                       → bilgisi tam ilanlar
-      <klasör>/eksik/index.html    → eğitim ya da son başvuru tarihi boş olanlar (şehre göre gruplu)
-      <klasör>/akademik/index.html → akademik personel ilanları (öğretim üyesi, araştırma görevlisi...)
+      <path>                       → açılış sayfası: iki büyük buton (KPSS / Memuriyet, Akademik Alım)
+      <klasör>/kpss/index.html     → Türkiye haritası + ilanlar; eksik bilgili ilanlar sağ panelde
+      <klasör>/akademik/index.html → aynı düzen, akademik personel ilanları
     """
     items = collect(store)
+    for i in items:
+        i["eksik"] = not i["academic"] and is_incomplete(i)
     academic = [i for i in items if i["academic"]]
     normal = [i for i in items if not i["academic"]]
-    complete = [i for i in normal if not is_incomplete(i)]
-    incomplete = [i for i in normal if is_incomplete(i)]
-    with open(TEMPLATE, encoding="utf-8") as f:
-        template = f.read()
-    assert "/*__DATA__*/null" in template, "page_template.html içinde veri yer tutucusu yok"
     base = {"generated": datetime.now(TZ).strftime("%d.%m.%Y %H:%M"), "sources": _sources()}
     folder = os.path.dirname(path) or "."
-    pages = {
-        "main": ("", "Bilgisi tam ilanlar", complete),
-        "eksik": ("eksik/", "Eksik bilgili ilanlar", incomplete),
-        "akademik": ("akademik/", "Akademik ilanlar", academic),
-    }
-    for view, (sub_dir, _, ads) in pages.items():
-        up = "../" if sub_dir else ""
-        links = [{"href": f"{up}{d}index.html", "label": label, "count": len(a)}
-                 for v, (d, label, a) in pages.items() if v != view]
-        _write(os.path.join(folder, sub_dir, "index.html") if sub_dir else path, template,
-               {**base, "view": view, "ads": ads, "links": links})
+
+    page = _read("page_template.html")
+    assert "/*__DATA__*/null" in page and "/*__MAP__*/null" in page, "page_template.html yer tutucuları eksik"
+    page = page.replace("/*__MAP__*/null", _read("turkiye_harita.json").replace("</", "<\\/"))
+    for view, ads in (("kpss", normal), ("akademik", academic)):
+        _write(os.path.join(folder, view, "index.html"),
+               page.replace("/*__DATA__*/null", _dump({**base, "view": view, "ads": ads})))
+
+    landing = _read("landing_template.html")
+    assert "/*__DATA__*/null" in landing, "landing_template.html içinde veri yer tutucusu yok"
+    _write(path, landing.replace("/*__DATA__*/null", _dump({
+        "generated": base["generated"],
+        "kpss": {"total": len(normal), "eksik": sum(1 for i in normal if i["eksik"])},
+        "akademik": {"total": len(academic)},
+    })))
+
+    old = os.path.join(folder, "eksik", "index.html")  # eski ayrı "eksik" sayfası artık kpss sayfasının paneli
+    if os.path.exists(old):
+        os.remove(old)
+        try:
+            os.rmdir(os.path.dirname(old))
+        except OSError:
+            pass
     return len(items)

@@ -5,390 +5,154 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kamu İlan Takip</title>
 <style>
-  :root {
-    --bg: #f4f5f7; --panel: #ffffff; --line: #e2e5ea; --text: #1b2330; --muted: #627084;
-    --accent: #0b6e69; --accent-soft: #e2f1f0; --chip: #eef0f4;
-    --red: #b3261e; --red-soft: #fbe9e7; --amber: #8a5a00; --amber-soft: #fdf1d6;
-    --new: #1d5fbf; --new-soft: #e4edfb; --shadow: 0 1px 2px rgba(20, 30, 50, .06);
-  }
+  :root { --bg: #f4f1ea; --text: #1d2430; --muted: #66707f; --line: #ded8cb;
+          --red1: #d3122a; --red2: #96091a; --tq1: #12939a; --tq2: #0a5560; }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #12161c; --panel: #1b212a; --line: #2c3541; --text: #e6eaf0; --muted: #95a2b4;
-      --accent: #5cc8c1; --accent-soft: #17393a; --chip: #262e39;
-      --red: #ff9c94; --red-soft: #47211f; --amber: #f2c46a; --amber-soft: #40321a;
-      --new: #8fb8f7; --new-soft: #1d2f4b; --shadow: none;
-    }
+    :root { --bg: #12151a; --text: #eceff3; --muted: #9aa5b5; --line: #2b323d; }
   }
   * { box-sizing: border-box; }
+  html, body { height: 100%; }
   body { margin: 0; background: var(--bg); color: var(--text);
-    font: 15px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
-  button, input, select { font: inherit; color: inherit; }
-  a { color: var(--accent); }
+    font: 16px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 20px; }
+  .head { text-align: center; margin-bottom: 26px; }
+  .motifs { display: flex; gap: 14px; justify-content: center; align-items: center; margin-bottom: 12px; color: var(--red1); }
+  .motifs svg { height: 26px; width: auto; }
+  .motifs .tq { color: var(--tq1); }
+  .motifs .gok { font-family: "Segoe UI Historic", "Noto Sans Old Turkic", sans-serif; font-size: 24px; line-height: 1; color: var(--tq1); }
+  h1 { margin: 0; font-size: clamp(26px, 4vw, 38px); font-weight: 700; letter-spacing: -.01em; }
+  .head p { margin: 6px 0 0; color: var(--muted); }
 
-  header.top { background: var(--panel); border-bottom: 1px solid var(--line); padding: 14px 24px;
-    display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; position: sticky; top: 0; z-index: 5; }
-  header.top h1 { font-size: 19px; margin: 0; font-weight: 650; }
-  header.top .meta { color: var(--muted); font-size: 13px; }
-  header.top .switches { display: inline-flex; flex-wrap: wrap; gap: 6px; }
-  header.top a.switch { font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid var(--line);
-    border-radius: 999px; padding: 3px 12px; background: var(--bg); }
-  header.top a.switch:hover { border-color: var(--accent); }
-  .notice { background: var(--amber-soft); color: var(--amber); padding: 9px 24px; font-size: 13.5px;
-    border-bottom: 1px solid var(--line); }
-  .badge.miss { background: var(--amber-soft); color: var(--amber); font-weight: 600; }
-  .missing { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 12.5px; color: var(--muted); }
-  header.top .count { margin-left: auto; font-size: 13px; color: var(--muted); }
-  header.top .count b { color: var(--text); font-size: 15px; }
-
-  .layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 20px; padding: 20px 24px;
-    max-width: 1500px; margin: 0 auto; align-items: start; }
-  aside { position: sticky; top: 70px; max-height: calc(100vh - 90px); overflow: auto;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
-  aside h2 { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted);
-    margin: 14px 0 6px; font-weight: 600; }
-  aside h2:first-child { margin-top: 0; }
-  .nav { list-style: none; margin: 0; padding: 0; }
-  .nav button { width: 100%; display: flex; justify-content: space-between; gap: 8px; text-align: left;
-    background: none; border: 0; border-radius: 6px; padding: 6px 8px; cursor: pointer; }
-  .nav button:hover { background: var(--chip); }
-  .nav button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-  .nav button .n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 400; }
-  .nav button.zero { opacity: .45; }
-  #cityFind { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
-    background: var(--bg); margin-bottom: 6px; }
-  label.check { display: flex; gap: 6px; align-items: flex-start; font-size: 13px; color: var(--muted); margin: 6px 2px; }
-
-  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
-  #q { flex: 1 1 260px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
-  select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
-  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
-  .seg button { border: 0; background: none; padding: 8px 12px; cursor: pointer; border-right: 1px solid var(--line); }
-  .seg button:last-child { border-right: 0; }
-  .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-  .edu { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; align-items: center; }
-  .edu span.lbl { color: var(--muted); font-size: 13px; margin-right: 2px; }
-  .pill { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 4px 11px;
-    cursor: pointer; font-size: 13px; }
-  .pill[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-  .active-filters { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-  .active-filters button { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0 0 0 6px; text-decoration: underline; }
-
-  details.group { margin-bottom: 14px; }
-  details.group > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px;
-    font-weight: 650; font-size: 16px; padding: 8px 4px; border-bottom: 2px solid var(--line); margin-bottom: 10px; }
-  details.group > summary::-webkit-details-marker { display: none; }
-  details.group > summary::before { content: "▸"; color: var(--muted); font-size: 13px; width: 12px; }
-  details.group[open] > summary::before { content: "▾"; }
-  details.group > summary .n { color: var(--muted); font-weight: 400; font-size: 13px; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
-
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px;
-    display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow); }
-  .card .row1 { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
-  .src { font-size: 12px; color: var(--muted); }
-  .badge { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 2px 8px; white-space: nowrap;
-    background: var(--chip); color: var(--muted); }
-  .badge.red { background: var(--red-soft); color: var(--red); }
-  .badge.amber { background: var(--amber-soft); color: var(--amber); }
-  .badge.new { background: var(--new-soft); color: var(--new); margin-right: 4px; }
-  .card h3 { margin: 0; font-size: 15px; font-weight: 620; line-height: 1.35; overflow-wrap: anywhere; }
-  .card .inst { color: var(--muted); font-size: 13px; }
-  .kv { display: grid; grid-template-columns: 76px 1fr; gap: 3px 8px; font-size: 13px; margin: 0; }
-  .kv dt { color: var(--muted); }
-  .kv dd { margin: 0; overflow-wrap: anywhere; }
-  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
-  .chip { background: var(--chip); border-radius: 5px; padding: 1px 7px; font-size: 12.5px; }
-  .card .foot { margin-top: auto; padding-top: 4px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .card .foot a.open { background: var(--accent); color: var(--panel); text-decoration: none; padding: 6px 12px;
-    border-radius: 7px; font-weight: 600; font-size: 13px; }
-  .card .foot .hint { font-size: 12px; color: var(--muted); }
-  .empty { padding: 50px 20px; text-align: center; color: var(--muted); background: var(--panel);
-    border: 1px dashed var(--line); border-radius: 10px; }
-  footer { color: var(--muted); font-size: 12.5px; padding: 6px 24px 30px; max-width: 1500px; margin: 0 auto; }
-
-  @media (max-width: 860px) {
-    .layout { grid-template-columns: 1fr; padding: 14px; }
-    aside { position: static; max-height: 300px; }
-    header.top { padding: 12px 14px; position: static; }
-    .cards { grid-template-columns: 1fr; }
+  .gate { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; width: min(1180px, 100%); }
+  a.door { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
+    min-height: clamp(420px, 62vh, 540px); border-radius: 22px; padding: 30px 32px; color: #fff; text-decoration: none;
+    box-shadow: 0 10px 30px rgba(20, 20, 30, .18); transition: transform .16s ease, box-shadow .16s ease; isolation: isolate; }
+  a.door:hover, a.door:focus-visible { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(20, 20, 30, .28); outline: none; }
+  a.door:focus-visible { box-shadow: 0 0 0 4px var(--text), 0 18px 40px rgba(20, 20, 30, .28); }
+  a.kpss { background: linear-gradient(150deg, var(--red1), var(--red2)); }
+  a.akad { background: linear-gradient(150deg, var(--tq1), var(--tq2)); }
+  .art { position: relative; flex: 1 1 auto; min-height: 190px; margin-bottom: 22px; display: flex; align-items: center; }
+  .art svg.main { height: 100%; max-height: 230px; width: auto; max-width: 62%; }
+  a.akad .art { justify-content: flex-end; }
+  a.akad .art svg.main { max-width: 46%; }
+  .medal { position: absolute; top: 0; right: 0; width: 92px; height: 92px; border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .7); display: grid; place-items: center; background: rgba(255, 255, 255, .08); }
+  .medal svg { width: 52px; height: 52px; }
+  .medal small { position: absolute; bottom: -22px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .8; white-space: nowrap; }
+  .gok-big { position: absolute; left: 0; top: 50%; transform: translateY(-50%); text-align: left; }
+  .gok-big span { display: block; font-family: "Segoe UI Historic", "Noto Sans Old Turkic", sans-serif;
+    font-size: clamp(52px, 7vw, 84px); line-height: 1; }
+  .gok-big small { display: block; margin-top: 6px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+  .tulips { position: absolute; z-index: -1; right: 0; bottom: 0; left: 0; height: 74px; opacity: .16;
+    background-repeat: repeat-x; background-position: 0 100%; background-size: 46px 74px; }
+  .door h2 { margin: 0; font-size: clamp(26px, 3.2vw, 36px); font-weight: 750; letter-spacing: -.01em; }
+  .door p { margin: 6px 0 0; font-size: 15.5px; opacity: .92; max-width: 34em; }
+  .door .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .door .stat { background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px;
+    padding: 4px 13px; font-size: 14px; }
+  .door .stat b { font-size: 16px; }
+  .door .go { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+    background: #fff; border-radius: 999px; padding: 10px 20px; font-weight: 700; font-size: 15.5px; }
+  a.kpss .go { color: var(--red2); }
+  a.akad .go { color: var(--tq2); }
+  footer { margin-top: 24px; color: var(--muted); font-size: 13px; text-align: center; }
+  @media (max-width: 820px) {
+    body { justify-content: flex-start; }
+    .gate { grid-template-columns: 1fr; gap: 18px; }
+    a.door { min-height: 300px; padding: 24px; }
   }
 </style>
 </head>
 <body>
-<header class="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Ay-yıldız -->
+    <symbol id="ayyildiz" viewBox="0 0 170 140">
+      <mask id="hilal"><rect width="170" height="140" fill="#000"/><circle cx="62" cy="70" r="56" fill="#fff"/><circle cx="78" cy="70" r="45" fill="#000"/></mask>
+      <rect width="170" height="140" fill="currentColor" mask="url(#hilal)"/>
+      <polygon fill="currentColor" points="100,70 119.4,63.7 119.4,43.4 131.4,59.8 150.8,53.5 138.8,70 150.8,86.5 131.4,80.2 119.4,96.6 119.4,76.3"/>
+    </symbol>
+    <!-- Kayı boyu tamgası (IYI) -->
+    <symbol id="kayi" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 14V86M82 14V86M50 86V48M50 60L30 14M50 60L70 14"/>
+      </g>
+    </symbol>
+    <!-- Lale -->
+    <symbol id="lale" viewBox="0 0 60 100">
+      <path fill="currentColor" d="M10 14C10 40 14 60 30 62C46 60 50 40 50 14C44 20 38 26 36 33C34 23 32 13 30 6C28 13 26 23 24 33C22 26 16 20 10 14Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M30 62V96"/>
+      <path fill="currentColor" d="M30 90C18 87 11 76 10 66C21 69 28 78 30 90ZM30 90C42 87 49 76 50 66C39 69 32 78 30 90Z"/>
+    </symbol>
+    <!-- Selçuklu çift başlı kartalı (sadeleştirilmiş) -->
+    <symbol id="kartal" viewBox="0 0 200 210">
+      <g fill="currentColor">
+        <path d="M100 58C119 58 128 82 128 108C128 136 113 156 100 168C87 156 72 136 72 108C72 82 81 58 100 58Z"/>
+        <g id="kartal-yari">
+          <path d="M104 70C103 50 111 33 128 28C138 25 147 30 154 38L139 42C135 39 130 41 128 46C122 52 119 60 120 72Z"/>
+          <path d="M126 82C150 66 176 68 194 52C194 78 188 94 176 104C182 105 187 108 191 113C180 124 167 128 154 125C159 129 163 135 165 142C151 146 138 141 126 128Z"/>
+          <path d="M112 150L134 172L144 168L139 178L148 186L136 185L132 196L126 184L114 186L121 176Z"/>
+        </g>
+        <use href="#kartal-yari" transform="translate(200 0) scale(-1 1)"/>
+        <path d="M100 162L86 196L96 190L100 206L104 190L114 196Z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="head">
+  <div class="motifs" aria-hidden="true">
+    <svg viewBox="0 0 60 100"><use href="#lale"/></svg>
+    <svg viewBox="0 0 100 100"><use href="#kayi"/></svg>
+    <svg viewBox="0 0 170 140" style="height:34px"><use href="#ayyildiz"/></svg>
+    <span class="gok" dir="rtl">&#x10C45;&#x10C07;&#x10C3C;&#x10C1A;</span>
+    <svg class="tq" viewBox="0 0 200 210" style="height:32px"><use href="#kartal"/></svg>
+    <svg class="tq" viewBox="0 0 60 100"><use href="#lale"/></svg>
+  </div>
   <h1>Kamu İlan Takip</h1>
-  <span class="meta" id="updated"></span>
-  <span class="switches" id="switch"></span>
-  <span class="count" id="count"></span>
-</header>
-<div class="notice" id="notice" hidden></div>
-
-<div class="layout">
-  <aside>
-    <h2>Kaynak</h2>
-    <ul class="nav" id="sources"></ul>
-    <h2>Eğitim / KPSS</h2>
-    <ul class="nav" id="edus"></ul>
-    <h2>Şehir</h2>
-    <input id="cityFind" type="search" placeholder="Şehir ara…" aria-label="Şehir ara">
-    <label class="check"><input type="checkbox" id="withNation" checked>
-      <span>Şehir seçiliyken “Türkiye geneli” ilanlarını da göster</span></label>
-    <ul class="nav" id="cities"></ul>
-  </aside>
-
-  <main>
-    <div class="toolbar">
-      <input id="q" type="search" placeholder="İlan, kurum veya kadro ara…" aria-label="İlan ara">
-      <div class="seg" role="group" aria-label="Gruplama">
-        <button data-group="edu">Eğitime göre</button>
-        <button data-group="site">Kaynağa göre</button>
-        <button data-group="city">Şehre göre</button>
-        <button data-group="none">Tek liste</button>
-      </div>
-      <select id="sort" aria-label="Sıralama">
-        <option value="end">Son başvurusu yakın olan önce</option>
-        <option value="first">En yeni eklenen önce</option>
-        <option value="inst">Kuruma göre (A–Z)</option>
-      </select>
-    </div>
-    <div class="active-filters" id="active" hidden></div>
-    <div id="list"></div>
-  </main>
+  <p id="updated">Kamu personel alım ilanları, il il</p>
 </div>
-<footer id="foot"></footer>
 
-<script id="data" type="application/json">{"generated":"07.12.2026 05:15","sources":[{"key":"kariyerkapisi","name":"Kariyer Kapısı","url":"https://kariyerkapisi.gov.tr/isealim"},{"key":"ilangov","name":"Basın İlan Kurumu (ilan.gov.tr)","url":"https://www.ilan.gov.tr/ilan/tum-ilanlar/personel-alimi?ats=5"},{"key":"kamuilan","name":"Kamu İlan (SBB)","url":"https://kamuilan.sbb.gov.tr/"},{"key":"iskur","name":"İŞKUR Kamu İlanları","url":"https://iskur.gov.tr/ilanlar/kamu-memur-alim-ilanlari/"},{"key":"yerelyonetimler","name":"ÇŞİDB Yerel Yönetimler","url":"https://yerelyonetimler.csb.gov.tr/duyurular"},{"key":"resmigazete","name":"Resmi Gazete","url":"https://www.resmigazete.gov.tr/"}],"view":"main","ads":[{"id":"ilangov:07c4e94ee188d472","academic":false,"site":"ilangov","title":"Kırşehir İli Mucur Belediye Başkanlığından Memur Alım İlanı","inst":"Kırşehir İli Mucur Belediye Başkanlığı","pos":"Memur","edu":"Lisans (P3)","cities":["Kırşehir"],"start":"2027-01-18","end":"2027-01-20","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2312483/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-kirsehir ili mucur belediye baskanligindan-memur-alim-ilani"},{"id":"ilangov:0ea442b4e4c7678e","academic":false,"site":"ilangov","title":"Kuzey Anadolu Kalkınma Ajansı Personel Alım İlanı","inst":"Kuzey Anadolu Kalkınma Ajansı","pos":"Destek Personeli, Mühendis","edu":"Lisans (P3)","cities":["Kastamonu","Çankırı","Sinop"],"start":"2026-12-24","end":"2027-01-14","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2314171/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-kuzey-anadolu-kalkinma-ajansi-personel-alim-ilani"},{"id":"ilangov:108a79af85d22f67","academic":false,"site":"ilangov","title":"İSTANBUL BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI – İSKİ Genel Müdürlüğü Müfettiş Yardımcısı Alım İlanı","inst":"İSTANBUL BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI","pos":"Müfettiş Yardımcısı","edu":"Lisans (P3)","cities":["İstanbul"],"start":"2026-12-21","end":"2026-12-28","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2307880/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-iski-genel-mudurlugu-mufettis-yardimcisi-alim-ilani"},{"id":"ilangov:170751d1c3d1f353","academic":false,"site":"ilangov","title":"Yükseköğretim Kalite Kurulu Başkanlığı Uzman Yardımcısı Alım İlanı","inst":"Yükseköğretim Kalite Kurulu Başkanlığı","pos":"Uzman Yardımcısı","edu":"Lisans (P3)","cities":["Ankara"],"start":"2026-12-01","end":"2026-12-14","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2290015/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-yuksekogretim-kalite-kurulu-baskanligi-uzman-yardimcisi-alim-ilani"},{"id":"ilangov:1f14e3e10d432f65","academic":false,"site":"ilangov","title":"Gelir İdaresi Başkanlığından Devlet Gelir Uzman Yardımcısı Alım İlanı","inst":"Gelir İdaresi Başkanlığı","pos":"Uzman Yardımcısı","edu":"Lisans (P3)","cities":["Ankara"],"start":"2027-01-13","end":"2027-01-20","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2308476/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-gelir-idaresi-baskanligindan-devlet-gelir-uzman-yardimcisi-alim-ilani"},{"id":"ilangov:1f3a8143452beec8","academic":false,"site":"ilangov","title":"KARAMAN BAŞYAYLA BELEDİYE BAŞKANLIĞI – Başyayla Belediye Başkanlığı Memur Alım İlanı","inst":"KARAMAN BAŞYAYLA BELEDİYE BAŞKANLIĞI","pos":"Sözleşmeli Personel, Mühendis","edu":"Lisans (P3)","cities":["Karaman"],"start":"2027-01-06","end":"2027-01-08","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2307820/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-basyayla-belediye-baskanligi-memur-alim-ilani"},{"id":"ilangov:2491373d6b7877ec","academic":false,"site":"ilangov","title":"Karayolları Genel Müdürlüğü Sözleşmeli Personel Alım İlanı","inst":"Karayolları Genel Müdürlüğü","pos":"Büro Personeli, Sözleşmeli Personel, Mühendis, Tekniker","edu":"Önlisans (P93), Lisans (P3)","cities":["Ankara","Kastamonu","Antalya","Bursa","Erzurum","Kayseri"],"start":"2026-12-03","end":"2026-12-17","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2312517/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-karayollari-genel-mudurlugu-sozlesmeli-personel-alim-ilani"},{"id":"ilangov:335eacf669056980","academic":false,"site":"ilangov","title":"Bozköy Belediye Başkanlığı Personel Alım İlanı","inst":"Bozköy Belediye Başkanlığı","pos":"İtfaiye Eri","edu":"Lisans (P3)","cities":["Niğde"],"start":"2026-12-21","end":"2026-12-23","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2283096/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-bozkoy-belediye-baskanligi-personel-alim-ilani"},{"id":"ilangov:3e4b1f1e86cf1eb1","academic":false,"site":"ilangov","title":"Selçuk Üniversitesi Rektörlüğü Sözleşmeli Bilişim Personeli Alım İlanı","inst":"Selçuk Üniversitesi Rektörlüğü","pos":"Sözleşmeli Personel, Bilişim Personeli, Mühendis, Mimar","edu":"Lisans (P3)","cities":["Konya"],"start":"2026-11-27","end":"2026-12-14","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2305859/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-selcuk-universitesi-rektorlugu-sozlesmeli-bilisim-personeli-alim-ilani"},{"id":"ilangov:453add9073c5e1ce","academic":false,"site":"ilangov","title":"İçişleri Bakanlığı 1170 Sözleşmeli Personel Alım İlanı","inst":"İçişleri Bakanlığı","pos":"Büro Personeli, Koruma ve Güvenlik Görevlisi, Destek Personeli, Temizlik Görevlisi, Sözleşmeli Personel, Mühendis, Mimar, Tekniker","edu":"Ortaöğretim (Lise – P94), Önlisans (P93), Lisans (P3)","cities":["Türkiye geneli"],"start":"2026-12-07","end":"2026-12-11","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2299814/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-icisleri-bakanligi-1170-sozlesmeli-personel-alim-ilani"},{"id":"ilangov:45ac3a0f3c2ce395","academic":false,"site":"ilangov","title":"Selçuk Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı","inst":"Selçuk Üniversitesi Rektörlüğü","pos":"Destek Personeli, Temizlik Görevlisi, Sözleşmeli Personel, Tekniker, Hemşire, Sağlık Teknikeri","edu":"Ortaöğretim (Lise – P94), Önlisans (P93), Lisans (P3)","cities":["Konya"],"start":"2026-12-04","end":"2026-12-21","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2314368/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-selcuk-universitesi-rektorlugu-sozlesmeli-personel-alim-ilani"},{"id":"ilangov:496bd23b2e904cb1","academic":false,"site":"ilangov","title":"Gelir İdaresi Başkanlığı Sözleşmeli Destek Personeli Alım İlanı","inst":"Gelir İdaresi Başkanlığı","pos":"Destek Personeli, Sözleşmeli Personel","edu":"Ortaöğretim (Lise – P94)","cities":["Türkiye geneli"],"start":"2026-12-02","end":"2026-12-09","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2307847/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-gelir-idaresi-baskanligi-sozlesmeli-destek-personeli-alim-ilani"},{"id":"ilangov:4d5b6e60d6527e29","academic":false,"site":"ilangov","title":"Ula Belediye Başkanlığı Zabıta Memuru Alım İlanı","inst":"Ula Belediye Başkanlığı","pos":"Zabıta Memuru","edu":"Önlisans (P93)","cities":["Muğla"],"start":"2026-12-21","end":"2026-12-23","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2283208/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-ula-belediye-baskanligi-zabita-memuru-alim-ilani"},{"id":"ilangov:50e5c081c7cebdcc","academic":false,"site":"ilangov","title":"Sağlık Bakanlığı Teftiş Kurulu Başkanlığı Müfettiş Yardımcılığı Giriş Sınavı İlanı","inst":"Sağlık Bakanlığı","pos":"Müfettiş Yardımcısı","edu":"Lisans (P3)","cities":["Ankara"],"start":"2026-12-21","end":"2026-12-31","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2307844/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-saglik-bakanligi-teftis-kurulu-baskanligi-mufettis-yardimciligi-giris-sinavi-ilani"},{"id":"ilangov:53e7b96aaba042b2","academic":false,"site":"ilangov","title":"Akseki Belediye Başkanlığı Memur Alım İlanı","inst":"Akseki Belediye Başkanlığı","pos":"Mühendis","edu":"Lisans (P3)","cities":["Antalya"],"start":"2026-12-21","end":"2026-12-25","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2283081/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-akseki-belediye-baskanligi-memur-alim-ilani"},{"id":"ilangov:541907bce6a38cb8","academic":false,"site":"ilangov","title":"Gelir İdaresi Başkanlığı Sözleşmeli Destek Personeli Alım İlanı","inst":"Gelir İdaresi Başkanlığı","pos":"Destek Personeli, Sözleşmeli Personel, Şoför","edu":"Önlisans (P93)","cities":["Türkiye geneli"],"start":"2026-12-02","end":"2026-12-09","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2307873/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-gelir-idaresi-baskanligi-sozlesmeli-destek-personeli-alim-ilani"},{"id":"ilangov:5a9226f16463c16e","academic":false,"site":"ilangov","title":"İSTANBUL SU VE KANALİZASYON İDARESİ GENEL MÜDÜRLÜĞÜ (İSKİ) – Müfettiş Yardımcısı Alım İlanı","inst":"İSTANBUL SU VE KANALİZASYON İDARESİ GENEL MÜDÜRLÜĞÜ","pos":"Müfettiş Yardımcısı","edu":"Lisans (P3)","cities":["İstanbul"],"start":"2026-12-21","end":"2026-12-28","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2308661/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-mufettis-yardimcisi-alim-ilani"},{"id":"ilangov:641818f076ac6bc7","academic":false,"site":"ilangov","title":"Elazığ İl Özel İdaresi Sözleşmeli Personel Alım İlanı","inst":"Elazığ İl Özel İdaresi","pos":"Sözleşmeli Personel, Psikolog, Sosyal Çalışmacı","edu":"Lisans (P3)","cities":["Elazığ"],"start":"2026-11-30","end":"2026-12-09","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2271463/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-elazig-il-ozel-idaresi-sozlesmeli-personel-alim-ilani"},{"id":"ilangov:7516a6499c7dd28a","academic":false,"site":"ilangov","title":"Zafer Kalkınma Ajansı Personel Alım İlanı","inst":"Zafer Kalkınma Ajansı","pos":"Mühendis","edu":"Önlisans (P93), Lisans (P3)","cities":["Kütahya","Afyonkarahisar","Manisa","Uşak"],"start":"2026-11-25","end":"2026-12-14","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2277600/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-zafer-kalkinma-ajansi-personel-alim-ilani"},{"id":"ilangov:818a894bcff6be78","academic":false,"site":"ilangov","title":"Gündoğmuş Belediye Başkanlığı Memur Alım İlanı","inst":"Gündoğmuş Belediye Başkanlığı","pos":"Mühendis, Mimar","edu":"Lisans (P3)","cities":["Antalya"],"start":"2026-12-21","end":"2027-01-05","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2283105/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-gundogmus-belediye-baskanligi-memur-alim-ilani"},{"id":"ilangov:841718c88c6c5cb1","academic":false,"site":"ilangov","title":"İçişleri Bakanlığı Kaymakam Adaylığı Sınav İlanı","inst":"İçişleri Bakanlığı","pos":"Mühendis","edu":"Lisans (P3)","cities":["Ankara"],"start":"2026-12-16","end":"2026-12-21","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2293975/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-icisleri-bakanligi-kaymakam-adayligi-sinav-ilani"},{"id":"ilangov:87bf910bf6fefcd8","academic":false,"site":"ilangov","title":"Bandırma Onyedi Eylül Üniversitesi Rektörlüğünden Sözleşmeli Personel Alım İlanı","inst":"Bandırma Onyedi Eylül Üniversitesi Rektörlüğü","pos":"Destek Personeli, Temizlik Görevlisi, Sözleşmeli Personel","edu":"Ortaöğretim (Lise – P94)","cities":["Balıkesir"],"start":"2026-11-30","end":"2026-12-15","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2308098/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-bandirma onyedi eylul universitesi rektorlugunden-sozlesmeli-personel-alim-ilani"},{"id":"ilangov:895568ee9d1bbab3","academic":false,"site":"ilangov","title":"(TÜRKAK) TÜRK AKREDİTASYON KURUMU BAŞKANLIĞI – Türk Akreditasyon Kurumundan Sözleşmeli Koruma ve Güvenlik Görevlisi Alım İlanı","inst":"TÜRK AKREDİTASYON KURUMU BAŞKANLIĞI","pos":"Koruma ve Güvenlik Görevlisi, Sözleşmeli Personel","edu":"Önlisans (P93)","cities":["Ankara"],"start":"2026-11-23","end":"2026-12-07","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2299654/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-turk akreditasyon kurumundan-sozlesmeli-koruma-ve-guvenlik-gorevlisi-alim-ilani"},{"id":"ilangov:8b7ea4bb78473436","academic":false,"site":"ilangov","title":"Kültür ve Turizm Bakanlığı Kültür ve Turizm Uzman Yardımcılığı Yarışma Sınav İlanı","inst":"Kültür ve Turizm Bakanlığı","pos":"Mühendis, Mimar, Uzman Yardımcısı","edu":"Lisans (P3)","cities":["Ankara"],"start":"2026-12-09","end":"2026-12-23","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2301151/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-kultur-ve-turizm-bakanligi-kultur-ve-turizm-uzman-yardimciligi-yarisma-sinav-ilani"},{"id":"ilangov:a47d245370e29a13","academic":false,"site":"ilangov","title":"Tanoba Belediye Başkanlığı Personel Alım İlanı","inst":"Tanoba Belediye Başkanlığı","pos":"Memur","edu":"Önlisans (P93)","cities":["Tokat"],"start":"2026-12-16","end":"2026-12-18","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2283099/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-tanoba-belediye-baskanligi-personel-alim-ilani"},{"id":"ilangov:b0a21dce439c1619","academic":false,"site":"ilangov","title":"Gelir İdaresi Başkanlığı Sözleşmeli Tekniker Alım İlanı","inst":"Gelir İdaresi Başkanlığı","pos":"Sözleşmeli Personel, Tekniker, Programcı","edu":"Önlisans (P93)","cities":["Ankara","Adana","Ağrı","Antalya","Gaziantep","İstanbul","İzmir","Kırşehir","Konya","Ordu","Samsun","Sinop","Van","Zonguldak"],"start":"2026-12-02","end":"2026-12-09","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2307846/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-gelir-idaresi-baskanligi-sozlesmeli-tekniker-alim-ilani"},{"id":"ilangov:b2ac9a63c3f26f81","academic":false,"site":"ilangov","title":"Eyyübiye Belediye Başkanlığı Zabıta Memuru Alım İlanı","inst":"Eyyübiye Belediye Başkanlığı","pos":"Zabıta Memuru","edu":"Lisans (P3)","cities":["Şanlıurfa","Mardin"],"start":"2026-12-07","end":"2026-12-10","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2274512/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-eyyubiye-belediye-baskanligi-zabita-memuru-alim-ilani"},{"id":"ilangov:bdec56443c9657e5","academic":false,"site":"ilangov","title":"Hakimler ve Savcılar Kurulu Personel Alım İlanı","inst":"Hakimler ve Savcılar Kurulu","pos":"Veri Hazırlama ve Kontrol İşletmeni, İstatistikçi","edu":"Ortaöğretim (Lise – P94), Önlisans (P93), Lisans (P3)","cities":["Ankara"],"start":"2026-12-14","end":"2026-12-18","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2307876/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-hakimler-ve-savcilar-kurulu-personel-alim-ilani"},{"id":"ilangov:d2232c7037fe8b17","academic":false,"site":"ilangov","title":"Manisa İli Akhisar Belediye Başkanlığından Memur Alım İlanı","inst":"Manisa İli Akhisar Belediye Başkanlığı","pos":"Mühendis","edu":"Lisans (P3)","cities":["Manisa"],"start":"2026-11-30","end":"2026-12-11","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2266555/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-manisa ili akhisar belediye baskanligindan-memur-alim-ilani"},{"id":"ilangov:d2c51d596f405e8f","academic":false,"site":"ilangov","title":"Türkiye Bilimler Akademisi Başkanlığı 2026 Yılı TÜBA Uzmanı Alım İlanı","inst":"Türkiye Bilimler Akademisi Başkanlığı","pos":"Mühendis","edu":"Lisans (P3), KPSS Şartsız","cities":["Ankara","İstanbul"],"start":"2026-12-04","end":"2026-12-14","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2309357/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-turkiye-bilimler-akademisi-baskanligi-2026-yili-tuba-uzmani-alim-ilani"},{"id":"ilangov:e1fc0d4b624aa7b3","academic":false,"site":"ilangov","title":"Yurtdışı Türkler ve Akraba Topluluklar Başkanlığından Alan Uzmanı Alım İlanı","inst":"Yurtdışı Türkler ve Akraba Topluluklar Başkanlığı","pos":"Sözleşmeli Personel","edu":"Ortaöğretim (Lise – P94), Lisans (P3), KPSS Şartsız","cities":["Ankara"],"start":"2026-12-02","end":"2026-12-25","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2310991/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-yurtdisi turkler ve akraba topluluklar baskanligindan-alan-uzmani-alim-ilani"},{"id":"ilangov:e4b9f4b335fef5f4","academic":false,"site":"ilangov","title":"T.C DIŞİŞLERİ BAKANLIĞI AVRUPA BİRLİĞİ BAŞKANLIĞI – Dışişleri Bakanlığı Avrupa Birliği Başkanlığı Sözleşmeli Destek Personeli Alım İlanı","inst":"T.C DIŞİŞLERİ BAKANLIĞI","pos":"Destek Personeli, Sözleşmeli Personel, Şoför","edu":"Ortaöğretim (Lise – P94), Önlisans (P93)","cities":["Ankara"],"start":"2026-11-27","end":"2026-12-14","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2305857/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-disisleri-bakanligi-avrupa-birligi-baskanligi-sozlesmeli-destek-personeli-alim-ilani"},{"id":"ilangov:ea446751be9b79ea","academic":false,"site":"ilangov","title":"Mersin Üniversitesi Rektörlüğü Sözleşmeli Bilişim Personeli Alım İlanı","inst":"Mersin Üniversitesi Rektörlüğü","pos":"Bilişim Personeli, Mühendis","edu":"Lisans (P3)","cities":["Mersin"],"start":null,"end":"2026-12-10","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2304216/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-mersin-universitesi-rektorlugu-sozlesmeli-bilisim-personeli-alim-ilani"},{"id":"ilangov:ee510edf14733dc3","academic":false,"site":"ilangov","title":"Dicle Kalkınma Ajansı Personel Alım İlanı","inst":"Dicle Kalkınma Ajansı","pos":"Mühendis","edu":"Lisans (P3)","cities":["Mardin","Siirt","Batman","Şırnak"],"start":"2026-12-04","end":"2026-12-18","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2292490/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-dicle-kalkinma-ajansi-personel-alim-ilani"},{"id":"ilangov:f159bf57b84b4d25","academic":false,"site":"ilangov","title":"Gelir İdaresi Başkanlığı Sözleşmeli Avukat Alım İlanı","inst":"Gelir İdaresi Başkanlığı","pos":"Sözleşmeli Personel, Avukat","edu":"Lisans (P3)","cities":["Ankara","Bursa","Denizli","Erzurum","İstanbul","İzmir","Malatya","Samsun","Şanlıurfa"],"start":"2026-12-02","end":"2026-12-09","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2307839/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-gelir-idaresi-baskanligi-sozlesmeli-avukat-alim-ilani"},{"id":"ilangov:f6dfaca75cd63fc4","academic":false,"site":"ilangov","title":"T.C.CUMHURBAŞKANLIĞI SAVUNMA SANAYİİ BAŞKANLIĞI – Cumhurbaşkanlığı Savunma Sanayii Başkanlığından Sözleşmeli Personel Alım İlanı","inst":"T.C.CUMHURBAŞKANLIĞI SAVUNMA SANAYİİ BAŞKANLIĞI","pos":"Sözleşmeli Personel, Mühendis","edu":"Lisans (P3), KPSS Şartsız","cities":["Ankara"],"start":"2026-11-20","end":"2026-12-21","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2288341/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-cumhurbaskanligi-savunma-sanayii-baskanligindan-sozlesmeli-personel-alim-ilani"},{"id":"ilangov:fb8c251349e88ddc","academic":false,"site":"ilangov","title":"Ankara Yıldırım Beyazıt Üniversitesi Sözleşmeli Bilişim Personeli Alım İlanı","inst":"Ankara Yıldırım Beyazıt Üniversitesi","pos":"Bilişim Personeli, Mühendis","edu":"Lisans (P3)","cities":["Ankara"],"start":"2026-11-23","end":"2026-12-07","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2299686/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-ankara-yildirim-beyazit-universitesi-sozlesmeli-bilisim-personeli-alim-ilani"},{"id":"ilangov:fcec956d0f891286","academic":false,"site":"ilangov","title":"Gaziosmanpaşa Belediye Başkanlığı Zabıta Memuru Alım İlanı","inst":"Gaziosmanpaşa Belediye Başkanlığı","pos":"Zabıta Memuru, Mühendis","edu":"Önlisans (P93), Lisans (P3)","cities":["İstanbul"],"start":"2026-12-07","end":"2026-12-11","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2274518/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-gaziosmanpasa-belediye-baskanligi-zabita-memuru-alim-ilani"},{"id":"ilangov:fcf1df1cfae42746","academic":false,"site":"ilangov","title":"Türk-Alman Üniversitesi Rektörlüğünden Sözleşmeli Bilişim Personeli Alım İlanı","inst":"Türk-Alman Üniversitesi Rektörlüğü","pos":"Bilişim Personeli, Mühendis, Mimar","edu":"Lisans (P3)","cities":["İstanbul"],"start":"2026-11-30","end":"2026-12-14","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2308078/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-turk-alman universitesi rektorlugunden-sozlesmeli-bilisim-personeli-alim-ilani"},{"id":"ilangov:fe1c1f63728c6cd0","academic":false,"site":"ilangov","title":"Bursa Büyükşehir Belediye Başkanlığı Zabıta Memuru Alım İlanı","inst":"Bursa Büyükşehir Belediye Başkanlığı","pos":"Zabıta Memuru","edu":"Önlisans (P93), Lisans (P3)","cities":["Bursa","Ankara"],"start":"2027-01-04","end":"2027-01-08","first":"2026-12-07","link":"https://www.ilan.gov.tr/ilan/2307835/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-bursa-buyuksehir-belediye-baskanligi-zabita-memuru-alim-ilani"},{"id":"kamuilan:00502d5db26cc3c2","academic":false,"site":"kamuilan","title":"GELİR İDARESİ BAŞKANLIĞI 22 SÖZLEŞMELİ AVUKAT ALACAK 2 Aralık - 9 Aralık","inst":"GELİR İDARESİ BAŞKANLIĞI","pos":"Sözleşmeli Personel, Avukat","edu":"Lisans (P3)","cities":["Ankara","Bursa","Denizli","Erzurum","İstanbul","İzmir","Malatya","Samsun","Şanlıurfa"],"start":"2026-12-02","end":"2026-12-09","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:017519cdfa7dcadd","academic":false,"site":"kamuilan","title":"BURSA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI 90 MEMUR ALACAK ( 4 Ocak - 8 Ocak)","inst":"BURSA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI","pos":"Zabıta Memuru, Sözleşmeli Personel, Uzman Yardımcısı, Müfettiş Yardımcısı","edu":"Önlisans (P93), Lisans (P3)","cities":["Bursa","Kütahya","Ankara","Ordu","Burdur","İstanbul","Konya","Bartın"],"start":"2027-01-04","end":"2027-01-08","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:0a74ace43e4d5008","academic":false,"site":"kamuilan","title":"ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ 1 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALACAK 23 Kasım - 7 Aralık","inst":"ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ","pos":"Bilişim Personeli, Mühendis","edu":"Lisans (P3)","cities":["Ankara"],"start":"2026-11-23","end":"2026-12-07","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:0d50a5302fb9eef1","academic":false,"site":"kamuilan","title":"KARAYOLLARI GENEL MÜDÜRLÜĞÜ 2 MÜFETTİŞ YARDIMCISI ALACAK 7 Aralık - 18 Aralık","inst":"KARAYOLLARI GENEL MÜDÜRLÜĞÜ","pos":"Mühendis, Müfettiş Yardımcısı","edu":"Lisans (P3)","cities":["Ankara"],"start":"2026-12-07","end":"2026-12-18","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:0da2d6638f0ecebb","academic":false,"site":"kamuilan","title":"ZAFER KALKINMA AJANSI 2 SÖZLEŞMELİ PERSONEL ALACAK 25 Kasım - 14 Aralık","inst":"ZAFER KALKINMA AJANSI","pos":"Sözleşmeli Personel, Mühendis","edu":"Önlisans (P93), Lisans (P3)","cities":["Kütahya","Afyonkarahisar","Manisa","Uşak"],"start":"2026-11-25","end":"2026-12-14","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:0e7a448c479df7d2","academic":false,"site":"kamuilan","title":"TÜRK AKREDİTASYON KURUMU 3 SÖZLEŞMELİ KORUMA VE GÜVENLİK PERSONELİ ALACAK 23 Kasım - 7 Aralık","inst":"TÜRK AKREDİTASYON KURUMU","pos":"Koruma ve Güvenlik Görevlisi","edu":"Önlisans (P93), Lisans (P3)","cities":["Ankara"],"start":"2026-11-23","end":"2026-12-07","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:137f8b8fd0c7077e","academic":false,"site":"kamuilan","title":"MUCUR BELEDİYE BAŞKANLIĞI 1 MEMUR ALACAK ( 18 Ocak - 20 Ocak)","inst":"MUCUR BELEDİYE BAŞKANLIĞI","pos":"Sürekli İşçi","edu":"Lisans (P3)","cities":["Kırşehir","Yalova"],"start":"2027-01-18","end":"2027-01-20","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:19afd701135a2d29","academic":false,"site":"kamuilan","title":"MUDURNU BELEDİYE BAŞKANLIĞI 1 SÖZLEŞMELİ PERSONEL ALACAK ( 14 Aralık - 25 Aralık)","inst":"MUDURNU BELEDİYE BAŞKANLIĞI","pos":"Sözleşmeli Personel, Mühendis","edu":"Lisans (P3)","cities":["Bolu"],"start":"2026-12-14","end":"2026-12-25","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:1db3769160e5d48f","academic":false,"site":"kamuilan","title":"GELİR İDARESİ BAŞKANLIĞI 40 DEVLET GELİR UZMAN YARDIMCISI ALACAK 13 Ocak - 20 Ocak","inst":"GELİR İDARESİ BAŞKANLIĞI","pos":"Uzman Yardımcısı","edu":"Lisans (P3)","cities":["Ankara"],"start":"2027-01-13","end":"2027-01-20","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:2a9541ad7566af1a","academic":false,"site":"kamuilan","title":"GELİR İDARESİ BAŞKANLIĞI 27 SÖZLEŞMELİ DESTEK PERSONELİ (ŞOFÖR) ALACAK 2 Aralık - 9 Aralık","inst":"GELİR İDARESİ BAŞKANLIĞI","pos":"Destek Personeli, Sözleşmeli Personel, Şoför","edu":"Önlisans (P93)","cities":["Türkiye geneli"],"start":"2026-12-02","end":"2026-12-09","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:2cac11f02db3983d","academic":false,"site":"kamuilan","title":"ELAZIĞ İL ÖZEL İDARESİ 3 SÖZLEŞMELİ PERSONEL ALACAK ( 30 Kasım - 9 Aralık)","inst":"ELAZIĞ İL ÖZEL İDARESİ","pos":"Zabıta Memuru, Sözleşmeli Personel, Psikolog, Sosyal Çalışmacı","edu":"Lisans (P3)","cities":["Elazığ"],"start":"2026-11-30","end":"2026-12-09","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:31b9e693f9c4c348","academic":false,"site":"kamuilan","title":"ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ 2 ESKİ HüKüMLÜ İŞÇİ ALACAK 2 Aralık - 7 Aralık","inst":"ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ","pos":"Sürekli İşçi","edu":"Ortaöğretim (Lise – P94), KPSS Şartsız","cities":["Diyarbakır","Van"],"start":"2026-12-02","end":"2026-12-07","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:36314c5f860845ad","academic":false,"site":"kamuilan","title":"HAKİMLER VE SAVCILAR KURULU 8 MEMUR ALACAK 14 Aralık - 18 Aralık","inst":"HAKİMLER VE SAVCILAR KURULU","pos":"Veri Hazırlama ve Kontrol İşletmeni, İstatistikçi","edu":"Ortaöğretim (Lise – P94), Önlisans (P93), Lisans (P3)","cities":[],"start":"2026-12-14","end":"2026-12-18","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:3a5e50aa08130e04","academic":false,"site":"kamuilan","title":"BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ 7 SÖZLEŞMELİ PERSONEL ALACAK 30 Kasım - 15 Aralık","inst":"BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ","pos":"Destek Personeli, Temizlik Görevlisi, Sözleşmeli Personel","edu":"Ortaöğretim (Lise – P94)","cities":["Balıkesir"],"start":"2026-11-30","end":"2026-12-15","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:4a5eac234cd32a4a","academic":false,"site":"kamuilan","title":"KÜLTÜR VE TURİZM BAKANLIĞI 20 UZMAN YARDIMCISI ALACAK 9 Aralık - 23 Aralık","inst":"KÜLTÜR VE TURİZM BAKANLIĞI","pos":"Mühendis, Mimar, Uzman Yardımcısı","edu":"Lisans (P3)","cities":["Ankara"],"start":"2026-12-09","end":"2026-12-23","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:4c88b6230b26fee4","academic":false,"site":"kamuilan","title":"DİCLE KALKINMA AJANSI 4 SÖZLEŞMELİ UZMAN PERSONEL ALACAK 4 Aralık - 18 Aralık","inst":"DİCLE KALKINMA AJANSI","pos":"Mühendis","edu":"Lisans (P3)","cities":["Mardin","Siirt","Batman","Şırnak"],"start":"2026-12-04","end":"2026-12-18","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:4cf2e677e16e8d95","academic":false,"site":"kamuilan","title":"YÜKSEKÖĞRETİM KALİTE KURULU 5 UZMAN YARDIMCISI ALACAK 1 Aralık - 14 Aralık","inst":"YÜKSEKÖĞRETİM KALİTE KURULU","pos":"Uzman Yardımcısı","edu":"Lisans (P3)","cities":["Ankara"],"start":"2026-12-01","end":"2026-12-14","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:561d0f19f45687d3","academic":false,"site":"kamuilan","title":"AVRUPA BİRLİĞİ BAŞKANLIĞI 5 SÖZLEŞMELİ DESTEK PERSONELİ (ŞOFÖR) ALACAK 27 Kasım - 14 Aralık","inst":"AVRUPA BİRLİĞİ BAŞKANLIĞI","pos":"Destek Personeli, Sözleşmeli Personel, Şoför","edu":"Ortaöğretim (Lise – P94), Önlisans (P93)","cities":["Ankara"],"start":"2026-11-27","end":"2026-12-14","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:569618fda3635af6","academic":false,"site":"kamuilan","title":"ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ 2 ENGELLİ İŞÇİ ALACAK 2 Aralık - 7 Aralık","inst":"ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ","pos":"Sürekli İşçi","edu":"Ortaöğretim (Lise – P94), KPSS Şartsız","cities":["Erzincan","Van"],"start":"2026-12-02","end":"2026-12-07","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:581fa575ed19817a","academic":false,"site":"kamuilan","title":"EMNİYET GENEL MÜDÜRLÜĞÜ 1 SÖZLEŞMELİ PİLOT ALACAK 14 Aralık - 18 Aralık","inst":"EMNİYET GENEL MÜDÜRLÜĞÜ","pos":"Sözleşmeli Personel, Öğretmen","edu":"Lisans (P3), KPSS Şartsız","cities":[],"start":"2026-12-14","end":"2026-12-18","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:5b7a6b15956c89e8","academic":false,"site":"kamuilan","title":"SAĞLIK BAKANLIĞI 35 MÜFETTİŞ YARDIMCISI ALACAK 21 Aralık - 31 Aralık","inst":"SAĞLIK BAKANLIĞI","pos":"Müfettiş Yardımcısı","edu":"Lisans (P3)","cities":["Ankara"],"start":"2026-12-21","end":"2026-12-31","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:5e14ee7e42b41609","academic":false,"site":"kamuilan","title":"ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ 7 ENGELLİ VE 6 ESKİ HÜKÜMLÜ İŞÇİ ALACAK 7 Aralık - 11 Aralık","inst":"ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ","pos":"Sürekli İşçi","edu":"Ortaöğretim (Lise – P94), KPSS Şartsız","cities":["Ankara","Balıkesir","Eskişehir","Kütahya"],"start":"2026-12-07","end":"2026-12-11","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:5f9556b6e383bd9b","academic":false,"site":"kamuilan","title":"AKHİSAR BELEDİYE BAŞKANLIĞI 1 MEMUR ALACAK ( 30 Kasım - 11 Aralık)","inst":"AKHİSAR BELEDİYE BAŞKANLIĞI","pos":"Mühendis","edu":"Lisans (P3)","cities":["Manisa"],"start":"2026-11-30","end":"2026-12-11","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:6cf3cd0ea4d3c2ac","academic":false,"site":"kamuilan","title":"GEREDE BELEDİYE BAŞKANLIĞI 1 MEMUR ALACAK ( 6 Ocak - 8 Ocak)","inst":"GEREDE BELEDİYE BAŞKANLIĞI","pos":"Zabıta Memuru, Sözleşmeli Personel","edu":"Ortaöğretim (Lise – P94)","cities":["Mersin","Ankara","İstanbul","Uşak","Bartın"],"start":"2027-01-06","end":"2027-01-08","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:7376818df4c0270a","academic":false,"site":"kamuilan","title":"TANOBA BELEDİYE BAŞKANLIĞI 1 MEMUR ALACAK ( 16 Aralık - 18 Aralık)","inst":"TANOBA BELEDİYE BAŞKANLIĞI","pos":"Zabıta Memuru, Sözleşmeli Personel","edu":"Önlisans (P93)","cities":["Tokat"],"start":"2026-12-16","end":"2026-12-18","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:7aaf4a450c77e0cb","academic":false,"site":"kamuilan","title":"DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ 406 SÖZLEŞMELİ PERSONEL ALACAK 4 Aralık - 13 Aralık","inst":"DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ","pos":"Koruma ve Güvenlik Görevlisi, Destek Personeli, Sözleşmeli Personel, Mühendis, Tekniker, Teknisyen, Avukat, Veteriner Hekim","edu":"Ortaöğretim (Lise – P94), Önlisans (P93), Lisans (P3)","cities":["İstanbul","Van","Ankara"],"start":"2026-12-04","end":"2026-12-13","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:87d2084d5c1181ef","academic":false,"site":"kamuilan","title":"GELİR İDARESİ BAŞKANLIĞI 45 SÖZLEŞMELİ DESTEK PERSONELİ (HİZMETLİ) ALACAK 2 Aralık - 9 Aralık","inst":"GELİR İDARESİ BAŞKANLIĞI","pos":"Destek Personeli, Sözleşmeli Personel","edu":"Ortaöğretim (Lise – P94)","cities":["Türkiye geneli"],"start":"2026-12-02","end":"2026-12-09","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:88552be36140d13e","academic":false,"site":"kamuilan","title":"SELÇUK ÜNİVERSİTESİ 18 SÖZLEŞMELİ PERSONEL ALACAK 4 Aralık - 21 Aralık","inst":"SELÇUK ÜNİVERSİTESİ","pos":"Sözleşmeli Personel, Tekniker, Hemşire","edu":"Ortaöğretim (Lise – P94), Önlisans (P93), Lisans (P3)","cities":[],"start":"2026-12-04","end":"2026-12-21","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:8b1b3d9a10acb971","academic":false,"site":"kamuilan","title":"ZEYTİNBURNU BELEDİYE BAŞKANLIĞI 30 ZABITA MEMURU ALACAK ( 11 Ocak - 13 Ocak)","inst":"ZEYTİNBURNU BELEDİYE BAŞKANLIĞI","pos":"Zabıta Memuru, Sözleşmeli Personel","edu":"Önlisans (P93)","cities":["İstanbul","Giresun","Mersin","Batman"],"start":"2027-01-11","end":"2027-01-13","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:92c46052e37fece6","academic":false,"site":"kamuilan","title":"TÜRKİYE BİLİMLER AKADEMİSİ (TÜBA) 5 SüREKLİ İŞÇİ ALACAK 4 Aralık - 14 Aralık","inst":"TÜRKİYE BİLİMLER AKADEMİSİ BAŞKANLIĞI","pos":"Sürekli İşçi, Mühendis","edu":"Lisans (P3), KPSS Şartsız","cities":["Ankara","İstanbul"],"start":"2026-12-04","end":"2026-12-14","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:9444b0c5e599a6fc","academic":false,"site":"kamuilan","title":"İSTANBUL SU VE KANALİZASYON İDARESİ GENEL MÜDÜRLÜĞÜ 5 MÜFETTİŞ YARDIMCISI ALACAK ( 21 Aralık - 28 Aralık)","inst":"İSTANBUL SU VE KANALİZASYON İDARESİ GENEL MÜDÜRLÜĞÜ","pos":"Sözleşmeli Personel, Uzman Yardımcısı, Müfettiş Yardımcısı","edu":"Lisans (P3)","cities":["İstanbul","Kütahya","Ordu","Ankara","Burdur","Bursa","Konya","Bartın"],"start":"2026-12-21","end":"2026-12-28","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:97aa4ee51f269389","academic":false,"site":"kamuilan","title":"TÜRK-ALMAN ÜNİVERSİTESİ 5 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALACAK 30 Kasım - 14 Aralık","inst":"TÜRK-ALMAN ÜNİVERSİTESİ","pos":"Bilişim Personeli, Mühendis, Mimar","edu":"Lisans (P3)","cities":["İstanbul"],"start":"2026-11-30","end":"2026-12-14","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:99af27d8c68f0c70","academic":false,"site":"kamuilan","title":"İÇİŞLERİ BAKANLIĞI 1170 SÖZLEŞMELİ PERSONEL ALACAK 7 Aralık - 11 Aralık","inst":"İÇİŞLERİ BAKANLIĞI","pos":"Büro Personeli, Koruma ve Güvenlik Görevlisi, Destek Personeli, Temizlik Görevlisi, Sözleşmeli Personel, Mühendis, Mimar, Tekniker","edu":"Ortaöğretim (Lise – P94), Önlisans (P93), Lisans (P3)","cities":["Türkiye geneli"],"start":"2026-12-07","end":"2026-12-11","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:9d3f898a02bea5ee","academic":false,"site":"kamuilan","title":"BERGAMA BELEDİYE BAŞKANLIĞI 4 MEMUR ALACAK ( 9 Aralık - 11 Aralık)","inst":"BERGAMA BELEDİYE BAŞKANLIĞI","pos":"Memur","edu":"Lisans (P3)","cities":["İzmir"],"start":"2026-12-09","end":"2026-12-11","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:a3be12ca4b142c24","academic":false,"site":"kamuilan","title":"KARATAY BELEDİYE BAŞKANLIĞI 9 MEMUR ALACAK ( 14 Aralık - 18 Aralık)","inst":"KARATAY BELEDİYE BAŞKANLIĞI","pos":"Zabıta Memuru","edu":"Önlisans (P93)","cities":["Konya"],"start":"2026-12-14","end":"2026-12-18","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:a63cbe4aa0222351","academic":false,"site":"kamuilan","title":"GÜNDOĞMUŞ BELEDİYE BAŞKANLIĞI 4 MEMUR ALACAK ( 21 Aralık - 5 Ocak)","inst":"GÜNDOĞMUŞ BELEDİYE BAŞKANLIĞI","pos":"Mühendis, Mimar","edu":"Lisans (P3)","cities":["Antalya"],"start":"2026-12-21","end":"2027-01-05","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:b8b170ecb0afcdd8","academic":false,"site":"kamuilan","title":"İSTANBUL ÜNİVERSİTESİ-CERRAHPAŞA 59 ADET SÖZLEŞMELİ PERSONEL ALACAK 5 Aralık - 22 Aralık","inst":"İSTANBUL ÜNİVERSİTESİ","pos":"Destek Personeli, Sözleşmeli Personel, Teknisyen, Hemşire","edu":"Ortaöğretim (Lise – P94), Önlisans (P93), Lisans (P3)","cities":["İstanbul"],"start":null,"end":"2026-12-25","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:bc7ff49a4abd3ccf","academic":false,"site":"kamuilan","title":"MERSİN ÜNİVERSİTESİ 1 ADET SÖZLEŞMELİ BİLİŞİM PERSONELİ ALACAK 26 Kasım - 10 Aralık","inst":"MERSİN ÜNİVERSİTESİ","pos":"Bilişim Personeli, Mühendis","edu":"Lisans (P3)","cities":["Mersin"],"start":null,"end":"2026-12-10","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:bd468da7073f6871","academic":false,"site":"kamuilan","title":"YURTDIŞI TÜRKLER VE AKRABA TOPLULUKLAR BAŞKANLIĞI 11 SÖZLEŞMELİ ALAN UZMANI ALACAK 2 Aralık - 25 Aralık","inst":"YURTDIŞI TÜRKLER VE AKRABA TOPLULUKLAR BAŞKANLIĞI","pos":"Sözleşmeli Personel","edu":"Ortaöğretim (Lise – P94), Lisans (P3), KPSS Şartsız","cities":["Ankara"],"start":"2026-12-02","end":"2026-12-25","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:c066d9d16cb585b6","academic":false,"site":"kamuilan","title":"SELÇUK ÜNİVERSİTESİ 2 ALACAK 27 Kasım - 14 Aralık","inst":"SELÇUK ÜNİVERSİTESİ","pos":"Sözleşmeli Personel, Bilişim Personeli, Mühendis, Mimar","edu":"Lisans (P3)","cities":[],"start":"2026-11-27","end":"2026-12-14","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:c8a2b5dd3b1b7bf8","academic":false,"site":"kamuilan","title":"ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ 11 SüREKLİ İŞÇİ ALACAK 2 Aralık - 7 Aralık","inst":"ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ","pos":"Sürekli İşçi, Şoför","edu":"Ortaöğretim (Lise – P94), KPSS Şartsız","cities":["İstanbul","Adana","Erzurum","Ankara"],"start":"2026-12-02","end":"2026-12-07","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:cefa8212ed7f787d","academic":false,"site":"kamuilan","title":"ELEŞKİRT BELEDİYE BAŞKANLIĞI 1 MEMUR ALACAK ( 9 Aralık - 11 Aralık)","inst":"ELEŞKİRT BELEDİYE BAŞKANLIĞI","pos":"İtfaiye Eri","edu":"Lisans (P3)","cities":["Ağrı"],"start":"2026-12-09","end":"2026-12-11","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:d2e5ca6d02e1f786","academic":false,"site":"kamuilan","title":"TÜRKİYE SU ENSTİTÜSÜ 1 ALACAK 26 Kasım - 25 Aralık","inst":"TÜRKİYE SU ENSTİTÜSÜ","pos":"Sözleşmeli Personel, Mühendis","edu":"Lisans (P3)","cities":["İstanbul"],"start":"2026-11-26","end":"2026-12-25","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:d5aec9f28db32137","academic":false,"site":"kamuilan","title":"JANDARMA GENEL KOMUTANLIĞI 9000 UZMAN ERBAŞ TEMİN EDİLECEKTİR. 23 Kasım - 7 Aralık","inst":"JANDARMA GENEL KOMUTANLIĞI","pos":"Teknisyen","edu":"Ortaöğretim (Lise – P94), Önlisans (P93), Lisans (P3), İlköğretim / Okur-yazar","cities":[],"start":"2026-11-23","end":"2026-12-07","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:db5d78747a997a60","academic":false,"site":"kamuilan","title":"SAVUNMA SANAYİİ BAŞKANLIĞI 26 PROJE BAZLI SÖZLEŞMELİ PERSONEL ALACAK 20 Kasım - 21 Aralık","inst":"SAVUNMA SANAYİİ BAŞKANLIĞI","pos":"Sözleşmeli Personel, Mühendis","edu":"Lisans (P3), KPSS Şartsız","cities":[],"start":"2026-11-20","end":"2026-12-21","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:e1db431fdcb2d300","academic":false,"site":"kamuilan","title":"GELİR İDARESİ BAŞKANLIĞI 23 SÖZLEŞMELİ TEKNİKER ALACAK 2 Aralık - 9 Aralık","inst":"GELİR İDARESİ BAŞKANLIĞI","pos":"Sözleşmeli Personel, Tekniker, Programcı","edu":"Önlisans (P93), Lisans (P3)","cities":["Ankara","Adana","Ağrı","Antalya","Gaziantep","İstanbul","İzmir","Kırşehir","Konya","Ordu","Samsun","Sinop","Van","Zonguldak"],"start":"2026-12-02","end":"2026-12-09","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:e2281a8cdb6f439a","academic":false,"site":"kamuilan","title":"AKSEKİ BELEDİYE BAŞKANLIĞI 1 MEMUR ALACAK ( 21 Aralık - 25 Aralık)","inst":"AKSEKİ BELEDİYE BAŞKANLIĞI","pos":"Mühendis","edu":"Lisans (P3)","cities":["Antalya"],"start":"2026-12-21","end":"2026-12-25","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:e910f96dfa78b2c4","academic":false,"site":"kamuilan","title":"EYYÜBİYE BELEDİYE BAŞKANLIĞI 9 MEMUR ALACAK ( 7 Aralık - 10 Aralık)","inst":"EYYÜBİYE BELEDİYE BAŞKANLIĞI","pos":"Zabıta Memuru, Sözleşmeli Personel","edu":"Lisans (P3)","cities":["Şanlıurfa","Elazığ","Mardin"],"start":"2026-12-07","end":"2026-12-10","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:e9c36adede2b2596","academic":false,"site":"kamuilan","title":"ANKARA KALKINMA AJANSI 2 SüREKLİ İŞÇİ ALACAK 25 Aralık - 11 Ocak","inst":"ANKARA KALKINMA AJANSI","pos":"Destek Personeli, Sürekli İşçi, Mimar","edu":"Lisans (P3)","cities":["Ankara"],"start":"2026-12-25","end":"2027-01-11","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:f25027e68ecb48ca","academic":false,"site":"kamuilan","title":"BAŞYAYLA BELEDİYE BAŞKANLIĞI 1 SÖZLEŞMELİ PERSONEL ALACAK ( 6 Ocak - 8 Ocak)","inst":"BAŞYAYLA BELEDİYE BAŞKANLIĞI","pos":"Sözleşmeli Personel, Mühendis, Uzman Yardımcısı, Müfettiş Yardımcısı","edu":"Lisans (P3)","cities":["Kütahya","Ordu","Karaman","Ankara","Burdur","Bursa","İstanbul","Konya","Bartın"],"start":"2027-01-06","end":"2027-01-08","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:f9ed9751488864e1","academic":false,"site":"kamuilan","title":"GAZİOSMANPAŞA BELEDİYE BAŞKANLIĞI 36 ZABITA MEMURU ALACAK ( 7 Aralık - 11 Aralık)","inst":"GAZİOSMANPAŞA BELEDİYE BAŞKANLIĞI","pos":"Zabıta Memuru, Sözleşmeli Personel, Mühendis","edu":"Önlisans (P93), Lisans (P3)","cities":["İstanbul","Elazığ"],"start":"2026-12-07","end":"2026-12-11","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:fb3fe170c947929d","academic":false,"site":"kamuilan","title":"ULA BELEDİYE BAŞKANLIĞI 4 ZABITA MEMURU ALACAK ( 21 Aralık - 23 Aralık)","inst":"ULA BELEDİYE BAŞKANLIĞI","pos":"Zabıta Memuru, Sözleşmeli Personel","edu":"Önlisans (P93)","cities":["Muğla"],"start":"2026-12-21","end":"2026-12-23","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kamuilan:ffb4d83708754ede","academic":false,"site":"kamuilan","title":"İÇİŞLERİ BAKANLIĞI 60 KAYMAKAM ADAYI ALACAK 1 Aralık - 7 Aralık","inst":"İÇİŞLERİ BAKANLIĞI","pos":"Mühendis","edu":"Lisans (P3)","cities":["Ankara"],"start":"2026-12-01","end":"2026-12-07","first":"2026-12-07","link":"https://kamuilan.sbb.gov.tr/"},{"id":"kariyerkapisi:0ddd147796fd1e13","academic":false,"site":"kariyerkapisi","title":"HAKİMLER VE SAVCILAR KURULU BAŞKANLIĞI","inst":"HAKİMLER VE SAVCILAR KURULU BAŞKANLIĞI","pos":"Veri Hazırlama ve Kontrol İşletmeni, İstatistikçi","edu":"Ortaöğretim (Lise – P94), Önlisans (P93), Lisans (P3)","cities":["Ankara"],"start":"2026-12-14","end":"2026-12-18","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=23e7a18e-d4dc-4da0-b402-5048c419dd4f"},{"id":"kariyerkapisi:11f0958a3eb1138e","academic":false,"site":"kariyerkapisi","title":"SAVUNMA SANAYİİ BAŞKANLIĞI","inst":"SAVUNMA SANAYİİ BAŞKANLIĞI","pos":"Sözleşmeli Personel, Mühendis","edu":"Lisans (P3), KPSS Şartsız","cities":["Ankara"],"start":"2026-11-20","end":"2026-12-21","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=41353f9d-7dda-4b65-b2ba-de6bf8e72f54"},{"id":"kariyerkapisi:158be228fe2ebd7a","academic":false,"site":"kariyerkapisi","title":"DİCLE KALKINMA AJANSI","inst":"DİCLE KALKINMA AJANSI","pos":"Sözleşmeli Personel, Mühendis","edu":"Lisans (P3)","cities":["Mardin","Siirt","Batman","Şırnak"],"start":"2026-12-04","end":"2026-12-18","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=a3e4111c-40ee-4316-a6a6-21435e3ac024"},{"id":"kariyerkapisi:17d63454810d5134","academic":false,"site":"kariyerkapisi","title":"GELİR İDARESİ BAŞKANLIĞI","inst":"GELİR İDARESİ BAŞKANLIĞI","pos":"Destek Personeli, Sözleşmeli Personel","edu":"Ortaöğretim (Lise – P94)","cities":["Türkiye geneli"],"start":"2026-12-02","end":"2026-12-09","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=01a31fb6-9c44-4e45-9d17-f47f7ed2e8bd"},{"id":"kariyerkapisi:19f9e2deade0d997","academic":false,"site":"kariyerkapisi","title":"YURTDIŞI TÜRKLER VE AKRABA TOPLULUKLAR BAŞKANLIĞI","inst":"YURTDIŞI TÜRKLER VE AKRABA TOPLULUKLAR BAŞKANLIĞI","pos":"Sözleşmeli Personel","edu":"Ortaöğretim (Lise – P94), Lisans (P3), KPSS Şartsız","cities":["Ankara"],"start":"2026-12-02","end":"2026-12-25","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=69b5a525-b69a-4bc9-ae9e-a92c05fc3e9c"},{"id":"kariyerkapisi:405e1ebaf9859256","academic":false,"site":"kariyerkapisi","title":"MERSİN ÜNİVERSİTESİ REKTÖRLÜĞÜ","inst":"MERSİN ÜNİVERSİTESİ REKTÖRLÜĞÜ","pos":"Sözleşmeli Personel, Bilişim Personeli, Mühendis","edu":"Lisans (P3)","cities":["Mersin"],"start":"2026-11-26","end":"2026-12-10","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=6119f52b-afb3-478d-aeb0-23fda9009aa5"},{"id":"kariyerkapisi:4ca0d211de94cae3","academic":false,"site":"kariyerkapisi","title":"AVRUPA BİRLİĞİ BAŞKANLIĞI","inst":"AVRUPA BİRLİĞİ BAŞKANLIĞI","pos":"Destek Personeli, Sözleşmeli Personel, Şoför","edu":"Ortaöğretim (Lise – P94), Önlisans (P93)","cities":["Ankara"],"start":"2026-11-27","end":"2026-12-14","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=add4bb83-a310-4b00-9f8b-6771300863f5"},{"id":"kariyerkapisi:564109ab89ed74ac","academic":false,"site":"kariyerkapisi","title":"SELÇUK ÜNİVERSİTESİ REKTÖRLÜĞÜ","inst":"SELÇUK ÜNİVERSİTESİ REKTÖRLÜĞÜ","pos":"Destek Personeli, Temizlik Görevlisi, Sözleşmeli Personel, Tekniker, Hemşire, Sağlık Teknikeri","edu":"Ortaöğretim (Lise – P94), Önlisans (P93), Lisans (P3)","cities":["Konya"],"start":"2026-12-04","end":"2026-12-21","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=f175acc7-8a3a-4916-8ecf-d26c5189ebe1"},{"id":"kariyerkapisi:6c2cb2795694e16a","academic":false,"site":"kariyerkapisi","title":"GELİR İDARESİ BAŞKANLIĞI","inst":"GELİR İDARESİ BAŞKANLIĞI","pos":"Sözleşmeli Personel, Avukat","edu":"Lisans (P3)","cities":["Ankara","Bursa","Denizli","Erzurum","İstanbul","İzmir","Malatya","Samsun","Şanlıurfa"],"start":"2026-12-02","end":"2026-12-09","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=d6665f54-0008-46c3-b9c5-a8eb809e7c42"},{"id":"kariyerkapisi:6f51c5559427ccff","academic":false,"site":"kariyerkapisi","title":"TARIM VE ORMAN BAKANLIĞI","inst":"TARIM VE ORMAN BAKANLIĞI","pos":"Koruma ve Güvenlik Görevlisi, Destek Personeli, Sözleşmeli Personel, Mühendis, Tekniker, Teknisyen, Avukat, Veteriner Hekim","edu":"Ortaöğretim (Lise – P94), Önlisans (P93), Lisans (P3)","cities":["Türkiye geneli"],"start":"2026-12-04","end":"2026-12-13","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=5f3773b0-4c3d-403d-9194-f5878d185959"},{"id":"kariyerkapisi:7d5ee8d1273fc3a7","academic":false,"site":"kariyerkapisi","title":"ZAFER KALKINMA AJANSI","inst":"ZAFER KALKINMA AJANSI","pos":"Sözleşmeli Personel, Mühendis","edu":"Önlisans (P93), Lisans (P3)","cities":["Kütahya","Afyonkarahisar","Manisa","Uşak"],"start":"2026-11-25","end":"2026-12-14","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=6e7cd2e5-b3d8-4c95-916b-6e1ff234b0b0"},{"id":"kariyerkapisi:89a1ed85afafa802","academic":false,"site":"kariyerkapisi","title":"KARAYOLLARI GENEL MÜDÜRLÜĞÜ","inst":"KARAYOLLARI GENEL MÜDÜRLÜĞÜ","pos":"Büro Personeli, Sözleşmeli Personel, Mühendis, Tekniker","edu":"Önlisans (P93), Lisans (P3)","cities":["Ankara","Kastamonu","Antalya","Bursa","Erzurum","Kayseri"],"start":"2026-12-03","end":"2026-12-17","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=8b27a0d4-9c23-4999-92f2-90964dfa52f2"},{"id":"kariyerkapisi:921346942eae403b","academic":false,"site":"kariyerkapisi","title":"BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ REKTÖRLÜĞÜ","inst":"BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ REKTÖRLÜĞÜ","pos":"Destek Personeli, Temizlik Görevlisi, Sözleşmeli Personel","edu":"Ortaöğretim (Lise – P94)","cities":["Balıkesir"],"start":"2026-11-30","end":"2026-12-15","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=f9668f3d-e5d7-4287-a9af-9bb1df4ed5f6"},{"id":"kariyerkapisi:9bd9f398566e6797","academic":false,"site":"kariyerkapisi","title":"ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ REKTÖRLÜĞÜ","inst":"ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ REKTÖRLÜĞÜ","pos":"Sözleşmeli Personel, Bilişim Personeli, Mühendis","edu":"Lisans (P3)","cities":["Ankara"],"start":"2026-11-23","end":"2026-12-07","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=a75fb51f-19e0-4d1e-95fe-1e52774310c2"},{"id":"kariyerkapisi:a43d332321d405d1","academic":false,"site":"kariyerkapisi","title":"İSTANBUL ÜNİVERSİTESİ-CERRAHPAŞA REKTÖRLÜĞÜ","inst":"İSTANBUL ÜNİVERSİTESİ","pos":"Destek Personeli, Sözleşmeli Personel, Teknisyen, Hemşire","edu":"Ortaöğretim (Lise – P94), Önlisans (P93), Lisans (P3)","cities":["İstanbul"],"start":"2026-12-05","end":"2026-12-22","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=30316ddf-e3f1-47a3-8bed-5b994ccd26f4"},{"id":"kariyerkapisi:acc1eba096d8482e","academic":false,"site":"kariyerkapisi","title":"TÜRK-ALMAN ÜNİVERSİTESİ REKTÖRLÜĞÜ","inst":"TÜRK-ALMAN ÜNİVERSİTESİ REKTÖRLÜĞÜ","pos":"Sözleşmeli Personel, Bilişim Personeli, Mühendis, Mimar","edu":"Lisans (P3)","cities":["İstanbul"],"start":"2026-11-30","end":"2026-12-14","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=7cc8cb95-4799-4879-a104-8362bf62ca4d"},{"id":"kariyerkapisi:b55d02ce460eb1c1","academic":false,"site":"kariyerkapisi","title":"YÜKSEKÖĞRETİM KALİTE KURULU BAŞKANLIĞI","inst":"YÜKSEKÖĞRETİM KALİTE KURULU BAŞKANLIĞI","pos":"Uzman Yardımcısı","edu":"Lisans (P3)","cities":["Ankara"],"start":"2026-12-01","end":"2026-12-14","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=501d5938-7861-4c13-85d7-08c4109e5ed3"},{"id":"kariyerkapisi:bd2de3ad11b235e9","academic":false,"site":"kariyerkapisi","title":"SELÇUK ÜNİVERSİTESİ REKTÖRLÜĞÜ","inst":"SELÇUK ÜNİVERSİTESİ REKTÖRLÜĞÜ","pos":"Sözleşmeli Personel, Bilişim Personeli, Mühendis, Mimar","edu":"Lisans (P3)","cities":["Konya"],"start":"2026-11-27","end":"2026-12-14","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=20b04c08-a1a3-4c86-93e3-f6876db3a74f"},{"id":"kariyerkapisi:c5f22b2423ec82a2","academic":false,"site":"kariyerkapisi","title":"TÜRKİYE SU ENSTİTÜSÜ BAŞKANLIĞI","inst":"TÜRKİYE SU ENSTİTÜSÜ BAŞKANLIĞI","pos":"Sözleşmeli Personel, Mühendis","edu":"Lisans (P3)","cities":["İstanbul"],"start":"2026-11-26","end":"2026-12-25","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=0e649e12-a1b8-4d2f-a855-540f983ac98e"},{"id":"kariyerkapisi:d16cfa24f7357818","academic":false,"site":"kariyerkapisi","title":"EMNİYET GENEL MÜDÜRLÜĞÜ","inst":"EMNİYET GENEL MÜDÜRLÜĞÜ","pos":"Sözleşmeli Personel, Öğretmen","edu":"Lisans (P3), KPSS Şartsız","cities":["Ankara"],"start":"2026-12-14","end":"2026-12-18","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=9e1c1ab0-0c95-417a-989a-6a18168c1f8a"},{"id":"kariyerkapisi:e50a965bc25cd41e","academic":false,"site":"kariyerkapisi","title":"TÜRKİYE BİLİMLER AKADEMİSİ BAŞKANLIĞI (TÜBA)","inst":"TÜRKİYE BİLİMLER AKADEMİSİ BAŞKANLIĞI","pos":"Sözleşmeli Personel, Mühendis","edu":"Lisans (P3), KPSS Şartsız","cities":["Ankara","İstanbul"],"start":"2026-12-04","end":"2026-12-14","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=8dbcb0dd-73ab-4367-9f0c-52780d781b6d"},{"id":"kariyerkapisi:ecc82a9b54822058","academic":false,"site":"kariyerkapisi","title":"TÜRK AKREDİTASYON KURUMU GENEL SEKRETERLİĞİ","inst":"TÜRK AKREDİTASYON KURUMU","pos":"Koruma ve Güvenlik Görevlisi, Sözleşmeli Personel","edu":"Önlisans (P93)","cities":["Ankara"],"start":"2026-11-23","end":"2026-12-07","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=3d77e559-3036-4ce5-8131-0d7adae39f48"},{"id":"kariyerkapisi:f704ce4ab9e30efe","academic":false,"site":"kariyerkapisi","title":"SAĞLIK BAKANLIĞI","inst":"SAĞLIK BAKANLIĞI","pos":"Müfettiş Yardımcısı","edu":"Lisans (P3)","cities":["Ankara"],"start":"2026-12-21","end":"2026-12-31","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=6e7b7a06-3751-4f66-9b99-23fc9c452aa6"},{"id":"kariyerkapisi:f92334db1a01b31e","academic":false,"site":"kariyerkapisi","title":"GELİR İDARESİ BAŞKANLIĞI","inst":"GELİR İDARESİ BAŞKANLIĞI","pos":"Destek Personeli, Sözleşmeli Personel, Şoför","edu":"Önlisans (P93)","cities":["Türkiye geneli"],"start":"2026-12-02","end":"2026-12-09","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=26bdd65d-ebb3-4070-b9d4-2b8e46fa4fa4"},{"id":"kariyerkapisi:f9c618cddfc4e44c","academic":false,"site":"kariyerkapisi","title":"GELİR İDARESİ BAŞKANLIĞI","inst":"GELİR İDARESİ BAŞKANLIĞI","pos":"Sözleşmeli Personel, Tekniker, Programcı","edu":"Önlisans (P93)","cities":["İstanbul","Ankara","Gaziantep","İzmir","Adana","Ağrı","Antalya","Kırşehir","Konya","Ordu","Samsun","Sinop","Van","Zonguldak"],"start":"2026-12-02","end":"2026-12-09","first":"2026-12-07","link":"https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505"},{"id":"resmigazete:05565953bb22fd9c","academic":false,"site":"resmigazete","title":"İLK DEFA ATANMAK ÜZERE ZABITA MEMURU ALIM İLANI","inst":"Bolu İli Gerede Belediye Başkanlığı","pos":"Zabıta Memuru","edu":"Ortaöğretim (Lise – P94)","cities":["Bolu"],"start":"2027-01-06","end":"2027-01-08","first":"2026-12-07","link":"https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261205-4-15.pdf"},{"id":"resmigazete:70ad0daca536f264","academic":false,"site":"resmigazete","title":"PERSONEL ALIM İLANI","inst":"Ankara Kalkınma Ajansı","pos":"Destek Personeli, Mimar","edu":"Lisans (P3)","cities":["Ankara"],"start":"2026-12-25","end":"2027-01-11","first":"2026-12-07","link":"https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261205-4-14.pdf"},{"id":"resmigazete:fe378fec0e36d736","academic":false,"site":"resmigazete","title":"MÜFETTİŞ YARDIMCILIĞI GİRİŞ SINAVI İLANI","inst":"Karayolları Genel Müdürlüğü","pos":"Mühendis, Müfettiş Yardımcısı","edu":"Lisans (P3)","cities":["Ankara"],"start":"2026-12-07","end":"2026-12-18","first":"2026-12-07","link":"https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261207-4-1.pdf"}],"links":[{"href":"eksik/index.html","label":"Eksik bilgili ilanlar","count":137},{"href":"akademik/index.html","label":"Akademik ilanlar","count":129}]}</script>
+<div class="gate">
+  <a class="door kpss" href="kpss/index.html">
+    <div class="art" aria-hidden="true">
+      <svg class="main" viewBox="0 0 170 140"><use href="#ayyildiz"/></svg>
+      <div class="medal"><svg viewBox="0 0 100 100"><use href="#kayi"/></svg><small>Kayı tamgası</small></div>
+    </div>
+    <div class="tulips" aria-hidden="true"></div>
+    <h2>KPSS · Memuriyet</h2>
+    <p>Memur, sözleşmeli personel ve işçi alımları. Türkiye haritasından ilini seç, ilanları gör.</p>
+    <div class="stats" id="kpssStats"></div>
+    <span class="go">Haritayı aç →</span>
+  </a>
+  <a class="door akad" href="akademik/index.html">
+    <div class="art" aria-hidden="true">
+      <div class="gok-big"><span dir="rtl">&#x10C45;&#x10C07;&#x10C3C;&#x10C1A;</span><small>Göktürk yazısıyla “Türk”</small></div>
+      <svg class="main" viewBox="0 0 200 210"><use href="#kartal"/></svg>
+    </div>
+    <div class="tulips" aria-hidden="true"></div>
+    <h2>Akademik Alım</h2>
+    <p>Öğretim üyesi, öğretim elemanı ve araştırma görevlisi ilanları. Aynı harita, ayrı liste.</p>
+    <div class="stats" id="akadStats"></div>
+    <span class="go">Haritayı aç →</span>
+  </a>
+</div>
+<footer>Bilgiler ilan metinlerinden otomatik çıkarılır; başvurmadan önce ilanın aslını okuyun.</footer>
+
+<script id="data" type="application/json">{"generated":"07.12.2026 05:55","kpss":{"total":258,"eksik":137},"akademik":{"total":129}}</script>
 <script>
 (function () {
-  "use strict";
-  var DATA = JSON.parse(document.getElementById("data").textContent) || { generated: "", sources: [], ads: [] };
-  var NATION = "Türkiye geneli", NOCITY = "Şehir belirtilmemiş";
-  // [ilan metnindeki anahtar, görünen ad] — bir ilan birden fazla düzeyde kadro içerebilir
-  var EDU = [["P3", "Lisans (KPSS P3)"], ["P93", "Önlisans (KPSS P93)"], ["P94", "Ortaöğretim / Lise (KPSS P94)"],
-             ["Şartsız", "KPSS şartsız (KPSS istenmiyor)"], ["İlköğretim", "İlköğretim"]];
-  var NOEDU = "-", eduLabel = {};
-  EDU.forEach(function (e) { eduLabel[e[0]] = e[1]; });
-  eduLabel[NOEDU] = "Eğitim belirtilmemiş";
-  var EDU_ORDER = EDU.map(function (e) { return e[0]; }).concat([NOEDU]);
-  var srcName = {}, srcUrl = {};
-  DATA.sources.forEach(function (s) { srcName[s.key] = s.name; srcUrl[s.key] = s.url; });
-
-  function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-  var now = new Date(), todayIso = iso(now);
-  function daysBetween(a, b) { return Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 864e5); }
-  function trDate(s) { return s ? s.slice(8, 10) + "." + s.slice(5, 7) + "." + s.slice(0, 4) : ""; }
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function low(s) { return String(s || "").toLocaleLowerCase("tr"); }
-  var coll = new Intl.Collator("tr");
-
-  // Sayfa açıkken süresi dolmuş olanları gösterme
-  var ADS = DATA.ads.filter(function (a) { return !a.end || a.end >= todayIso; });
-  ADS.forEach(function (a) {
-    a.cityKeys = a.cities && a.cities.length ? a.cities : [NOCITY];
-    a.eduKeys = EDU.map(function (e) { return e[0]; }).filter(function (k) { return a.edu.indexOf(k) >= 0; });
-    if (!a.eduKeys.length) a.eduKeys = [NOEDU];
-    a.left = a.end ? daysBetween(todayIso, a.end) : null;
-    a.isNew = a.first && daysBetween(a.first, todayIso) <= 2;
-    a.hay = low([a.title, a.inst, a.pos, a.edu, a.cities.join(" "), srcName[a.site]].join(" "));
-  });
-
-  var saved = {};
-  var VIEW = DATA.view || "main", STORE_KEY = "kpssView2:" + VIEW;
-  try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) {}
-  var st = { site: null, city: null, q: "", edu: null, group: saved.group || (VIEW === "main" ? "edu" : "city"), sort: saved.sort || "end",
-             nation: saved.nation !== false, cityFind: "" };
-  function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ group: st.group, sort: st.sort, nation: st.nation })); } catch (e) {} }
-
-  function match(a, skip) {
-    if (skip !== "site" && st.site && a.site !== st.site) return false;
-    if (skip !== "city" && st.city) {
-      var ok = a.cityKeys.indexOf(st.city) >= 0 || (st.nation && st.city !== NOCITY && a.cityKeys.indexOf(NATION) >= 0);
-      if (!ok) return false;
-    }
-    if (st.q && a.hay.indexOf(low(st.q)) < 0) return false;
-    if (skip !== "edu" && st.edu && a.eduKeys.indexOf(st.edu) < 0) return false;
-    return true;
-  }
-
-  function sorter(a, b) {
-    if (st.sort === "first") return (b.first || "").localeCompare(a.first || "") || coll.compare(a.title, b.title);
-    if (st.sort === "inst") return coll.compare(a.inst || a.title, b.inst || b.title);
-    if (a.end && b.end) return a.end.localeCompare(b.end) || coll.compare(a.title, b.title);
-    if (a.end) return -1;
-    if (b.end) return 1;
-    return (b.first || "").localeCompare(a.first || "");
-  }
-
-  function card(a) {
-    var badge;
-    if (a.left === null) badge = '<span class="badge">Tarih belirtilmemiş</span>';
-    else if (a.left === 0) badge = '<span class="badge red">Bugün son gün</span>';
-    else if (a.left <= 3) badge = '<span class="badge red">Son ' + a.left + ' gün</span>';
-    else if (a.left <= 7) badge = '<span class="badge amber">' + a.left + ' gün kaldı</span>';
-    else badge = '<span class="badge">' + a.left + ' gün kaldı</span>';
-    var dates = a.end ? (a.start ? trDate(a.start) + " – " : "Son: ") + trDate(a.end) : "";
-    var rows = "";
-    if (a.cities.length) rows += "<dt>Şehir</dt><dd><div class='chips'>" + a.cities.slice(0, 12).map(function (c) {
-      return "<span class='chip'>" + esc(c) + "</span>"; }).join("") + (a.cities.length > 12 ? "<span class='chip'>+" + (a.cities.length - 12) + "</span>" : "") + "</div></dd>";
-    if (a.pos) rows += "<dt>Kadro</dt><dd>" + esc(a.pos) + "</dd>";
-    if (a.edu) rows += "<dt>Eğitim</dt><dd>" + esc(a.edu) + "</dd>";
-    if (dates) rows += "<dt>Başvuru</dt><dd>" + esc(dates) + "</dd>";
-    var miss = [];
-    if (!a.eduKeys.some(function (k) { return k !== "Şartsız" && k !== NOEDU; })) miss.push("Eğitim düzeyi");
-    if (!a.end) miss.push("Son başvuru tarihi");
-    var missHtml = VIEW === "eksik" && miss.length ? '<div class="missing">Eksik: ' + miss.map(function (m) {
-      return '<span class="badge miss">' + m + "</span>"; }).join("") + "</div>" : "";
-    var byTitle = a.site === "kamuilan";
-    return '<article class="card"><div class="row1"><span class="src">' + esc(srcName[a.site] || a.site) + "</span><span>" +
-      (a.isNew ? '<span class="badge new">Yeni</span>' : "") + badge + "</span></div>" +
-      "<h3>" + esc(a.title) + "</h3>" +
-      (a.inst && low(a.title).indexOf(low(a.inst)) < 0 ? '<div class="inst">' + esc(a.inst) + "</div>" : "") +
-      (rows ? '<dl class="kv">' + rows + "</dl>" : "") + missHtml +
-      '<div class="foot"><span class="hint">' + (byTitle ? "Bu sitede ilan, başlığından bulunur" : "") + "</span>" +
-      '<a class="open" target="_blank" rel="noopener" href="' + esc(a.link) + '">' + (byTitle ? "Siteyi aç" : "İlanı aç") + "</a></div></article>";
-  }
-
-  function groupHtml(title, list) {
-    return '<details class="group" open><summary>' + esc(title) + ' <span class="n">' + list.length + " ilan</span></summary>" +
-      '<div class="cards">' + list.map(card).join("") + "</div></details>";
-  }
-
-  function cityOrder(a, b) {
-    var w = function (c) { return c === NATION ? 0 : c === NOCITY ? 2 : 1; };
-    return w(a) - w(b) || coll.compare(a, b);
-  }
-
-  function navList(el, entries, current, onPick, allLabel, total) {
-    var html = '<li><button aria-pressed="' + (current === null) + '" data-v=""><span>' + allLabel + '</span><span class="n">' + total + "</span></button></li>";
-    entries.forEach(function (e) {
-      html += '<li><button class="' + (e.n ? "" : "zero") + '" aria-pressed="' + (current === e.key) + '" data-v="' + esc(e.key) + '"><span>' +
-        esc(e.label) + '</span><span class="n">' + e.n + "</span></button></li>";
-    });
-    el.innerHTML = html;
-    el.onclick = function (ev) {
-      var b = ev.target.closest("button");
-      if (b) { onPick(b.getAttribute("data-v") || null); render(); }
-    };
-  }
-
-  function render() {
-    var shown = ADS.filter(function (a) { return match(a); }).sort(sorter);
-
-    // Kaynak sayıları (kaynak filtresi hariç diğer filtrelere göre)
-    var forSite = ADS.filter(function (a) { return match(a, "site"); }), sc = {};
-    forSite.forEach(function (a) { sc[a.site] = (sc[a.site] || 0) + 1; });
-    navList(document.getElementById("sources"), DATA.sources.map(function (s) {
-      return { key: s.key, label: s.name, n: sc[s.key] || 0 }; }), st.site, function (v) { st.site = v; }, "Tüm kaynaklar", forSite.length);
-
-    // Eğitim sayıları
-    var forEdu = ADS.filter(function (a) { return match(a, "edu"); }), ec = {};
-    forEdu.forEach(function (a) { a.eduKeys.forEach(function (k) { ec[k] = (ec[k] || 0) + 1; }); });
-    navList(document.getElementById("edus"), EDU_ORDER.filter(function (k) { return ec[k] || k === st.edu || (k !== NOEDU && k !== "İlköğretim"); })
-      .map(function (k) { return { key: k, label: eduLabel[k], n: ec[k] || 0 }; }), st.edu, function (v) { st.edu = v; }, "Tüm düzeyler", forEdu.length);
-
-    // Şehir sayıları
-    var forCity = ADS.filter(function (a) { return match(a, "city"); }), cc = {};
-    forCity.forEach(function (a) { a.cityKeys.forEach(function (c) { cc[c] = (cc[c] || 0) + 1; }); });
-    var cityEntries = Object.keys(cc).sort(cityOrder).filter(function (c) {
-      return !st.cityFind || low(c).indexOf(low(st.cityFind)) >= 0 || c === st.city; }).map(function (c) {
-      return { key: c, label: c, n: cc[c] }; });
-    if (st.city && !cc[st.city]) cityEntries.unshift({ key: st.city, label: st.city, n: 0 });
-    navList(document.getElementById("cities"), cityEntries, st.city, function (v) { st.city = v; }, "Tüm şehirler", forCity.length);
-
-    document.getElementById("count").innerHTML = "<b>" + shown.length + "</b> / " + ADS.length + " ilan";
-    document.querySelectorAll(".seg button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.group === st.group); });
-
-    var act = [];
-    if (st.site) act.push(srcName[st.site]);
-    if (st.city) act.push(st.city);
-    if (st.edu) act.push(eduLabel[st.edu]);
-    if (st.q) act.push("“" + st.q + "”");
-    var actEl = document.getElementById("active");
-    actEl.hidden = !act.length;
-    actEl.innerHTML = act.length ? "Filtre: " + act.map(esc).join(" · ") + '<button id="clear">Temizle</button>' : "";
-
-    var list = document.getElementById("list"), html = "";
-    if (!shown.length) {
-      html = '<div class="empty">' + (ADS.length ? "Bu filtrelere uyan ilan yok." : "Henüz gösterilecek ilan yok. Program bir kez çalıştıktan sonra burası dolar.") + "</div>";
-    } else if (st.group === "site") {
-      DATA.sources.forEach(function (s) {
-        var g = shown.filter(function (a) { return a.site === s.key; });
-        if (g.length) html += groupHtml(s.name, g);
-      });
-    } else if (st.group === "edu") {
-      EDU_ORDER.forEach(function (k) {
-        if (st.edu && k !== st.edu) return;
-        var g = shown.filter(function (a) { return a.eduKeys.indexOf(k) >= 0; });
-        if (g.length) html += groupHtml(eduLabel[k], g);
-      });
-    } else if (st.group === "city") {
-      var by = {};
-      shown.forEach(function (a) {
-        a.cityKeys.forEach(function (c) {
-          if (st.city && c !== st.city && !(c === NATION && st.nation)) return;
-          (by[c] = by[c] || []).push(a);
-        });
-      });
-      Object.keys(by).sort(function (a, b) {
-        if (st.city) { if (a === st.city) return -1; if (b === st.city) return 1; }
-        return cityOrder(a, b);
-      }).forEach(function (c) { html += groupHtml(c, by[c]); });
-    } else {
-      html = '<div class="cards">' + shown.map(card).join("") + "</div>";
-    }
-    list.innerHTML = html;
-  }
-
-  // Kurulum
-  document.getElementById("updated").textContent = DATA.generated ? "Son güncelleme: " + DATA.generated : "";
-  if (VIEW === "eksik") {
-    document.title = "Eksik bilgili ilanlar – Kamu İlan Takip";
-    document.querySelector("header.top h1").textContent = "Eksik bilgili ilanlar";
-    var nt = document.getElementById("notice");
-    nt.hidden = false;
-    nt.textContent = "Bu sayfadaki ilanların eğitim düzeyi (KPSS türü) ya da son başvuru tarihi ilan metninden " +
-      "çıkarılamadı. İlanı açıp kendiniz inceleyin; eksik alan her kartta sarı etiketle belirtilir.";
-  }
-  if (VIEW === "akademik") {
-    document.title = "Akademik ilanlar – Kamu İlan Takip";
-    document.querySelector("header.top h1").textContent = "Akademik ilanlar";
-    var na = document.getElementById("notice");
-    na.hidden = false;
-    na.textContent = "Öğretim üyesi, öğretim elemanı, araştırma görevlisi gibi akademik personel ilanları. " +
-      "Bunlar KPSS kapsamı dışında olduğu için Telegram’a gönderilmez, yalnızca burada listelenir.";
-  }
-  (DATA.links || []).forEach(function (l) {
-    var sw = document.createElement("a");
-    sw.className = "switch"; sw.href = l.href;
-    sw.textContent = l.label + " (" + l.count + ") →";
-    document.getElementById("switch").appendChild(sw);
-  });
-  document.getElementById("foot").innerHTML = "Bilgiler ilan metinlerinden otomatik çıkarılır; şehir, eğitim ve tarih hatalı ya da eksik olabilir. " +
-    "Başvurmadan önce mutlaka ilanın aslını okuyun. Kaynaklar: " + DATA.sources.map(function (s) {
-      return '<a target="_blank" rel="noopener" href="' + esc(s.url) + '">' + esc(s.name) + "</a>"; }).join(" · ");
-  document.querySelectorAll(".seg button").forEach(function (b) {
-    b.onclick = function () { st.group = b.dataset.group; persist(); render(); };
-  });
-  var sortEl = document.getElementById("sort");
-  sortEl.value = st.sort;
-  sortEl.onchange = function () { st.sort = sortEl.value; persist(); render(); };
-  var nat = document.getElementById("withNation");
-  nat.checked = st.nation;
-  nat.onchange = function () { st.nation = nat.checked; persist(); render(); };
-  var timer;
-  document.getElementById("q").oninput = function (e) {
-    clearTimeout(timer); var v = e.target.value.trim();
-    timer = setTimeout(function () { st.q = v; render(); }, 120);
-  };
-  document.getElementById("cityFind").oninput = function (e) { st.cityFind = e.target.value.trim(); render(); };
-  document.getElementById("active").onclick = function (e) {
-    if (e.target.id === "clear") {
-      st.site = st.city = null; st.q = ""; st.edu = null;
-      document.getElementById("q").value = ""; render();
-    }
-  };
-  render();
+  var D = JSON.parse(document.getElementById("data").textContent) || { kpss: { total: 0, eksik: 0 }, akademik: { total: 0 } };
+  function stat(n, label) { return '<span class="stat"><b>' + n + "</b> " + label + "</span>"; }
+  document.getElementById("kpssStats").innerHTML =
+    stat(D.kpss.total - D.kpss.eksik, "ilan") + (D.kpss.eksik ? stat(D.kpss.eksik, "eksik bilgili (incelenecek)") : "");
+  document.getElementById("akadStats").innerHTML = stat(D.akademik.total, "ilan");
+  if (D.generated) document.getElementById("updated").textContent = "Son güncelleme: " + D.generated;
+  // Lale bordürü: sembolü arka plan deseni olarak kullan
+  var lale = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 100" fill="white" stroke="white">' +
+    document.getElementById("lale").innerHTML.replace(/currentColor/g, "white") + "</svg>";
+  var url = 'url("data:image/svg+xml,' + encodeURIComponent(lale) + '")';
+  document.querySelectorAll(".tulips").forEach(function (el) { el.style.backgroundImage = url; });
 })();
 </script>
 </body>

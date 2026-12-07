@@ -10,6 +10,13 @@
     --accent: #0b6e69; --accent-soft: #e2f1f0; --chip: #eef0f4;
     --red: #b3261e; --red-soft: #fbe9e7; --amber: #8a5a00; --amber-soft: #fdf1d6;
     --new: #1d5fbf; --new-soft: #e4edfb; --shadow: 0 1px 2px rgba(20, 30, 50, .06);
+    /* Harita: tek renk (mavi), açık → koyu = az → çok ilan */
+    --m0: #e6e9ee; --m1: #cce3fd; --m2: #9dc8f7; --m3: #6aabf1; --m4: #2370cd; --m5: #0f4a96;
+    --m-ink-lo: #10243f; --m-ink-hi: #ffffff; --m-zero-ink: #8b96a6; --m-select: #1b2330;
+    /* Aciliyet (son başvuruya kalan süre): durum renkleri, her zaman etiketle birlikte kullanılır */
+    --u-red: #c62828; --u-red-ink: #ffffff; --u-amb: #f5b400; --u-amb-ink: #2a1f00;
+    --u-grn: #2e7d32; --u-grn-ink: #ffffff; --u-gry: #687385; --u-gry-ink: #ffffff;
+    --green: #1f6f2a; --green-soft: #e3f3e5;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -17,71 +24,99 @@
       --accent: #5cc8c1; --accent-soft: #17393a; --chip: #262e39;
       --red: #ff9c94; --red-soft: #47211f; --amber: #f2c46a; --amber-soft: #40321a;
       --new: #8fb8f7; --new-soft: #1d2f4b; --shadow: none;
+      /* Koyu zeminde az ilan zemine yakın (koyu), çok ilan parlak */
+      --m0: #262e39; --m1: #0e3d7e; --m2: #1757ac; --m3: #2370cd; --m4: #519ced; --m5: #9dc8f7;
+      --m-ink-lo: #ffffff; --m-ink-hi: #0c1a2e; --m-zero-ink: #6d7a8c; --m-select: #ffffff;
+      --u-red: #e5484d; --u-amb: #ffc53d; --u-grn: #3fa34d; --u-gry: #8792a3;
+      --green: #8fd69a; --green-soft: #1c3a22;
     }
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; background: var(--bg); color: var(--text);
     font: 15px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
   button, input, select { font: inherit; color: inherit; }
   a { color: var(--accent); }
 
-  header.top { background: var(--panel); border-bottom: 1px solid var(--line); padding: 14px 24px;
-    display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; position: sticky; top: 0; z-index: 5; }
+  header.top { background: var(--panel); border-bottom: 1px solid var(--line); padding: 12px 24px;
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+  header.top a.home { text-decoration: none; font-weight: 600; font-size: 13px; border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 12px; background: var(--bg); }
+  header.top a.home:hover { border-color: var(--accent); }
   header.top h1 { font-size: 19px; margin: 0; font-weight: 650; }
   header.top .meta { color: var(--muted); font-size: 13px; }
-  header.top .switches { display: inline-flex; flex-wrap: wrap; gap: 6px; }
-  header.top a.switch { font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid var(--line);
-    border-radius: 999px; padding: 3px 12px; background: var(--bg); }
-  header.top a.switch:hover { border-color: var(--accent); }
-  .notice { background: var(--amber-soft); color: var(--amber); padding: 9px 24px; font-size: 13.5px;
-    border-bottom: 1px solid var(--line); }
-  .badge.miss { background: var(--amber-soft); color: var(--amber); font-weight: 600; }
-  .missing { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 12.5px; color: var(--muted); }
   header.top .count { margin-left: auto; font-size: 13px; color: var(--muted); }
   header.top .count b { color: var(--text); font-size: 15px; }
+  .wrap { max-width: 1500px; margin: 0 auto; padding: 18px 24px 30px; }
 
-  .layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 20px; padding: 20px 24px;
-    max-width: 1500px; margin: 0 auto; align-items: start; }
-  aside { position: sticky; top: 70px; max-height: calc(100vh - 90px); overflow: auto;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
-  aside h2 { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted);
-    margin: 14px 0 6px; font-weight: 600; }
-  aside h2:first-child { margin-top: 0; }
-  .nav { list-style: none; margin: 0; padding: 0; }
-  .nav button { width: 100%; display: flex; justify-content: space-between; gap: 8px; text-align: left;
-    background: none; border: 0; border-radius: 6px; padding: 6px 8px; cursor: pointer; }
-  .nav button:hover { background: var(--chip); }
-  .nav button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-  .nav button .n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 400; }
-  .nav button.zero { opacity: .45; }
-  #cityFind { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
-    background: var(--bg); margin-bottom: 6px; }
-  label.check { display: flex; gap: 6px; align-items: flex-start; font-size: 13px; color: var(--muted); margin: 6px 2px; }
+  /* ---- Harita ---- */
+  .mapcard { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 12px; }
+  .maphead { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; margin-bottom: 4px; }
+  .maphead h2 { margin: 0; font-size: 16px; font-weight: 650; }
+  .maphead p { margin: 0; color: var(--muted); font-size: 13px; }
+  .mapbox { position: relative; width: 100%; max-width: 1150px; margin: 0 auto; }
+  #map { width: 100%; height: auto; display: block; }
+  #map g.prov { cursor: pointer; outline: none; }
+  #map g.prov path { stroke: var(--panel); stroke-width: 1.2; stroke-linejoin: round; transition: fill .12s; }
+  #map g.prov:hover path, #map g.prov:focus-visible path { stroke: var(--m-select); stroke-width: 1.6; }
+  #map g.prov.sel path { stroke: var(--m-select); stroke-width: 2.6; }
+  #map g.chips { pointer-events: none; }
+  #map g.chips text { font-size: 10.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+  .maprow { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 18px; align-items: center; }
+  .urg { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--bg); }
+  .urg h3 { margin: 0 0 2px; font-size: 14px; font-weight: 650; }
+  .urg p { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
+  .urg button { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer;
+    border: 1px solid transparent; background: var(--panel); border-radius: 9px; padding: 7px 9px; margin-top: 6px; }
+  .urg button:hover { border-color: var(--line); }
+  .urg button[aria-pressed="true"] { border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
+  .urg button .num { min-width: 42px; text-align: center; border-radius: 7px; padding: 3px 6px; font-weight: 750;
+    font-size: 16px; font-variant-numeric: tabular-nums; }
+  .urg button .lbl { font-size: 13px; line-height: 1.25; }
+  .urg button .lbl small { display: block; color: var(--muted); font-size: 11.5px; }
+  .urg button.all .num { background: var(--chip); color: var(--text); }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 4px 0 8px; vertical-align: 0; }
+  #tip { position: absolute; pointer-events: none; background: var(--panel); color: var(--text); font-size: 12.5px;
+    border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(20, 30, 50, .22); padding: 9px 11px; border-radius: 10px;
+    white-space: nowrap; transform: translate(-50%, calc(-100% - 14px)); z-index: 3; }
+  #tip .th { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; font-size: 13.5px; }
+  #tip .th b { font-weight: 700; }
+  #tip .th span { color: var(--muted); }
+  #tip .tr { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+  #tip .tr i { font-style: normal; min-width: 30px; text-align: center; border-radius: 6px; padding: 1px 6px; font-weight: 750;
+    font-variant-numeric: tabular-nums; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: 12.5px; color: var(--muted);
+    justify-content: center; margin-top: 4px; }
+  .legend span.sw { display: inline-block; width: 16px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px;
+    border: 1px solid var(--line); }
+  .mapbtns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+  .cbtn { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 6px 14px; cursor: pointer;
+    font-size: 13.5px; }
+  .cbtn b { font-variant-numeric: tabular-nums; }
+  .cbtn:hover { border-color: var(--accent); }
+  .cbtn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  details.citytable { margin-top: 10px; font-size: 13px; }
+  details.citytable summary { cursor: pointer; color: var(--muted); text-align: center; }
+  .citygrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; margin-top: 8px; }
+  .citygrid button { display: flex; justify-content: space-between; gap: 6px; border: 0; background: none; text-align: left;
+    padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+  .citygrid button:hover { background: var(--chip); }
+  .citygrid button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .citygrid button .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .citygrid button.zero { opacity: .45; }
 
-  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
-  #q { flex: 1 1 260px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
-  select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
-  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
-  .seg button { border: 0; background: none; padding: 8px 12px; cursor: pointer; border-right: 1px solid var(--line); }
-  .seg button:last-child { border-right: 0; }
-  .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-  .edu { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; align-items: center; }
-  .edu span.lbl { color: var(--muted); font-size: 13px; margin-right: 2px; }
-  .pill { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 4px 11px;
-    cursor: pointer; font-size: 13px; }
-  .pill[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-  .active-filters { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-  .active-filters button { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0 0 0 6px; text-decoration: underline; }
-
-  details.group { margin-bottom: 14px; }
-  details.group > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px;
-    font-weight: 650; font-size: 16px; padding: 8px 4px; border-bottom: 2px solid var(--line); margin-bottom: 10px; }
-  details.group > summary::-webkit-details-marker { display: none; }
-  details.group > summary::before { content: "▸"; color: var(--muted); font-size: 13px; width: 12px; }
-  details.group[open] > summary::before { content: "▾"; }
-  details.group > summary .n { color: var(--muted); font-weight: 400; font-size: 13px; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
-
+  /* ---- Liste + sağ panel ---- */
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; margin-top: 18px; align-items: start; }
+  .cols.single { grid-template-columns: minmax(0, 1fr); }
+  .sechead { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin: 0 0 10px; }
+  .sechead h2 { margin: 0; font-size: 18px; font-weight: 650; }
+  .sechead .n { color: var(--muted); font-size: 13px; }
+  .sechead button { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; font-size: 13px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  #q { flex: 1 1 220px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); max-width: 100%; }
+  label.check { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px;
     display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow); }
   .card .row1 { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
@@ -90,7 +125,9 @@
     background: var(--chip); color: var(--muted); }
   .badge.red { background: var(--red-soft); color: var(--red); }
   .badge.amber { background: var(--amber-soft); color: var(--amber); }
+  .badge.green { background: var(--green-soft); color: var(--green); }
   .badge.new { background: var(--new-soft); color: var(--new); margin-right: 4px; }
+  .badge.miss { background: var(--amber-soft); color: var(--amber); }
   .card h3 { margin: 0; font-size: 15px; font-weight: 620; line-height: 1.35; overflow-wrap: anywhere; }
   .card .inst { color: var(--muted); font-size: 13px; }
   .kv { display: grid; grid-template-columns: 76px 1fr; gap: 3px 8px; font-size: 13px; margin: 0; }
@@ -99,82 +136,120 @@
   .chips { display: flex; flex-wrap: wrap; gap: 4px; }
   .chip { background: var(--chip); border-radius: 5px; padding: 1px 7px; font-size: 12.5px; }
   .card .foot { margin-top: auto; padding-top: 4px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .card .foot a.open { background: var(--accent); color: var(--panel); text-decoration: none; padding: 6px 12px;
-    border-radius: 7px; font-weight: 600; font-size: 13px; }
-  .card .foot .hint { font-size: 12px; color: var(--muted); }
-  .empty { padding: 50px 20px; text-align: center; color: var(--muted); background: var(--panel);
+  a.open { background: var(--accent); color: var(--panel); text-decoration: none; padding: 6px 12px;
+    border-radius: 7px; font-weight: 600; font-size: 13px; white-space: nowrap; }
+  .hint { font-size: 12px; color: var(--muted); }
+  .missing { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 12.5px; color: var(--muted); }
+  .empty { padding: 36px 20px; text-align: center; color: var(--muted); background: var(--panel);
     border: 1px dashed var(--line); border-radius: 10px; }
-  footer { color: var(--muted); font-size: 12.5px; padding: 6px 24px 30px; max-width: 1500px; margin: 0 auto; }
 
-  @media (max-width: 860px) {
-    .layout { grid-template-columns: 1fr; padding: 14px; }
-    aside { position: static; max-height: 300px; }
-    header.top { padding: 12px 14px; position: static; }
+  aside.side { position: sticky; top: 12px; max-height: calc(100vh - 24px); display: flex; flex-direction: column;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  aside.side .sidehead { padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--amber-soft); }
+  aside.side .sidehead h2 { margin: 0; font-size: 15px; font-weight: 650; color: var(--amber); }
+  aside.side .sidehead p { margin: 3px 0 0; font-size: 12.5px; color: var(--amber); }
+  aside.side .sidelist { overflow: auto; padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+  aside.side .card { box-shadow: none; padding: 11px 12px; gap: 6px; }
+  aside.side .card h3 { font-size: 14px; }
+  aside.side .empty { border: 0; padding: 24px 10px; }
+  footer { color: var(--muted); font-size: 12.5px; padding: 0 24px 30px; max-width: 1500px; margin: 0 auto; }
+
+  @media (max-width: 1050px) {
+    .maprow { grid-template-columns: 1fr; }
+    .urg { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 8px; }
+    .urg h3, .urg p { grid-column: 1 / -1; }
+    .cols { grid-template-columns: 1fr; }
+    aside.side { position: static; max-height: 520px; }
+  }
+  @media (max-width: 700px) {
+    .wrap { padding: 12px; } header.top { padding: 10px 12px; }
     .cards { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>Kamu İlan Takip</h1>
+  <a class="home" href="../index.html">← Ana sayfa</a>
+  <h1 id="h1">İlanlar</h1>
   <span class="meta" id="updated"></span>
-  <span class="switches" id="switch"></span>
   <span class="count" id="count"></span>
 </header>
-<div class="notice" id="notice" hidden></div>
 
-<div class="layout">
-  <aside>
-    <h2>Kaynak</h2>
-    <ul class="nav" id="sources"></ul>
-    <h2>Eğitim / KPSS</h2>
-    <ul class="nav" id="edus"></ul>
-    <h2>Şehir</h2>
-    <input id="cityFind" type="search" placeholder="Şehir ara…" aria-label="Şehir ara">
-    <label class="check"><input type="checkbox" id="withNation" checked>
-      <span>Şehir seçiliyken “Türkiye geneli” ilanlarını da göster</span></label>
-    <ul class="nav" id="cities"></ul>
-  </aside>
-
-  <main>
-    <div class="toolbar">
-      <input id="q" type="search" placeholder="İlan, kurum veya kadro ara…" aria-label="İlan ara">
-      <div class="seg" role="group" aria-label="Gruplama">
-        <button data-group="edu">Eğitime göre</button>
-        <button data-group="site">Kaynağa göre</button>
-        <button data-group="city">Şehre göre</button>
-        <button data-group="none">Tek liste</button>
-      </div>
-      <select id="sort" aria-label="Sıralama">
-        <option value="end">Son başvurusu yakın olan önce</option>
-        <option value="first">En yeni eklenen önce</option>
-        <option value="inst">Kuruma göre (A–Z)</option>
-      </select>
+<div class="wrap">
+  <section class="mapcard" aria-label="Türkiye haritası">
+    <div class="maphead">
+      <h2>İllere göre ilanlar</h2>
+      <p>Rakam o ildeki ilan sayısıdır. İmleçle ilin üzerine gelince kalan süreye göre dökümü görünür; tıklayınca ilanlar aşağıda açılır.</p>
     </div>
-    <div class="active-filters" id="active" hidden></div>
-    <div id="list"></div>
-  </main>
+    <div class="maprow">
+      <div class="mapbox">
+        <svg id="map" role="group" aria-label="İllere göre ilan sayısı haritası"></svg>
+        <div id="tip" hidden></div>
+      </div>
+      <aside class="urg" id="urg" aria-label="Son başvuruya kalan süreye göre ilanlar"></aside>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="mapbtns" id="mapbtns"></div>
+    <details class="citytable">
+      <summary>İl listesini aç (haritaya tıklamak yerine listeden seçin)</summary>
+      <div class="citygrid" id="citygrid"></div>
+    </details>
+  </section>
+
+  <div class="cols" id="cols">
+    <main>
+      <div class="sechead"><h2 id="listTitle"></h2><span class="n" id="listCount"></span><button id="clearCity" hidden>Seçimi temizle</button></div>
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="İlan, kurum veya kadro ara…" aria-label="İlan ara">
+        <select id="edu" aria-label="Eğitim / KPSS"></select>
+        <select id="site" aria-label="Kaynak"></select>
+        <select id="sort" aria-label="Sıralama">
+          <option value="end">Son başvurusu yakın olan önce</option>
+          <option value="first">En yeni eklenen önce</option>
+          <option value="inst">Kuruma göre (A–Z)</option>
+        </select>
+        <label class="check" id="nationWrap"><input type="checkbox" id="withNation" checked> Türkiye geneli ilanlarını da göster</label>
+      </div>
+      <div id="list"></div>
+    </main>
+    <aside class="side" id="side" hidden>
+      <div class="sidehead">
+        <h2 id="sideTitle">Eksik bilgili ilanlar</h2>
+        <p>Eğitim düzeyi ya da son başvuru tarihi ilan metninden çıkarılamadı. İlanı açıp kendiniz inceleyin.</p>
+      </div>
+      <div class="sidelist" id="sidelist"></div>
+    </aside>
+  </div>
 </div>
 <footer id="foot"></footer>
 
 <script id="data" type="application/json">/*__DATA__*/null</script>
+<script id="mapdata" type="application/json">/*__MAP__*/null</script>
 <script>
 (function () {
   "use strict";
-  var DATA = JSON.parse(document.getElementById("data").textContent) || { generated: "", sources: [], ads: [] };
+  var DATA = JSON.parse(document.getElementById("data").textContent) || { view: "kpss", generated: "", sources: [], ads: [] };
+  var MAP = JSON.parse(document.getElementById("mapdata").textContent) || { viewBox: "0 0 1000 520", provinces: [] };
+  var VIEW = DATA.view || "kpss", KPSS = VIEW === "kpss";
   var NATION = "Türkiye geneli", NOCITY = "Şehir belirtilmemiş";
-  // [ilan metnindeki anahtar, görünen ad] — bir ilan birden fazla düzeyde kadro içerebilir
   var EDU = [["P3", "Lisans (KPSS P3)"], ["P93", "Önlisans (KPSS P93)"], ["P94", "Ortaöğretim / Lise (KPSS P94)"],
              ["Şartsız", "KPSS şartsız (KPSS istenmiyor)"], ["İlköğretim", "İlköğretim"]];
-  var NOEDU = "-", eduLabel = {};
-  EDU.forEach(function (e) { eduLabel[e[0]] = e[1]; });
-  eduLabel[NOEDU] = "Eğitim belirtilmemiş";
-  var EDU_ORDER = EDU.map(function (e) { return e[0]; }).concat([NOEDU]);
-  var srcName = {}, srcUrl = {};
-  DATA.sources.forEach(function (s) { srcName[s.key] = s.name; srcUrl[s.key] = s.url; });
+  var BINS = [[1, 2], [3, 5], [6, 10], [11, 20], [21, Infinity]];
+  // Aciliyet: son başvuruya kalan gün. [anahtar, kısa ad, açıklama]
+  var URG = [["red", "Bugün son gün", "son başvuru bugün"], ["amb", "Son 1–3 gün", "1, 2 ya da 3 gün kaldı"],
+             ["grn", "4 gün ve üzeri", "acelesi yok"], ["gry", "Tarih belirtilmemiş", "son başvuru tarihi bilinmiyor"]];
+  var urgLabel = {};
+  URG.forEach(function (u) { urgLabel[u[0]] = u[1]; });
+  function urgOf(left) { return left === null ? "gry" : left <= 0 ? "red" : left <= 3 ? "amb" : "grn"; }
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var srcName = {};
+  DATA.sources.forEach(function (s) { srcName[s.key] = s.name; });
+  var provNames = {};
+  MAP.provinces.forEach(function (p) { provNames[p.name] = true; });
 
+  function $(id) { return document.getElementById(id); }
   function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-  var now = new Date(), todayIso = iso(now);
+  var todayIso = iso(new Date());
   function daysBetween(a, b) { return Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 864e5); }
   function trDate(s) { return s ? s.slice(8, 10) + "." + s.slice(5, 7) + "." + s.slice(0, 4) : ""; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -182,35 +257,29 @@
   function low(s) { return String(s || "").toLocaleLowerCase("tr"); }
   var coll = new Intl.Collator("tr");
 
-  // Sayfa açıkken süresi dolmuş olanları gösterme
   var ADS = DATA.ads.filter(function (a) { return !a.end || a.end >= todayIso; });
   ADS.forEach(function (a) {
     a.cityKeys = a.cities && a.cities.length ? a.cities : [NOCITY];
-    a.eduKeys = EDU.map(function (e) { return e[0]; }).filter(function (k) { return a.edu.indexOf(k) >= 0; });
-    if (!a.eduKeys.length) a.eduKeys = [NOEDU];
     a.left = a.end ? daysBetween(todayIso, a.end) : null;
+    a.urg = urgOf(a.left);
     a.isNew = a.first && daysBetween(a.first, todayIso) <= 2;
+    a.hasLevel = ["P3", "P93", "P94", "İlköğretim"].some(function (k) { return a.edu.indexOf(k) >= 0; });
     a.hay = low([a.title, a.inst, a.pos, a.edu, a.cities.join(" "), srcName[a.site]].join(" "));
   });
 
-  var saved = {};
-  var VIEW = DATA.view || "main", STORE_KEY = "kpssView2:" + VIEW;
-  try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) {}
-  var st = { site: null, city: null, q: "", edu: null, group: saved.group || (VIEW === "main" ? "edu" : "city"), sort: saved.sort || "end",
-             nation: saved.nation !== false, cityFind: "" };
-  function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ group: st.group, sort: st.sort, nation: st.nation })); } catch (e) {} }
+  var st = { city: null, urg: null, q: "", edu: "", site: "", sort: "end", nation: true };
 
-  function match(a, skip) {
-    if (skip !== "site" && st.site && a.site !== st.site) return false;
-    if (skip !== "city" && st.city) {
-      var ok = a.cityKeys.indexOf(st.city) >= 0 || (st.nation && st.city !== NOCITY && a.cityKeys.indexOf(NATION) >= 0);
-      if (!ok) return false;
-    }
+  function baseMatch(a) {
+    if (st.site && a.site !== st.site) return false;
+    if (st.edu && a.edu.indexOf(st.edu) < 0) return false;
     if (st.q && a.hay.indexOf(low(st.q)) < 0) return false;
-    if (skip !== "edu" && st.edu && a.eduKeys.indexOf(st.edu) < 0) return false;
     return true;
   }
-
+  function cityMatch(a) {
+    if (!st.city) return true;
+    if (a.cityKeys.indexOf(st.city) >= 0) return true;
+    return st.nation && provNames[st.city] && a.cityKeys.indexOf(NATION) >= 0;
+  }
   function sorter(a, b) {
     if (st.sort === "first") return (b.first || "").localeCompare(a.first || "") || coll.compare(a.title, b.title);
     if (st.sort === "inst") return coll.compare(a.inst || a.title, b.inst || b.title);
@@ -224,9 +293,8 @@
     var badge;
     if (a.left === null) badge = '<span class="badge">Tarih belirtilmemiş</span>';
     else if (a.left === 0) badge = '<span class="badge red">Bugün son gün</span>';
-    else if (a.left <= 3) badge = '<span class="badge red">Son ' + a.left + ' gün</span>';
-    else if (a.left <= 7) badge = '<span class="badge amber">' + a.left + ' gün kaldı</span>';
-    else badge = '<span class="badge">' + a.left + ' gün kaldı</span>';
+    else if (a.left <= 3) badge = '<span class="badge amber">Son ' + a.left + ' gün</span>';
+    else badge = '<span class="badge green">' + a.left + ' gün kaldı</span>';
     var dates = a.end ? (a.start ? trDate(a.start) + " – " : "Son: ") + trDate(a.end) : "";
     var rows = "";
     if (a.cities.length) rows += "<dt>Şehir</dt><dd><div class='chips'>" + a.cities.slice(0, 12).map(function (c) {
@@ -235,9 +303,9 @@
     if (a.edu) rows += "<dt>Eğitim</dt><dd>" + esc(a.edu) + "</dd>";
     if (dates) rows += "<dt>Başvuru</dt><dd>" + esc(dates) + "</dd>";
     var miss = [];
-    if (!a.eduKeys.some(function (k) { return k !== "Şartsız" && k !== NOEDU; })) miss.push("Eğitim düzeyi");
-    if (!a.end) miss.push("Son başvuru tarihi");
-    var missHtml = VIEW === "eksik" && miss.length ? '<div class="missing">Eksik: ' + miss.map(function (m) {
+    if (a.eksik && !a.hasLevel) miss.push("Eğitim düzeyi");
+    if (a.eksik && !a.end) miss.push("Son başvuru tarihi");
+    var missHtml = miss.length ? '<div class="missing">Eksik: ' + miss.map(function (m) {
       return '<span class="badge miss">' + m + "</span>"; }).join("") + "</div>" : "";
     var byTitle = a.site === "kamuilan";
     return '<article class="card"><div class="row1"><span class="src">' + esc(srcName[a.site] || a.site) + "</span><span>" +
@@ -249,145 +317,181 @@
       '<a class="open" target="_blank" rel="noopener" href="' + esc(a.link) + '">' + (byTitle ? "Siteyi aç" : "İlanı aç") + "</a></div></article>";
   }
 
-  function groupHtml(title, list) {
-    return '<details class="group" open><summary>' + esc(title) + ' <span class="n">' + list.length + " ilan</span></summary>" +
-      '<div class="cards">' + list.map(card).join("") + "</div></details>";
-  }
-
-  function cityOrder(a, b) {
-    var w = function (c) { return c === NATION ? 0 : c === NOCITY ? 2 : 1; };
-    return w(a) - w(b) || coll.compare(a, b);
-  }
-
-  function navList(el, entries, current, onPick, allLabel, total) {
-    var html = '<li><button aria-pressed="' + (current === null) + '" data-v=""><span>' + allLabel + '</span><span class="n">' + total + "</span></button></li>";
-    entries.forEach(function (e) {
-      html += '<li><button class="' + (e.n ? "" : "zero") + '" aria-pressed="' + (current === e.key) + '" data-v="' + esc(e.key) + '"><span>' +
-        esc(e.label) + '</span><span class="n">' + e.n + "</span></button></li>";
+  // ---------------- Harita ----------------
+  var svg = $("map"), provEls = {}, labelEls = {}, tip = $("tip");
+  svg.setAttribute("viewBox", MAP.viewBox);
+  var gShapes = document.createElementNS(SVGNS, "g"), gLabels = document.createElementNS(SVGNS, "g");
+  svg.appendChild(gShapes); svg.appendChild(gLabels);
+  MAP.provinces.forEach(function (p) {
+    var g = document.createElementNS(SVGNS, "g");
+    g.setAttribute("class", "prov"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button");
+    g.dataset.name = p.name;
+    p.d.forEach(function (d) {
+      var path = document.createElementNS(SVGNS, "path");
+      path.setAttribute("d", d); g.appendChild(path);
     });
-    el.innerHTML = html;
-    el.onclick = function (ev) {
-      var b = ev.target.closest("button");
-      if (b) { onPick(b.getAttribute("data-v") || null); render(); }
-    };
+    gShapes.appendChild(g); provEls[p.name] = g;
+  });
+  function mkPt(x, y) { var q = svg.createSVGPoint(); q.x = x; q.y = y; return q; }  // eski tarayıcılar DOMPoint kabul etmez
+  // Rakamın yeri: ilin en büyük parçasının ortası
+  MAP.provinces.forEach(function (p) {
+    var best = null, bestPath = null, area = -1;
+    provEls[p.name].querySelectorAll("path").forEach(function (path) {
+      var b = path.getBBox();
+      if (b.width * b.height > area) { area = b.width * b.height; best = b; bestPath = path; }
+    });
+    // Rakamı ilin "en geniş iç noktasına" koy: şeklin içindeki örnek noktalardan, şeklin dışına
+    // en uzak olanı. (Kutu ortası girintili illerde — İzmir, Antalya — kenara ya da denize düşer.)
+    var N = 18, ins = [], outs = [], cx = best.x + best.width / 2, cy = best.y + best.height / 2;
+    for (var i = -1; i <= N; i++) for (var j = -1; j <= N; j++) {
+      var px = best.x + (i + .5) * best.width / N, py = best.y + (j + .5) * best.height / N;
+      var inside = i >= 0 && j >= 0 && i < N && j < N && bestPath.isPointInFill(mkPt(px, py));
+      (inside ? ins : outs).push([px, py]);
+    }
+    var bestD = -1;
+    ins.forEach(function (q) {
+      var d = Infinity;
+      for (var k = 0; k < outs.length; k++) {
+        var dx = q[0] - outs[k][0], dy = q[1] - outs[k][1], dd = dx * dx + dy * dy;
+        if (dd < d) d = dd;
+      }
+      if (d > bestD) { bestD = d; cx = q[0]; cy = q[1]; }
+    });
+    var t = document.createElementNS(SVGNS, "g");
+    t.setAttribute("class", "chips");
+    t._cx = cx; t._cy = cy; t._diam = 2 * Math.sqrt(Math.max(bestD, 0));  // ilin içine sığan dairenin çapı
+    gLabels.appendChild(t); labelEls[p.name] = t;
+  });
+  function binOf(n) { for (var i = 0; i < BINS.length; i++) if (n >= BINS[i][0] && n <= BINS[i][1]) return i + 1; return 0; }
+  function pick(name) { st.city = st.city === name ? null : name; render(); $("listTitle").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  gShapes.addEventListener("click", function (e) { var g = e.target.closest("g.prov"); if (g) pick(g.dataset.name); });
+  gShapes.addEventListener("keydown", function (e) {
+    var g = e.target.closest("g.prov");
+    if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(g.dataset.name); }
+  });
+  function showTip(g, x, y) {
+    var box = svg.parentNode.getBoundingClientRect(), n = +g.dataset.n || 0;
+    var u = JSON.parse(g.dataset.u || "{}");
+    tip.innerHTML = '<div class="th"><b>' + esc(g.dataset.name) + "</b><span>" + (n ? n + " ilan" : "ilan yok") + "</span></div>" +
+      URG.filter(function (x) { return u[x[0]]; }).map(function (x) {
+        return '<div class="tr"><i style="background:var(--u-' + x[0] + ");color:var(--u-" + x[0] + '-ink,#fff)">' + u[x[0]] + "</i>" + x[1] + "</div>";
+      }).join("");
+    tip.style.left = (x - box.left) + "px"; tip.style.top = (y - box.top) + "px"; tip.hidden = false;
   }
+  gShapes.addEventListener("mousemove", function (e) { var g = e.target.closest("g.prov"); if (g) showTip(g, e.clientX, e.clientY); });
+  gShapes.addEventListener("mouseleave", function () { tip.hidden = true; });
+  gShapes.addEventListener("focusin", function (e) {
+    var g = e.target.closest("g.prov"); if (!g) return;
+    var b = g.getBoundingClientRect(); showTip(g, b.left + b.width / 2, b.top + b.height / 2);
+  });
+  gShapes.addEventListener("focusout", function () { tip.hidden = true; });
 
+  $("legend").innerHTML = "<span>Zemin (toplam ilan):</span>" +
+    '<span><span class="sw" style="background:var(--m0)"></span>yok</span>' + BINS.map(function (b, i) {
+    return '<span><span class="sw" style="background:var(--m' + (i + 1) + ')"></span>' + (b[1] === Infinity ? b[0] + "+" : b[0] + "–" + b[1]) + "</span>"; }).join("") +
+    "";
+
+  // ---------------- Çizim ----------------
   function render() {
-    var shown = ADS.filter(function (a) { return match(a); }).sort(sorter);
-
-    // Kaynak sayıları (kaynak filtresi hariç diğer filtrelere göre)
-    var forSite = ADS.filter(function (a) { return match(a, "site"); }), sc = {};
-    forSite.forEach(function (a) { sc[a.site] = (sc[a.site] || 0) + 1; });
-    navList(document.getElementById("sources"), DATA.sources.map(function (s) {
-      return { key: s.key, label: s.name, n: sc[s.key] || 0 }; }), st.site, function (v) { st.site = v; }, "Tüm kaynaklar", forSite.length);
-
-    // Eğitim sayıları
-    var forEdu = ADS.filter(function (a) { return match(a, "edu"); }), ec = {};
-    forEdu.forEach(function (a) { a.eduKeys.forEach(function (k) { ec[k] = (ec[k] || 0) + 1; }); });
-    navList(document.getElementById("edus"), EDU_ORDER.filter(function (k) { return ec[k] || k === st.edu || (k !== NOEDU && k !== "İlköğretim"); })
-      .map(function (k) { return { key: k, label: eduLabel[k], n: ec[k] || 0 }; }), st.edu, function (v) { st.edu = v; }, "Tüm düzeyler", forEdu.length);
-
-    // Şehir sayıları
-    var forCity = ADS.filter(function (a) { return match(a, "city"); }), cc = {};
-    forCity.forEach(function (a) { a.cityKeys.forEach(function (c) { cc[c] = (cc[c] || 0) + 1; }); });
-    var cityEntries = Object.keys(cc).sort(cityOrder).filter(function (c) {
-      return !st.cityFind || low(c).indexOf(low(st.cityFind)) >= 0 || c === st.city; }).map(function (c) {
-      return { key: c, label: c, n: cc[c] }; });
-    if (st.city && !cc[st.city]) cityEntries.unshift({ key: st.city, label: st.city, n: 0 });
-    navList(document.getElementById("cities"), cityEntries, st.city, function (v) { st.city = v; }, "Tüm şehirler", forCity.length);
-
-    document.getElementById("count").innerHTML = "<b>" + shown.length + "</b> / " + ADS.length + " ilan";
-    document.querySelectorAll(".seg button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.group === st.group); });
-
-    var act = [];
-    if (st.site) act.push(srcName[st.site]);
-    if (st.city) act.push(st.city);
-    if (st.edu) act.push(eduLabel[st.edu]);
-    if (st.q) act.push("“" + st.q + "”");
-    var actEl = document.getElementById("active");
-    actEl.hidden = !act.length;
-    actEl.innerHTML = act.length ? "Filtre: " + act.map(esc).join(" · ") + '<button id="clear">Temizle</button>' : "";
-
-    var list = document.getElementById("list"), html = "";
-    if (!shown.length) {
-      html = '<div class="empty">' + (ADS.length ? "Bu filtrelere uyan ilan yok." : "Henüz gösterilecek ilan yok. Program bir kez çalıştıktan sonra burası dolar.") + "</div>";
-    } else if (st.group === "site") {
-      DATA.sources.forEach(function (s) {
-        var g = shown.filter(function (a) { return a.site === s.key; });
-        if (g.length) html += groupHtml(s.name, g);
+    var base = ADS.filter(baseMatch);
+    var counts = {}, ucounts = {}, nNation = 0, nNoCity = 0;
+    base.forEach(function (a) {
+      a.cityKeys.forEach(function (c) {
+        if (c === NATION) nNation++; else if (c === NOCITY) nNoCity++; else {
+          counts[c] = (counts[c] || 0) + 1;
+          var u = ucounts[c] || (ucounts[c] = {});
+          u[a.urg] = (u[a.urg] || 0) + 1;
+        }
       });
-    } else if (st.group === "edu") {
-      EDU_ORDER.forEach(function (k) {
-        if (st.edu && k !== st.edu) return;
-        var g = shown.filter(function (a) { return a.eduKeys.indexOf(k) >= 0; });
-        if (g.length) html += groupHtml(eduLabel[k], g);
-      });
-    } else if (st.group === "city") {
-      var by = {};
-      shown.forEach(function (a) {
-        a.cityKeys.forEach(function (c) {
-          if (st.city && c !== st.city && !(c === NATION && st.nation)) return;
-          (by[c] = by[c] || []).push(a);
-        });
-      });
-      Object.keys(by).sort(function (a, b) {
-        if (st.city) { if (a === st.city) return -1; if (b === st.city) return 1; }
-        return cityOrder(a, b);
-      }).forEach(function (c) { html += groupHtml(c, by[c]); });
-    } else {
-      html = '<div class="cards">' + shown.map(card).join("") + "</div>";
+    });
+    MAP.provinces.forEach(function (p) {
+      var n = counts[p.name] || 0, b = binOf(n), g = provEls[p.name], t = labelEls[p.name];
+      var u = ucounts[p.name] || {};
+      g.dataset.n = n; g.dataset.u = JSON.stringify(u);
+      g.setAttribute("aria-label", p.name + ": " + (n ? n + " ilan (" + URG.filter(function (x) { return u[x[0]]; }).map(function (x) {
+        return u[x[0]] + " " + x[1].toLocaleLowerCase("tr"); }).join(", ") + ")" : "ilan yok"));
+      g.setAttribute("aria-pressed", st.city === p.name);
+      g.classList.toggle("sel", st.city === p.name);
+      g.querySelectorAll("path").forEach(function (path) { path.style.fill = "var(--m" + b + ")"; });
+      while (t.firstChild) t.removeChild(t.firstChild);
+      if (n) {  // ilin üzerinde tek toplam sayı; renkli döküm imleçle gelince açılan kutuda
+        var tx = document.createElementNS(SVGNS, "text");
+        tx.setAttribute("x", t._cx); tx.setAttribute("y", t._cy);
+        tx.style.fill = b >= 4 ? "var(--m-ink-hi)" : "var(--m-ink-lo)"; tx.textContent = n;
+        t.appendChild(tx);
+      }
+    });
+    if (st.city && provEls[st.city]) gShapes.appendChild(provEls[st.city]);  // seçili ilin çerçevesi üstte kalsın
+
+    $("mapbtns").innerHTML =
+      '<button class="cbtn" data-c="" aria-pressed="' + (st.city === null) + '">Tüm şehirler <b>' + base.length + "</b></button>" +
+      '<button class="cbtn" data-c="' + NATION + '" aria-pressed="' + (st.city === NATION) + '">Türkiye geneli <b>' + nNation + "</b></button>" +
+      '<button class="cbtn" data-c="' + NOCITY + '" aria-pressed="' + (st.city === NOCITY) + '">Şehir belirtilmemiş <b>' + nNoCity + "</b></button>";
+    $("citygrid").innerHTML = MAP.provinces.map(function (p) { return p.name; }).sort(coll.compare).map(function (c) {
+      var n = counts[c] || 0;
+      return '<button class="' + (n ? "" : "zero") + '" data-c="' + esc(c) + '" aria-pressed="' + (st.city === c) + '"><span>' + esc(c) + '</span><span class="n">' + n + "</span></button>";
+    }).join("");
+
+    var inCity = base.filter(cityMatch), uc = {};
+    inCity.forEach(function (a) { uc[a.urg] = (uc[a.urg] || 0) + 1; });
+    $("urg").innerHTML = "<h3>Kalan süreye göre</h3><p>" + esc(st.city || "Tüm şehirler") + " · tıklayınca ilanlar aşağıda açılır</p>" +
+      '<button class="all" data-u="" aria-pressed="' + (st.urg === null) + '"><span class="num">' + inCity.length +
+      '</span><span class="lbl">Tümü</span></button>' + URG.map(function (x) {
+        return '<button data-u="' + x[0] + '" aria-pressed="' + (st.urg === x[0]) + '"><span class="num" style="background:var(--u-' + x[0] +
+          ");color:var(--u-" + x[0] + '-ink,#fff)">' + (uc[x[0]] || 0) + '</span><span class="lbl">' + x[1] + "<small>" + x[2] + "</small></span></button>";
+      }).join("");
+    var shown = inCity.filter(function (a) { return !st.urg || a.urg === st.urg; }).sort(sorter);
+    var main = KPSS ? shown.filter(function (a) { return !a.eksik; }) : shown;
+    var side = KPSS ? shown.filter(function (a) { return a.eksik; }) : [];
+    $("listTitle").textContent = (st.city ? st.city + " ilanları" : "Tüm ilanlar") + (st.urg ? " · " + urgLabel[st.urg] : "");
+    $("listCount").textContent = main.length + " ilan" + (KPSS ? " · sağ panelde " + side.length + " eksik bilgili" : "");
+    $("clearCity").hidden = !st.city && !st.urg;
+    $("nationWrap").style.display = st.city && provNames[st.city] ? "" : "none";
+    $("count").innerHTML = "<b>" + shown.length + "</b> / " + ADS.length + " ilan";
+    $("list").innerHTML = main.length ? '<div class="cards">' + main.map(card).join("") + "</div>"
+      : '<div class="empty">' + (ADS.length ? (st.city ? esc(st.city) + " için bu filtrelere uyan bilgisi tam ilan yok." : "Bu filtrelere uyan ilan yok.")
+                                             : "Henüz gösterilecek ilan yok.") + "</div>";
+    if (KPSS) {
+      $("sideTitle").textContent = "Eksik bilgili ilanlar (" + side.length + ")";
+      $("sidelist").innerHTML = side.length ? side.map(card).join("") : '<div class="empty">Bu seçimde eksik bilgili ilan yok.</div>';
     }
-    list.innerHTML = html;
   }
 
-  // Kurulum
-  document.getElementById("updated").textContent = DATA.generated ? "Son güncelleme: " + DATA.generated : "";
-  if (VIEW === "eksik") {
-    document.title = "Eksik bilgili ilanlar – Kamu İlan Takip";
-    document.querySelector("header.top h1").textContent = "Eksik bilgili ilanlar";
-    var nt = document.getElementById("notice");
-    nt.hidden = false;
-    nt.textContent = "Bu sayfadaki ilanların eğitim düzeyi (KPSS türü) ya da son başvuru tarihi ilan metninden " +
-      "çıkarılamadı. İlanı açıp kendiniz inceleyin; eksik alan her kartta sarı etiketle belirtilir.";
+  // ---------------- Kurulum ----------------
+  var title = KPSS ? "KPSS · Memuriyet ilanları" : "Akademik alım ilanları";
+  document.title = title + " – Kamu İlan Takip";
+  $("h1").textContent = title;
+  $("updated").textContent = DATA.generated ? "Son güncelleme: " + DATA.generated : "";
+  $("side").hidden = !KPSS;
+  if (!KPSS) { $("cols").classList.add("single"); $("edu").style.display = "none"; }
+  $("edu").innerHTML = '<option value="">Eğitim: tümü</option>' + EDU.map(function (e) {
+    return '<option value="' + e[0] + '">' + e[1] + "</option>"; }).join("");
+  $("site").innerHTML = '<option value="">Kaynak: tümü</option>' + DATA.sources.filter(function (s) {
+    return ADS.some(function (a) { return a.site === s.key; }); }).map(function (s) {
+    return '<option value="' + esc(s.key) + '">' + esc(s.name) + "</option>"; }).join("");
+  $("foot").innerHTML = "Bilgiler ilan metinlerinden otomatik çıkarılır; şehir, eğitim ve tarih hatalı ya da eksik olabilir. " +
+    "Başvurmadan önce mutlaka ilanın aslını okuyun. " + esc(MAP.credit || "");
+  function onCityBtn(e) {
+    var b = e.target.closest("button[data-c]"); if (!b) return;
+    var c = b.getAttribute("data-c") || null;
+    st.city = c && st.city === c ? null : c; render();
+    if (c) $("listTitle").scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  if (VIEW === "akademik") {
-    document.title = "Akademik ilanlar – Kamu İlan Takip";
-    document.querySelector("header.top h1").textContent = "Akademik ilanlar";
-    var na = document.getElementById("notice");
-    na.hidden = false;
-    na.textContent = "Öğretim üyesi, öğretim elemanı, araştırma görevlisi gibi akademik personel ilanları. " +
-      "Bunlar KPSS kapsamı dışında olduğu için Telegram’a gönderilmez, yalnızca burada listelenir.";
-  }
-  (DATA.links || []).forEach(function (l) {
-    var sw = document.createElement("a");
-    sw.className = "switch"; sw.href = l.href;
-    sw.textContent = l.label + " (" + l.count + ") →";
-    document.getElementById("switch").appendChild(sw);
-  });
-  document.getElementById("foot").innerHTML = "Bilgiler ilan metinlerinden otomatik çıkarılır; şehir, eğitim ve tarih hatalı ya da eksik olabilir. " +
-    "Başvurmadan önce mutlaka ilanın aslını okuyun. Kaynaklar: " + DATA.sources.map(function (s) {
-      return '<a target="_blank" rel="noopener" href="' + esc(s.url) + '">' + esc(s.name) + "</a>"; }).join(" · ");
-  document.querySelectorAll(".seg button").forEach(function (b) {
-    b.onclick = function () { st.group = b.dataset.group; persist(); render(); };
-  });
-  var sortEl = document.getElementById("sort");
-  sortEl.value = st.sort;
-  sortEl.onchange = function () { st.sort = sortEl.value; persist(); render(); };
-  var nat = document.getElementById("withNation");
-  nat.checked = st.nation;
-  nat.onchange = function () { st.nation = nat.checked; persist(); render(); };
+  $("mapbtns").onclick = onCityBtn;
+  $("citygrid").onclick = onCityBtn;
+  $("clearCity").onclick = function () { st.city = null; st.urg = null; render(); };
+  $("urg").onclick = function (e) {
+    var b = e.target.closest("button[data-u]"); if (!b) return;
+    var k = b.getAttribute("data-u") || null;
+    st.urg = k && st.urg === k ? null : k; render();
+    if (k) $("listTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  $("edu").onchange = function (e) { st.edu = e.target.value; render(); };
+  $("site").onchange = function (e) { st.site = e.target.value; render(); };
+  $("sort").onchange = function (e) { st.sort = e.target.value; render(); };
+  $("withNation").onchange = function (e) { st.nation = e.target.checked; render(); };
   var timer;
-  document.getElementById("q").oninput = function (e) {
-    clearTimeout(timer); var v = e.target.value.trim();
-    timer = setTimeout(function () { st.q = v; render(); }, 120);
-  };
-  document.getElementById("cityFind").oninput = function (e) { st.cityFind = e.target.value.trim(); render(); };
-  document.getElementById("active").onclick = function (e) {
-    if (e.target.id === "clear") {
-      st.site = st.city = null; st.q = ""; st.edu = null;
-      document.getElementById("q").value = ""; render();
-    }
-  };
+  $("q").oninput = function (e) { clearTimeout(timer); var v = e.target.value.trim(); timer = setTimeout(function () { st.q = v; render(); }, 120); };
   render();
 })();
 </script>
