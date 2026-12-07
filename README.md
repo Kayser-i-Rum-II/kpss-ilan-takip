@@ -74,3 +74,13 @@ göre gruplama, şehir/kaynak/eğitim filtresi, arama ve son başvuru tarihine g
 - **Akademik ilanlar ayrı tutulur:** öğretim üyesi / öğretim elemanı / araştırma görevlisi ilanları Telegram'a
   gönderilmez; `docs/akademik/index.html` sayfasında listelenir. `.env` içinde `INCLUDE_ACADEMIC=1` yapılırsa
   normal ilan gibi işlenir ve bildirilir.
+
+## Otomatik çalıştırma (bilgisayarda, günlük)
+Kariyer Kapısı, Kamu İlan ve Yerel Yönetimler yurt dışı IP'lerine içerik vermediği için bot GitHub Actions'ta
+6 kaynaktan yalnızca 3'ünü okuyabiliyor. Bu yüzden tarama bilgisayarda yapılır:
+
+- `calistir.bat`: GitHub'dan günceli alır → `python main.py` → kayıtları ve `docs/` sayfalarını GitHub'a gönderir.
+  Çıktısı `logs/zamanlanmis.log` dosyasına yazılır.
+- Windows Görev Zamanlayıcı'da **"KPSS Ilan Takip"** görevi bunu her gün 10:00'da, pencere açmadan çalıştırır
+  (yalnızca şarjdayken; o saatte bilgisayar kapalıysa açılınca çalışır).
+- GitHub Actions'taki otomatik zamanlama kapalıdır; iş akışı yalnızca elle (Run workflow) çalıştırılabilir.

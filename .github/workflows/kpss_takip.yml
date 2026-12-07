@@ -1,9 +1,11 @@
 name: KPSS İlan Takip
 
+# Otomatik zamanlama KAPALI: Kariyer Kapısı, Kamu İlan ve Yerel Yönetimler yurt dışı IP'lerine
+# içerik vermediği için bot GitHub sunucularında 6 kaynaktan yalnızca 3'ünü okuyabiliyor.
+# Günlük tarama kullanıcının bilgisayarında Windows Görev Zamanlayıcı ile yapılır (calistir.bat).
+# Bu iş akışı yalnızca Actions sekmesinden elle çalıştırılabilir.
 on:
-  schedule:
-    - cron: "*/30 * * * *"   # her 30 dakikada bir (UTC; GitHub yoğunlukta birkaç dk geciktirebilir)
-  workflow_dispatch:          # Actions sekmesinden elle çalıştırma
+  workflow_dispatch:
 
 permissions:
   contents: write             # seen_ads.json commit edebilmek için
