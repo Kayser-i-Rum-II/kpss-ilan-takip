@@ -235,6 +235,16 @@ def extract_cities(title: str, text: str) -> str:
 NATIONWIDE = "Türkiye geneli"
 
 
+def canonical_cities(text: str) -> list[str]:
+    """"KONYA", "İSTANBUL / ANKARA" gibi bir metindeki illeri standart yazımıyla döndürür."""
+    low = tr_lower(text or "")
+    out = []
+    for canon, rx in _CITY_RX:
+        if rx.search(low) and canon not in out:
+            out.append(canon)
+    return out
+
+
 def city_list(title: str, text: str) -> list[str]:
     """Web sayfasındaki şehir gruplaması için: geçen illerin tam listesi (kısaltmasız)."""
     lt, lx = tr_lower(title or ""), tr_lower(text or "")
@@ -328,15 +338,22 @@ RG_RECRUIT = re.compile(
 )
 
 
-def rg_relevant(text: str, include_academic: bool) -> bool:
+def rg_kind(text: str) -> str:
+    """Resmi Gazete ilan metni: "" (personel alımı değil) / "academic" / "ok"."""
     low = tr_lower(text or "")[:8000]
     if not RG_RECRUIT.search(low):
-        return False
-    if not include_academic and ACADEMIC.search(low) and not re.search(
+        return ""
+    if ACADEMIC.search(low) and not re.search(
         r"sözleşmeli (?:bilişim )?personel|kpss|memur al|işçi al|uzman yardımcı|müfettiş yardımcı", low
     ):
-        return False
-    return True
+        return "academic"
+    return "ok"
+
+
+def is_academic(title: str) -> bool:
+    """Başlığa göre akademik personel ilanı mı (öğretim üyesi, araştırma görevlisi...)."""
+    lt = tr_lower(title or "")
+    return bool(ACADEMIC.search(lt)) and not re.search(r"sözleşmeli personel|kpss|memur|işçi", lt)
 
 
 def has_keyword(text: str) -> bool:

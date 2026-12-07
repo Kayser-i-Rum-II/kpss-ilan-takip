@@ -29,6 +29,7 @@
     display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; position: sticky; top: 0; z-index: 5; }
   header.top h1 { font-size: 19px; margin: 0; font-weight: 650; }
   header.top .meta { color: var(--muted); font-size: 13px; }
+  header.top .switches { display: inline-flex; flex-wrap: wrap; gap: 6px; }
   header.top a.switch { font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid var(--line);
     border-radius: 999px; padding: 3px 12px; background: var(--bg); }
   header.top a.switch:hover { border-color: var(--accent); }
@@ -117,7 +118,7 @@
 <header class="top">
   <h1>Kamu İlan Takip</h1>
   <span class="meta" id="updated"></span>
-  <a class="switch" id="switch" hidden></a>
+  <span class="switches" id="switch"></span>
   <span class="count" id="count"></span>
 </header>
 <div class="notice" id="notice" hidden></div>
@@ -195,7 +196,7 @@
   var saved = {};
   var VIEW = DATA.view || "main", STORE_KEY = "kpssView2:" + VIEW;
   try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) {}
-  var st = { site: null, city: null, q: "", edu: null, group: saved.group || (VIEW === "eksik" ? "city" : "edu"), sort: saved.sort || "end",
+  var st = { site: null, city: null, q: "", edu: null, group: saved.group || (VIEW === "main" ? "edu" : "city"), sort: saved.sort || "end",
              nation: saved.nation !== false, cityFind: "" };
   function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ group: st.group, sort: st.sort, nation: st.nation })); } catch (e) {} }
 
@@ -349,11 +350,20 @@
     nt.textContent = "Bu sayfadaki ilanların eğitim düzeyi (KPSS türü) ya da son başvuru tarihi ilan metninden " +
       "çıkarılamadı. İlanı açıp kendiniz inceleyin; eksik alan her kartta sarı etiketle belirtilir.";
   }
-  if (DATA.other) {
-    var sw = document.getElementById("switch");
-    sw.hidden = false; sw.href = DATA.other.href;
-    sw.textContent = DATA.other.label + " (" + DATA.other.count + ") →";
+  if (VIEW === "akademik") {
+    document.title = "Akademik ilanlar – Kamu İlan Takip";
+    document.querySelector("header.top h1").textContent = "Akademik ilanlar";
+    var na = document.getElementById("notice");
+    na.hidden = false;
+    na.textContent = "Öğretim üyesi, öğretim elemanı, araştırma görevlisi gibi akademik personel ilanları. " +
+      "Bunlar KPSS kapsamı dışında olduğu için Telegram’a gönderilmez, yalnızca burada listelenir.";
   }
+  (DATA.links || []).forEach(function (l) {
+    var sw = document.createElement("a");
+    sw.className = "switch"; sw.href = l.href;
+    sw.textContent = l.label + " (" + l.count + ") →";
+    document.getElementById("switch").appendChild(sw);
+  });
   document.getElementById("foot").innerHTML = "Bilgiler ilan metinlerinden otomatik çıkarılır; şehir, eğitim ve tarih hatalı ya da eksik olabilir. " +
     "Başvurmadan önce mutlaka ilanın aslını okuyun. Kaynaklar: " + DATA.sources.map(function (s) {
       return '<a target="_blank" rel="noopener" href="' + esc(s.url) + '">' + esc(s.name) + "</a>"; }).join(" · ");

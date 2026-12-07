@@ -77,15 +77,14 @@ SITES = [
     {
         "key": "ilangov",
         "name": "Basın İlan Kurumu (ilan.gov.tr)",
-        # Kategori adresi değişebilir: siteyi açıp "Personel Alım" kategorisine
-        # tıklayın ve adres çubuğundaki URL'yi buraya yapıştırın.
-        "list_urls": [
-            "https://www.ilan.gov.tr/ilan/kategori/9/personel-alim-ilanlari",
-            "https://www.ilan.gov.tr/",
-        ],
+        # Yalnızca "Personel Alımı" listesi (ihale vb. yok). Liste sayfalıdır
+        # (&currentPage=N); scraper.scrape_ilangov tüm sayfaları gezer.
+        "mode": "ilangov",
+        "list_urls": ["https://www.ilan.gov.tr/ilan/tum-ilanlar/personel-alimi?ats=5"],
+        "max_pages": 30,
         "domains": ["ilan.gov.tr"],
         "detail_patterns": [r"(?i)/ilan/\d{4,}"],
-        "keyword_filter": True,
+        "keyword_filter": False,  # bu listedeki her kayıt personel alımı
         "wait_selector": None,
     },
     {

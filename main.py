@@ -21,7 +21,8 @@ import time
 
 import config
 import webpage
-from ad_parser import NOT_SPECIFIED, AdDetails, analyze, has_keyword, is_expired, one_line, rg_relevant, title_rejected
+from ad_parser import (NOT_SPECIFIED, AdDetails, analyze, has_keyword, is_academic, is_expired, one_line, rg_kind,
+                       title_rejected)
 from notifier import TelegramNotifier, format_first_run, format_full, format_resmi_gazete
 from scraper import Browser, Candidate, scrape_resmi_gazete, scrape_site_list
 from storage import SeenStore
@@ -105,16 +106,17 @@ def evaluate_rg(br: Browser, c: Candidate) -> tuple[str, AdDetails | None, str]:
     Başlık sadece kurum adıdır ("... Rektörlüğünden:"); personel alımı olup olmadığı
     ancak ilan metninden anlaşılır. Metin alınamazsa istisna yükseltir."""
     text = br.get_detail_text(c.url)
-    if title_rejected(c.title, config.INCLUDE_ACADEMIC) or not rg_relevant(
-        f"{c.title}\n{text}", config.INCLUDE_ACADEMIC
-    ):
+    kind = rg_kind(f"{c.title}\n{text}")
+    if kind == "academic" and config.INCLUDE_ACADEMIC:
+        kind = "ok"
+    if title_rejected(c.title, True) or not kind:
         return "irrelevant", None, ""
     institution = c.title.rstrip(": ")
     if institution.lower().endswith(("ndan", "nden")):  # "Rektörlüğünden" → "Rektörlüğü"
         institution = institution[:-4]
     details = analyze(c.title, "", text)
     details.institution = institution
-    return ("expired" if details.expired else "ok"), details, rg_heading(c.title, text)
+    return ("expired" if details.expired else kind), details, rg_heading(c.title, text)
 
 
 def process_resmi_gazete(br: Browser, store: SeenStore, notifier: TelegramNotifier, backfill_limit: int) -> int:
@@ -140,6 +142,9 @@ def process_resmi_gazete(br: Browser, store: SeenStore, notifier: TelegramNotifi
             if n >= 3:
                 store.add(c.id, key, c.title, c.url, "irrelevant")
             continue
+        if status == "academic":  # akademik ilan: bildirilmez, web sayfasında ayrı tutulur
+            store.add(c.id, key, c.title, c.url, "academic", ad_info(c, details, c.url, heading))
+            continue
         if status != "ok":
             store.add(c.id, key, c.title, c.url, status)
             continue
@@ -158,8 +163,9 @@ def process_resmi_gazete(br: Browser, store: SeenStore, notifier: TelegramNotifi
         except Exception as e:  # noqa: BLE001
             log.warning("[%s] ayrıntı tamamlanamadı %s: %s", key, c.url, str(e)[:150])
             continue
-        if status == "ok":
-            store.update(c.id, info=ad_info(c, details, c.url, heading))
+        if status in ("ok", "academic"):
+            store.update(c.id, status="academic" if status == "academic" else None,
+                         info=ad_info(c, details, c.url, heading))
         else:
             store.update(c.id, status=status)
     log.info("[%s] %d bildirim gönderildi", name, sent)
@@ -170,9 +176,9 @@ def process_resmi_gazete(br: Browser, store: SeenStore, notifier: TelegramNotifi
 # Diğer siteler
 # ---------------------------------------------------------------------------
 def evaluate(br: Browser, site: dict, c: Candidate) -> tuple[str, AdDetails | None, bytes | None]:
-    """İlanın detayını okuyup değerlendirir → (durum, ayrıntı, PDF). Durum: ok / irrelevant / expired.
-    Detay sayfası alınamazsa istisna yükseltir."""
-    if title_rejected(c.title, config.INCLUDE_ACADEMIC):
+    """İlanın detayını okuyup değerlendirir → (durum, ayrıntı, PDF).
+    Durum: ok / academic / irrelevant / expired. Detay sayfası alınamazsa istisna yükseltir."""
+    if title_rejected(c.title, True):  # sonuç, iptal, ihale vb. (akademik ayrımı aşağıda)
         return "irrelevant", None, None
     if is_expired(c.deadline):
         return "expired", None, None
@@ -195,7 +201,11 @@ def evaluate_text(site: dict, c: Candidate, text: str, pdf: bytes | None = None)
         details.end = c.deadline
     if c.cities:
         details.cities = c.cities
-    return ("expired" if details.expired else "ok"), details, pdf
+    if details.expired:
+        return "expired", details, pdf
+    # Akademik ilanlar (öğretim üyesi vb.) KPSS dışıdır: bildirilmez, web sayfasında ayrı tutulur
+    academic = not config.INCLUDE_ACADEMIC and (c.academic or is_academic(c.title))
+    return ("academic" if academic else "ok"), details, pdf
 
 
 def process_site(br: Browser, site: dict, store: SeenStore, notifier: TelegramNotifier, backfill_limit: int) -> int:
@@ -224,6 +234,9 @@ def process_site(br: Browser, site: dict, store: SeenStore, notifier: TelegramNo
             if n < 3:
                 continue  # sonraki çalıştırmada tekrar denenecek
             status, details, pdf = evaluate_text(site, c, "")  # 3 denemeden sonra liste bilgisiyle bildir
+        if status == "academic":
+            store.add(c.id, key, c.title, c.url, "academic", ad_info(c, details, link_of(c)))
+            continue
         if status != "ok":
             if status == "expired":
                 log.info("[%s] süresi geçmiş, atlandı: %s", key, c.title[:80])
@@ -251,8 +264,9 @@ def process_site(br: Browser, site: dict, store: SeenStore, notifier: TelegramNo
         except Exception as e:  # noqa: BLE001
             log.warning("[%s] ayrıntı tamamlanamadı %s: %s", key, c.url[:80], str(e)[:150])
             continue
-        if status == "ok":
-            store.update(c.id, info=ad_info(c, details, link_of(c)))
+        if status in ("ok", "academic"):
+            store.update(c.id, status="academic" if status == "academic" else None,
+                         info=ad_info(c, details, link_of(c)))
         else:
             store.update(c.id, status=status)
     if pending:

@@ -16,7 +16,7 @@ from playwright.sync_api import TimeoutError as PWTimeout
 from playwright.sync_api import sync_playwright
 
 import config
-from ad_parser import clean_text, has_keyword, one_line, today, tr_lower
+from ad_parser import canonical_cities, clean_text, has_keyword, one_line, today, tr_lower
 
 log = logging.getLogger(__name__)
 
@@ -35,6 +35,7 @@ class Candidate:
     context: str = ""  # liste sayfasında ilanın çevresindeki metin (tarih vs. için)
     deadline: date | None = None  # liste sayfası son başvuru tarihini veriyorsa (kesin bilgi)
     cities: str = ""  # liste sayfası ili veriyorsa (kesin bilgi)
+    academic: bool = False  # liste sayfası akademik personel ilanı olduğunu söylüyorsa
     source_list: str = ""  # hangi liste sayfasından geldiği (ör. İŞKUR memur / işçi)
     key: str = ""  # URL kararsızsa (her yüklemede değişiyorsa) kimlik için kullanılan anahtar
 
@@ -341,8 +342,70 @@ def scrape_iskur(br: Browser, site: dict) -> list[Candidate]:
     return list(found.values())
 
 
+_ILANGOV_ACADEMIC = "akademik-personel-alimlari"
+
+
+def scrape_ilangov(br: Browser, site: dict) -> list[Candidate]:
+    """ilan.gov.tr "Personel Alımı" listesi: sayfalı (&currentPage=N) ve JS ile dolan bir tablo.
+    Her satır: kurum | ilan başlığı | ilan no | il. Akademik personel alımları (adres
+    "akademik-personel-alimlari" içerir) academic=True olarak işaretlenir."""
+    base = site["list_urls"][0]
+    found: dict[str, Candidate] = {}
+    errors = []
+    pages = 1
+    page = 1
+    skipped = 0
+    while page <= min(pages, site.get("max_pages", 30)):
+        url = base if page == 1 else f"{base}&currentPage={page}"
+        try:
+            html, final = br.get_html(url, "igt-ad-single-list a", scroll=False,
+                                      debug_name=f"{site['key']}_{page}" if page == 1 else None)
+        except Exception as e:  # noqa: BLE001
+            errors.append(str(e)[:200])
+            log.error("[%s] liste sayfası hatası %s: %s", site["key"], url, str(e)[:200])
+            page += 1
+            continue
+        soup = BeautifulSoup(html, "html.parser")
+        if page == 1:
+            pager = soup.select_one(".pagination-container")
+            m = re.search(r"\d+\s*/\s*(\d+)", pager.get_text(" ")) if pager else None
+            pages = int(m.group(1)) if m else 1
+        rows = soup.select("igt-ad-single-list a[href]")
+        if not rows:
+            errors.append(f"sayfa {page}: ilan satırı bulunamadı")
+        for a in rows:
+            href = a["href"].strip()
+            if not re.search(r"/ilan/\d{4,}", href):
+                continue
+            ad_url = normalize_url(urljoin(final, href))
+            academic = _ILANGOV_ACADEMIC in ad_url
+            skipped += academic
+            cols = [one_line(d.get_text(" "), 300) for d in a.select("div.col")]
+            inst = cols[0] if cols else ""
+            title = cols[1] if len(cols) > 1 else one_line(a.get("title", ""), 300)
+            if not title:
+                continue
+            cities = canonical_cities(cols[-1]) if len(cols) >= 3 else []
+            if inst and tr_lower(inst)[:10] not in tr_lower(title):
+                title = f"{inst} – {title}"
+            found.setdefault(ad_url, Candidate(
+                # Listedeki il kurumun bulunduğu ildir; ilan birden çok ili kapsayabildiği için
+                # kesin bilgi sayılmaz (cities verilmez), şehirler ilan metninden çıkarılır.
+                site["key"], title, ad_url, context=f"Kurum: {inst}\nİl: {', '.join(cities)}",
+                academic=academic,
+            ))
+        page += 1
+    log.info("[%s] %d sayfada %d ilan (%d personel alımı, %d akademik)",
+             site["key"], pages, len(found), len(found) - skipped, skipped)
+    if not found and errors:
+        raise RuntimeError("; ".join(errors))
+    return list(found.values())
+
+
 def scrape_site_list(br: Browser, site: dict) -> list[Candidate]:
     """Sitenin tüm liste sayfalarını gezip aday ilanları toplar. Hata olursa yükseltir."""
+    if site.get("mode") == "ilangov":
+        return scrape_ilangov(br, site)
     if site.get("mode") == "iskur_map":
         return scrape_iskur(br, site)
     found: dict[str, Candidate] = {}

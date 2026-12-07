@@ -72,7 +72,7 @@ class SeenStore:
 
     def needs_info(self, ad_id: str) -> bool:
         rec = self.data["ads"].get(ad_id)
-        return bool(rec) and rec.get("status") in ("baseline", "notified") and "info" not in rec
+        return bool(rec) and rec.get("status") in ("baseline", "notified", "academic") and "info" not in rec
 
     def update(self, ad_id: str, status: str | None = None, info: dict | None = None):
         rec = self.data["ads"].get(ad_id)

@@ -69,3 +69,8 @@ göre gruplama, şehir/kaynak/eğitim filtresi, arama ve son başvuru tarihine g
   gruplanır ve sol menüden süzülür. "KPSS şartsız" bir çıkarımdır: ilan işçi alımıysa ya da okunan ilan metninde
   KPSS hiç geçmiyorsa verilir (`ad_parser.education_with_kpss`). Yalnızca KPSS şartsız olduğu bilinen ama eğitim
   düzeyi çıkarılamayan ilanlar "eksik" sayfasında kalır.
+- **ilan.gov.tr:** yalnızca "Personel Alımı" listesi taranır (`/ilan/tum-ilanlar/personel-alimi?ats=5`, tüm sayfalar);
+  ihale vb. ilanlar alınmaz. Şehir, listedeki kurum ilinden değil ilan metninden çıkarılır.
+- **Akademik ilanlar ayrı tutulur:** öğretim üyesi / öğretim elemanı / araştırma görevlisi ilanları Telegram'a
+  gönderilmez; `docs/akademik/index.html` sayfasında listelenir. `.env` içinde `INCLUDE_ACADEMIC=1` yapılırsa
+  normal ilan gibi işlenir ve bildirilir.

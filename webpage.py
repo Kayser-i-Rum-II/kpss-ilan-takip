@@ -28,7 +28,7 @@ def collect(store) -> list[dict]:
     items = []
     for ad_id, rec in store.data["ads"].items():
         info = rec.get("info")
-        if not info or rec.get("status") not in ("baseline", "notified"):
+        if not info or rec.get("status") not in ("baseline", "notified", "academic"):
             continue
         end = info.get("end")
         first = (rec.get("first_seen") or "")[:10]
@@ -44,6 +44,7 @@ def collect(store) -> list[dict]:
                 continue
         items.append({
             "id": ad_id,
+            "academic": rec.get("status") == "academic",
             "site": rec.get("site", ""),
             "title": info.get("title") or rec.get("title", ""),
             "inst": info.get("institution") or "",
@@ -78,24 +79,30 @@ def _write(path: str, template: str, data: dict):
 
 
 def build(store, path: str) -> int:
-    """İki sayfa üretir:
-      <path>                    → bilgisi tam ilanlar
-      <klasör>/eksik/index.html → eğitim ya da son başvuru tarihi boş olanlar (şehre göre gruplu)
+    """Üç sayfa üretir:
+      <path>                       → bilgisi tam ilanlar
+      <klasör>/eksik/index.html    → eğitim ya da son başvuru tarihi boş olanlar (şehre göre gruplu)
+      <klasör>/akademik/index.html → akademik personel ilanları (öğretim üyesi, araştırma görevlisi...)
     """
     items = collect(store)
-    complete = [i for i in items if not is_incomplete(i)]
-    incomplete = [i for i in items if is_incomplete(i)]
+    academic = [i for i in items if i["academic"]]
+    normal = [i for i in items if not i["academic"]]
+    complete = [i for i in normal if not is_incomplete(i)]
+    incomplete = [i for i in normal if is_incomplete(i)]
     with open(TEMPLATE, encoding="utf-8") as f:
         template = f.read()
     assert "/*__DATA__*/null" in template, "page_template.html içinde veri yer tutucusu yok"
     base = {"generated": datetime.now(TZ).strftime("%d.%m.%Y %H:%M"), "sources": _sources()}
     folder = os.path.dirname(path) or "."
-    _write(path, template, {
-        **base, "view": "main", "ads": complete,
-        "other": {"href": "eksik/index.html", "label": "Eksik bilgili ilanlar", "count": len(incomplete)},
-    })
-    _write(os.path.join(folder, "eksik", "index.html"), template, {
-        **base, "view": "eksik", "ads": incomplete,
-        "other": {"href": "../index.html", "label": "Bilgisi tam ilanlar", "count": len(complete)},
-    })
+    pages = {
+        "main": ("", "Bilgisi tam ilanlar", complete),
+        "eksik": ("eksik/", "Eksik bilgili ilanlar", incomplete),
+        "akademik": ("akademik/", "Akademik ilanlar", academic),
+    }
+    for view, (sub_dir, _, ads) in pages.items():
+        up = "../" if sub_dir else ""
+        links = [{"href": f"{up}{d}index.html", "label": label, "count": len(a)}
+                 for v, (d, label, a) in pages.items() if v != view]
+        _write(os.path.join(folder, sub_dir, "index.html") if sub_dir else path, template,
+               {**base, "view": view, "ads": ads, "links": links})
     return len(items)
