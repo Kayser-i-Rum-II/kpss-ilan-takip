@@ -24,6 +24,11 @@ MAX_DETAILS_PER_SITE = int(os.getenv("MAX_DETAILS_PER_SITE", "30"))
 # 0 yaparsanız özet de gönderilmez.
 FIRST_RUN_SUMMARY_ITEMS = int(os.getenv("FIRST_RUN_SUMMARY_ITEMS", "10"))
 
+# Web sayfası (docs/index.html) için: daha önce yalnızca "görüldü" diye kaydedilmiş ilanların
+# ayrıntısı (şehir, tarih, kurum) her çalıştırmada site başına en fazla bu kadar tamamlanır.
+BACKFILL_PER_RUN = int(os.getenv("BACKFILL_PER_RUN", "40"))
+PAGE_FILE = os.getenv("PAGE_FILE", "docs/index.html")
+
 # Sayfa yükleme zaman aşımı (ms)
 PAGE_TIMEOUT_MS = int(os.getenv("PAGE_TIMEOUT_MS", "45000"))
 

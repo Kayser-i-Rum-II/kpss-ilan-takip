@@ -7,6 +7,8 @@ Kullanım:
   python main.py --debug         # liste sayfalarının HTML + ekran görüntüsünü debug/ altına kaydeder
   python main.py --test-telegram # bot ayarlarını test eden bir mesaj gönderir
   python main.py --reset-site iskur  # bir sitenin kaydını silip ilk çalıştırma moduna alır
+  python main.py --backfill      # kayıtlı tüm ilanların ayrıntısını (web sayfası için) tek seferde tamamlar
+  python main.py --build-page    # siteleri taramadan sadece docs/index.html sayfasını yeniden üretir
 """
 from __future__ import annotations
 
@@ -18,8 +20,8 @@ import sys
 import time
 
 import config
-from ad_parser import one_line
-from ad_parser import analyze, extract_institution, has_keyword, is_expired, rg_relevant, title_rejected
+import webpage
+from ad_parser import NOT_SPECIFIED, AdDetails, analyze, has_keyword, is_expired, one_line, rg_relevant, title_rejected
 from notifier import TelegramNotifier, format_first_run, format_full, format_resmi_gazete
 from scraper import Browser, Candidate, scrape_resmi_gazete, scrape_site_list
 from storage import SeenStore
@@ -59,6 +61,28 @@ def pdf_filename(title: str) -> str:
     return one_line(name, 80).rstrip(" .…") + ".pdf"
 
 
+def _clean(value: str) -> str:
+    return "" if not value or value == NOT_SPECIFIED else value
+
+
+def ad_info(c: Candidate, d: AdDetails, link: str, title: str | None = None) -> dict:
+    """Web sayfasında gösterilecek ayrıntılar (seen_ads.json içine yazılır)."""
+    cities = [x.strip() for x in c.cities.split(",") if x.strip()] if c.cities else list(d.city_list)
+    return {
+        "title": one_line(title or c.title, 300),
+        "institution": _clean(one_line(d.institution, 150)),
+        "positions": _clean(d.positions),
+        "education": _clean(d.education),
+        "cities": cities,
+        "start": d.start.isoformat() if d.start else None,
+        "end": d.end.isoformat() if d.end else None,
+        "link": link,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Resmi Gazete
+# ---------------------------------------------------------------------------
 def rg_heading(title: str, text: str) -> str:
     """İlan metninde kurum satırından sonraki büyük harfli başlık ("... GİRİŞ SINAVI İLANI")."""
     lines = [ln.strip() for ln in (text or "").splitlines() if ln.strip()]
@@ -76,7 +100,24 @@ def rg_heading(title: str, text: str) -> str:
     return title.rstrip(": ")
 
 
-def process_resmi_gazete(br: Browser, store: SeenStore, notifier: TelegramNotifier) -> int:
+def evaluate_rg(br: Browser, c: Candidate) -> tuple[str, AdDetails | None, str]:
+    """Resmi Gazete ilanını okuyup değerlendirir → (durum, ayrıntı, başlık).
+    Başlık sadece kurum adıdır ("... Rektörlüğünden:"); personel alımı olup olmadığı
+    ancak ilan metninden anlaşılır. Metin alınamazsa istisna yükseltir."""
+    text = br.get_detail_text(c.url)
+    if title_rejected(c.title, config.INCLUDE_ACADEMIC) or not rg_relevant(
+        f"{c.title}\n{text}", config.INCLUDE_ACADEMIC
+    ):
+        return "irrelevant", None, ""
+    institution = c.title.rstrip(": ")
+    if institution.lower().endswith(("ndan", "nden")):  # "Rektörlüğünden" → "Rektörlüğü"
+        institution = institution[:-4]
+    details = analyze(c.title, "", text)
+    details.institution = institution
+    return ("expired" if details.expired else "ok"), details, rg_heading(c.title, text)
+
+
+def process_resmi_gazete(br: Browser, store: SeenStore, notifier: TelegramNotifier, backfill_limit: int) -> int:
     key, name = config.RESMI_GAZETE["key"], config.RESMI_GAZETE["name"]
     cands = [c for c in scrape_resmi_gazete(br) if "/ilanlar/" in c.url.lower()]
     if not cands:
@@ -89,40 +130,77 @@ def process_resmi_gazete(br: Browser, store: SeenStore, notifier: TelegramNotifi
     sent = 0
     for c in cands:
         if store.has(c.id):
+            store.touch(c.id)
             continue
-        # Başlık sadece kurum adıdır ("... Rektörlüğünden:"); personel alımı olup
-        # olmadığı ancak ilan metninden anlaşılır.
         try:
-            text = br.get_detail_text(c.url)
+            status, details, heading = evaluate_rg(br, c)
         except Exception as e:  # noqa: BLE001
             n = store.fail(c.id)
             log.warning("[%s] ilan metni alınamadı (%d. deneme) %s: %s", key, n, c.url, str(e)[:200])
-            if n < 3:
-                continue
-            text = ""
-        if title_rejected(c.title, config.INCLUDE_ACADEMIC) or not rg_relevant(
-            f"{c.title}\n{text}", config.INCLUDE_ACADEMIC
-        ):
-            store.add(c.id, key, c.title, c.url, "irrelevant")
+            if n >= 3:
+                store.add(c.id, key, c.title, c.url, "irrelevant")
             continue
-        institution = c.title.rstrip(": ")
-        if institution.lower().endswith(("ndan", "nden")):  # "Rektörlüğünden" → "Rektörlüğü"
-            institution = institution[:-4]
-        details = analyze(c.title, "", text)
-        if details.expired:
-            store.add(c.id, key, c.title, c.url, "expired")
+        if status != "ok":
+            store.add(c.id, key, c.title, c.url, status)
             continue
-        details.institution = institution
-        msg = format_resmi_gazete(rg_heading(c.title, text), c.url, details, c.context)
-        if notifier.send(msg):
-            store.add(c.id, key, c.title, c.url, "notified")
+        if notifier.send(format_resmi_gazete(heading, c.url, details, c.context)):
+            store.add(c.id, key, c.title, c.url, "notified", ad_info(c, details, c.url, heading))
             sent += 1
+
+    # Web sayfası için: daha önce kaydedilmiş ama ayrıntısı olmayan ilanları tamamla
+    done = 0
+    for c in cands:
+        if done >= backfill_limit or not store.needs_info(c.id):
+            continue
+        done += 1
+        try:
+            status, details, heading = evaluate_rg(br, c)
+        except Exception as e:  # noqa: BLE001
+            log.warning("[%s] ayrıntı tamamlanamadı %s: %s", key, c.url, str(e)[:150])
+            continue
+        if status == "ok":
+            store.update(c.id, info=ad_info(c, details, c.url, heading))
+        else:
+            store.update(c.id, status=status)
     log.info("[%s] %d bildirim gönderildi", name, sent)
     return sent
 
 
-def process_site(br: Browser, site: dict, store: SeenStore, notifier: TelegramNotifier) -> int:
+# ---------------------------------------------------------------------------
+# Diğer siteler
+# ---------------------------------------------------------------------------
+def evaluate(br: Browser, site: dict, c: Candidate) -> tuple[str, AdDetails | None, bytes | None]:
+    """İlanın detayını okuyup değerlendirir → (durum, ayrıntı, PDF). Durum: ok / irrelevant / expired.
+    Detay sayfası alınamazsa istisna yükseltir."""
+    if title_rejected(c.title, config.INCLUDE_ACADEMIC):
+        return "irrelevant", None, None
+    if is_expired(c.deadline):
+        return "expired", None, None
+    text, pdf = "", None
+    if site.get("fetch_details", True):
+        if site.get("referer"):
+            text, pdf = br.get_detail_with_referer(c.url, site["referer"])
+        else:
+            text = br.get_detail_text(c.url)
+    return evaluate_text(site, c, text, pdf)
+
+
+def evaluate_text(site: dict, c: Candidate, text: str, pdf: bytes | None = None):
+    if site["keyword_filter"] and not has_keyword(f"{c.title}\n{text[:6000]}"):
+        return "irrelevant", None, None
+    details = analyze(c.title, c.context, text)
+    if c.deadline:  # liste sayfasındaki tarih/il, metinden tahmin edilenden güvenilir
+        if details.start and details.start > c.deadline:
+            details.start = None
+        details.end = c.deadline
+    if c.cities:
+        details.cities = c.cities
+    return ("expired" if details.expired else "ok"), details, pdf
+
+
+def process_site(br: Browser, site: dict, store: SeenStore, notifier: TelegramNotifier, backfill_limit: int) -> int:
     key = site["key"]
+    link_of = lambda c: site.get("public_url") or c.url  # noqa: E731
     cands = scrape_site_list(br, site)
     if not cands:
         log.warning("[%s] Hiç ilan linki bulunamadı — site yapısı değişmiş olabilir "
@@ -132,59 +210,54 @@ def process_site(br: Browser, site: dict, store: SeenStore, notifier: TelegramNo
         baseline(key, site["name"], cands, store, notifier)
         return 0
 
+    for c in cands:
+        store.touch(c.id, c.url)
     new = [c for c in cands if not store.has(c.id)]
     log.info("[%s] %d aday, %d yeni", key, len(cands), len(new))
     sent = 0
     for c in new[: config.MAX_DETAILS_PER_SITE]:
-        if title_rejected(c.title, config.INCLUDE_ACADEMIC):
-            store.add(c.id, key, c.title, c.url, "irrelevant")
-            continue
-        if is_expired(c.deadline):
-            store.add(c.id, key, c.title, c.url, "expired")
-            continue
-        pdf = None
         try:
-            if not site.get("fetch_details", True):
-                text = ""
-            elif site.get("referer"):
-                text, pdf = br.get_detail_with_referer(c.url, site["referer"])
-            else:
-                text = br.get_detail_text(c.url)
+            status, details, pdf = evaluate(br, site, c)
         except Exception as e:  # noqa: BLE001
             n = store.fail(c.id)
             log.warning("[%s] detay alınamadı (%d. deneme) %s: %s", key, n, c.url, str(e)[:200])
             if n < 3:
                 continue  # sonraki çalıştırmada tekrar denenecek
-            text = ""  # 3 denemeden sonra liste bilgisiyle bildir
-
-        if site["keyword_filter"] and not has_keyword(f"{c.title}\n{text[:6000]}"):
-            store.add(c.id, key, c.title, c.url, "irrelevant")
-            continue
-
-        details = analyze(c.title, c.context, text)
-        if c.deadline:  # liste sayfasındaki tarih/il, metinden tahmin edilenden güvenilir
-            if details.start and details.start > c.deadline:
-                details.start = None
-            details.end = c.deadline
-        if c.cities:
-            details.cities = c.cities
-        if details.expired:
-            log.info("[%s] süresi geçmiş, atlandı: %s", key, c.title[:80])
-            store.add(c.id, key, c.title, c.url, "expired")
+            status, details, pdf = evaluate_text(site, c, "")  # 3 denemeden sonra liste bilgisiyle bildir
+        if status != "ok":
+            if status == "expired":
+                log.info("[%s] süresi geçmiş, atlandı: %s", key, c.title[:80])
+            store.add(c.id, key, c.title, c.url, status)
             continue
 
         attach = pdf if site.get("attach_pdf") else None
-        msg = format_full(site["name"], c.title, site.get("public_url") or c.url, details,
+        msg = format_full(site["name"], c.title, link_of(c), details,
                           link_label="Kaynak siteyi aç" if site.get("public_url") else None,
                           note="📎 İlan metni (PDF) bu mesajın altında." if attach else
                           ("ℹ️ İlanı sitede başlığından bulabilirsiniz." if site.get("public_url") else None))
         if notifier.send(msg):
             if attach:
                 notifier.send_document(attach, pdf_filename(c.title), one_line(c.title, 200))
-            store.add(c.id, key, c.title, c.url, "notified")
+            store.add(c.id, key, c.title, c.url, "notified", ad_info(c, details, link_of(c)))
             sent += 1
     if len(new) > config.MAX_DETAILS_PER_SITE:
         log.info("[%s] %d ilan sonraki çalıştırmaya bırakıldı", key, len(new) - config.MAX_DETAILS_PER_SITE)
+
+    # Web sayfası için: daha önce kaydedilmiş ama ayrıntısı olmayan ilanları tamamla (bildirim gönderilmez)
+    pending = [c for c in cands if store.needs_info(c.id)]
+    for c in pending[:backfill_limit]:
+        try:
+            status, details, _ = evaluate(br, site, c)
+        except Exception as e:  # noqa: BLE001
+            log.warning("[%s] ayrıntı tamamlanamadı %s: %s", key, c.url[:80], str(e)[:150])
+            continue
+        if status == "ok":
+            store.update(c.id, info=ad_info(c, details, link_of(c)))
+        else:
+            store.update(c.id, status=status)
+    if pending:
+        log.info("[%s] %d ilanın ayrıntısı tamamlandı, %d kaldı", key,
+                 min(len(pending), backfill_limit), max(0, len(pending) - backfill_limit))
     return sent
 
 
@@ -195,9 +268,16 @@ def main():
     ap.add_argument("--debug", action="store_true", help="Liste sayfalarını debug/ klasörüne kaydet")
     ap.add_argument("--test-telegram", action="store_true", help="Test mesajı gönder")
     ap.add_argument("--reset-site", help="Bu sitenin kayıtlarını sil (ilk çalıştırma moduna döner)")
+    ap.add_argument("--backfill", action="store_true", help="Kayıtlı tüm ilanların ayrıntısını tek seferde tamamla")
+    ap.add_argument("--build-page", action="store_true", help="Sadece web sayfasını yeniden üret")
     args = ap.parse_args()
 
     setup_logging()
+    if args.build_page:
+        n = webpage.build(SeenStore(config.SEEN_FILE), config.PAGE_FILE)
+        print(f"{config.PAGE_FILE} üretildi: {n} ilan")
+        return
+
     notifier = TelegramNotifier(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_CHAT_ID, args.dry_run)
     if args.test_telegram:
         ok = notifier.send("✅ KPSS ilan takip botu çalışıyor. Yeni ilanlar bu sohbete gönderilecek.")
@@ -211,6 +291,7 @@ def main():
         print(f"{args.reset_site} sıfırlandı.")
         return
 
+    backfill_limit = 0 if args.dry_run else (10**6 if args.backfill else config.BACKFILL_PER_RUN)
     started = time.time()
     total = 0
     with Browser(debug=args.debug) as br:
@@ -218,7 +299,7 @@ def main():
             if args.site and site["key"] != args.site:
                 continue
             try:
-                total += process_site(br, site, store, notifier)
+                total += process_site(br, site, store, notifier, backfill_limit)
             except Exception as e:  # noqa: BLE001 — bir site çökerse diğerlerine devam
                 log.exception("[%s] site atlandı: %s", site["key"], e)
             if not args.dry_run:
@@ -226,13 +307,18 @@ def main():
 
         if not args.site or args.site == config.RESMI_GAZETE["key"]:
             try:
-                total += process_resmi_gazete(br, store, notifier)
+                total += process_resmi_gazete(br, store, notifier, backfill_limit)
             except Exception as e:  # noqa: BLE001
                 log.exception("[resmigazete] atlandı: %s", e)
 
     store.prune(config.PRUNE_DAYS)
     if not args.dry_run:
         store.save()
+        try:
+            n = webpage.build(store, config.PAGE_FILE)
+            log.info("Web sayfası güncellendi: %s (%d ilan)", config.PAGE_FILE, n)
+        except Exception as e:  # noqa: BLE001 — sayfa üretilemese de bildirimler etkilenmesin
+            log.exception("Web sayfası üretilemedi: %s", e)
     log.info("Bitti: %d bildirim, %.0f sn", total, time.time() - started)
 
 

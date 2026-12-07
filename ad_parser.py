@@ -232,6 +232,25 @@ def extract_cities(title: str, text: str) -> str:
     return ", ".join(ranked[:6]) + more
 
 
+NATIONWIDE = "Türkiye geneli"
+
+
+def city_list(title: str, text: str) -> list[str]:
+    """Web sayfasındaki şehir gruplaması için: geçen illerin tam listesi (kısaltmasız)."""
+    lt, lx = tr_lower(title or ""), tr_lower(text or "")
+    title_c, counts = [], {}
+    for canon, rx in _CITY_RX:
+        if rx.search(lt) and canon not in title_c:
+            title_c.append(canon)
+        n = len(rx.findall(lx))
+        if n:
+            counts[canon] = counts.get(canon, 0) + n
+    distinct = set(counts) | set(title_c)
+    if _TR_GENELI.search(lt + "\n" + lx) or len(distinct) >= 15:
+        return [NATIONWIDE]
+    return title_c + [c for c, _ in sorted(counts.items(), key=lambda kv: -kv[1]) if c not in title_c]
+
+
 # ---------------------------------------------------------------------------
 # Kurum ve kadro
 # ---------------------------------------------------------------------------
@@ -343,6 +362,7 @@ class AdDetails:
     end: date | None = None
     education: str = NOT_SPECIFIED
     cities: str = NOT_SPECIFIED
+    city_list: list = field(default_factory=list)
     extra: dict = field(default_factory=dict)
 
     @property
@@ -365,4 +385,5 @@ def analyze(title: str, list_context: str, detail_text: str) -> AdDetails:
         end=end,
         education=extract_education(full),
         cities=extract_cities(title, body),
+        city_list=city_list(title, body),
     )

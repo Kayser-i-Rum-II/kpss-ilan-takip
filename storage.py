@@ -43,15 +43,45 @@ class SeenStore:
     def has(self, ad_id: str) -> bool:
         return ad_id in self.data["ads"]
 
-    def add(self, ad_id: str, site: str, title: str, url: str, status: str):
+    def add(self, ad_id: str, site: str, title: str, url: str, status: str, info: dict | None = None):
+        now = datetime.now(TZ)
         self.data["ads"][ad_id] = {
             "site": site,
             "title": title[:200],
             "url": url,
             "status": status,
-            "first_seen": datetime.now(TZ).isoformat(timespec="seconds"),
+            "first_seen": now.isoformat(timespec="seconds"),
+            "last_seen": now.date().isoformat(),
         }
+        if info:
+            self.data["ads"][ad_id]["info"] = info
         self.data["failures"].pop(ad_id, None)
+        self.dirty = True
+
+    def touch(self, ad_id: str, url: str | None = None):
+        """İlan bugün de listede görüldü (web sayfası "hâlâ yayında mı" için kullanır)."""
+        rec = self.data["ads"].get(ad_id)
+        if rec is None:
+            return
+        today = datetime.now(TZ).date().isoformat()
+        if rec.get("last_seen") != today:
+            rec["last_seen"] = today
+            if url:
+                rec["url"] = url
+            self.dirty = True
+
+    def needs_info(self, ad_id: str) -> bool:
+        rec = self.data["ads"].get(ad_id)
+        return bool(rec) and rec.get("status") in ("baseline", "notified") and "info" not in rec
+
+    def update(self, ad_id: str, status: str | None = None, info: dict | None = None):
+        rec = self.data["ads"].get(ad_id)
+        if rec is None:
+            return
+        if status:
+            rec["status"] = status
+        if info:
+            rec["info"] = info
         self.dirty = True
 
     def fail(self, ad_id: str) -> int:

@@ -50,3 +50,15 @@ python main.py              # ilk çalıştırma: sadece kaydeder
   (~2 dk sürer). PDF'ler otomatik indirmeye kapalı; il ve son başvuru tarihi liste tablosundan alınır.
 - **Kamu İlan (SBB):** linklerdeki `kod=` her yüklemede değiştiği için ilan kimliği başlıktan üretilir (`id_from`).
 - **Resmi Gazete:** başlıklar yalnızca kurum adı olduğundan her ilanın PDF metni okunup personel alımı olanlar seçilir.
+
+## Web sayfası (tüm ilanlar, kaynak ve şehre göre)
+Program her çalıştığında `docs/index.html` dosyasını yeniden üretir: yayındaki tüm ilanlar; kaynağa veya şehre
+göre gruplama, şehir/kaynak/eğitim filtresi, arama ve son başvuru tarihine göre sıralama.
+
+- **Bilgisayarda:** `docs/index.html` dosyasına çift tıklayın (internet gerekmez, tek dosya).
+- **Her yerden (telefon dahil):** GitHub'da *Settings → Pages → Deploy from a branch → `main` / `/docs`* seçin;
+  sayfa `https://<kullanıcı>.github.io/<repo>/` adresinde yayınlanır ve her Actions çalışmasında güncellenir.
+- `python main.py --build-page` siteleri taramadan sadece sayfayı yeniden üretir.
+- `python main.py --backfill` kayıtlı ilanların eksik ayrıntılarını (şehir, tarih, kurum) tek seferde tamamlar;
+  normal çalışmada bu, site başına `BACKFILL_PER_RUN` (40) ilanla sınırlıdır.
+- Sayfanın tasarımı `page_template.html`, veri hazırlığı `webpage.py` içindedir.
