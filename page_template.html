@@ -10,9 +10,11 @@
     --accent: #0b6e69; --accent-soft: #e2f1f0; --chip: #eef0f4;
     --red: #b3261e; --red-soft: #fbe9e7; --amber: #8a5a00; --amber-soft: #fdf1d6;
     --new: #1d5fbf; --new-soft: #e4edfb; --shadow: 0 1px 2px rgba(20, 30, 50, .06);
-    /* Harita: tek renk (mavi), açık → koyu = az → çok ilan */
-    --m0: #e6e9ee; --m1: #cce3fd; --m2: #9dc8f7; --m3: #6aabf1; --m4: #2370cd; --m5: #0f4a96;
-    --m-ink-lo: #10243f; --m-ink-hi: #ffffff; --m-zero-ink: #8b96a6; --m-select: #1b2330;
+    /* Harita: tek renk (bayrak kırmızısı), açık → koyu = az → çok ilan; ortada saydam ay-yıldız */
+    --m0: #f3d5d1; --m1: #eeb1aa; --m2: #e88a83; --m3: #df5f59; --m4: #d02a2c; --m5: #a50e17;
+    --m-ink-lo: #3a0b0d; --m-ink-hi: #ffffff; --m-zero-ink: #8b96a6; --m-select: #1b2330;
+    --m-halo-lo: rgba(255, 255, 255, .9); --m-halo-hi: rgba(110, 8, 14, .9);
+    --moon: #ffffff; --moon-op: .50; --moon-line: rgba(255, 255, 255, .95);
     /* Aciliyet (son başvuruya kalan süre): durum renkleri, her zaman etiketle birlikte kullanılır */
     --u-red: #c62828; --u-red-ink: #ffffff; --u-amb: #f5b400; --u-amb-ink: #2a1f00;
     --u-grn: #2e7d32; --u-grn-ink: #ffffff; --u-gry: #687385; --u-gry-ink: #ffffff;
@@ -25,8 +27,10 @@
       --red: #ff9c94; --red-soft: #47211f; --amber: #f2c46a; --amber-soft: #40321a;
       --new: #8fb8f7; --new-soft: #1d2f4b; --shadow: none;
       /* Koyu zeminde az ilan zemine yakın (koyu), çok ilan parlak */
-      --m0: #262e39; --m1: #0e3d7e; --m2: #1757ac; --m3: #2370cd; --m4: #519ced; --m5: #9dc8f7;
-      --m-ink-lo: #ffffff; --m-ink-hi: #0c1a2e; --m-zero-ink: #6d7a8c; --m-select: #ffffff;
+      --m0: #3a2224; --m1: #5c1b1f; --m2: #801f24; --m3: #a8262b; --m4: #d5383c; --m5: #f28482;
+      --m-ink-lo: #ffffff; --m-ink-hi: #2a0507; --m-zero-ink: #6d7a8c; --m-select: #ffffff;
+      --m-halo-lo: rgba(60, 8, 10, .9); --m-halo-hi: rgba(255, 255, 255, .85);
+      --moon: #ffffff; --moon-op: .30; --moon-line: rgba(255, 255, 255, .8);
       --u-red: #e5484d; --u-amb: #ffc53d; --u-grn: #3fa34d; --u-gry: #8792a3;
       --green: #8fd69a; --green-soft: #1c3a22;
     }
@@ -60,9 +64,29 @@
   #map g.prov path { stroke: var(--panel); stroke-width: 1.2; stroke-linejoin: round; transition: fill .12s; }
   #map g.prov:hover path, #map g.prov:focus-visible path { stroke: var(--m-select); stroke-width: 1.6; }
   #map g.prov.sel path { stroke: var(--m-select); stroke-width: 2.6; }
+  #map g.moon { pointer-events: none; }  /* yalnızca süs: tıklama alttaki ile geçer */
+  #map g.moon .fill { fill: var(--moon); fill-opacity: var(--moon-op); }
+  #map g.moon .line { fill: none; stroke: var(--moon-line); stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
   #map g.chips { pointer-events: none; }
-  #map g.chips text { font-size: 10.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
-  .maprow { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 18px; align-items: center; }
+  /* rakamın çevresinde ince hale: ay-yıldızın üstünde de okunur kalsın */
+  #map g.chips text { font-size: 10.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central;
+    paint-order: stroke; stroke-width: 2.4px; stroke-linejoin: round; }
+  .maprow { display: grid; grid-template-columns: 230px minmax(0, 1fr) 236px; gap: 18px; align-items: center; }
+  .today { align-self: start; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--bg); overflow: hidden; max-height: 480px; }
+  .today .thead { padding: 10px 12px 8px; border-bottom: 1px solid var(--line); }
+  .today h3 { margin: 0; font-size: 14px; font-weight: 650; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .today h3 b { background: var(--new-soft); color: var(--new); border-radius: 999px; padding: 0 9px; font-size: 13px; }
+  .today .thead p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .today .tlist { overflow: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .today button { text-align: left; border: 1px solid transparent; background: var(--panel); border-radius: 8px; padding: 7px 9px;
+    cursor: pointer; display: block; width: 100%; }
+  .today button:hover { border-color: var(--accent); }
+  .today button .tt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    font-size: 13px; font-weight: 600; line-height: 1.3; }
+  .today button .ts { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); }
+  .today .none { padding: 16px 12px; font-size: 13px; color: var(--muted); }
+  .card.flash { outline: 3px solid var(--new); outline-offset: 2px; transition: outline-color .3s; }
   .urg { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--bg); }
   .urg h3 { margin: 0 0 2px; font-size: 14px; font-weight: 650; }
   .urg p { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
@@ -157,6 +181,7 @@
 
   @media (max-width: 1050px) {
     .maprow { grid-template-columns: 1fr; }
+    .today { max-height: 260px !important; }
     .urg { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 8px; }
     .urg h3, .urg p { grid-column: 1 / -1; }
     .cols { grid-template-columns: 1fr; }
@@ -183,6 +208,7 @@
       <p>Rakam o ildeki ilan sayısıdır. İmleçle ilin üzerine gelince kalan süreye göre dökümü görünür; tıklayınca ilanlar aşağıda açılır.</p>
     </div>
     <div class="maprow">
+      <aside class="today" id="today" aria-label="Bugün eklenen ilanlar"></aside>
       <div class="mapbox">
         <svg id="map" role="group" aria-label="İllere göre ilan sayısı haritası"></svg>
         <div id="tip" hidden></div>
@@ -309,7 +335,7 @@
     var missHtml = miss.length ? '<div class="missing">Eksik: ' + miss.map(function (m) {
       return '<span class="badge miss">' + m + "</span>"; }).join("") + "</div>" : "";
     var byTitle = a.site === "kamuilan";
-    return '<article class="card"><div class="row1"><span class="src">' + esc(srcName[a.site] || a.site) + "</span><span>" +
+    return '<article class="card" data-id="' + esc(a.id) + '"><div class="row1"><span class="src">' + esc(srcName[a.site] || a.site) + "</span><span>" +
       (a.isNew ? '<span class="badge new">Yeni</span>' : "") + badge + "</span></div>" +
       "<h3>" + esc(a.title) + "</h3>" +
       (a.inst && low(a.title).indexOf(low(a.inst)) < 0 ? '<div class="inst">' + esc(a.inst) + "</div>" : "") +
@@ -324,7 +350,22 @@
   var svg = $("map"), provEls = {}, labelEls = {}, tip = $("tip");
   svg.setAttribute("viewBox", MAP.viewBox);
   var gShapes = document.createElementNS(SVGNS, "g"), gLabels = document.createElementNS(SVGNS, "g");
-  svg.appendChild(gShapes); svg.appendChild(gLabels);
+  // Ortadaki saydam ay-yıldız: illerin üstünde, rakamların altında
+  var gMoon = document.createElementNS(SVGNS, "g");
+  gMoon.setAttribute("class", "moon"); gMoon.setAttribute("aria-hidden", "true");
+  (function () {
+    var vb = MAP.viewBox.split(/\s+/).map(Number), H = vb[3] * 0.66, k = H / 140, W = 170 * k;
+    gMoon.setAttribute("transform", "translate(" + (vb[0] + vb[2] / 2 - W / 2 + 6 * k) + " " + (vb[1] + vb[3] / 2 - H / 2 + 6) + ") scale(" + k + ")");
+    var hilal = "M104.72 33.8A56 56 0 1 0 104.72 106.2A45 45 0 1 1 104.72 33.8Z";
+    var yildiz = "M100 70L119.4 63.7L119.4 43.4L131.4 59.8L150.8 53.5L138.8 70L150.8 86.5L131.4 80.2L119.4 96.6L119.4 76.3Z";
+    [hilal, yildiz].forEach(function (d) {
+      ["fill", "line"].forEach(function (cls) {
+        var p = document.createElementNS(SVGNS, "path");
+        p.setAttribute("d", d); p.setAttribute("class", cls); gMoon.appendChild(p);
+      });
+    });
+  })();
+  svg.appendChild(gShapes); svg.appendChild(gMoon); svg.appendChild(gLabels);
   MAP.provinces.forEach(function (p) {
     var g = document.createElementNS(SVGNS, "g");
     g.setAttribute("class", "prov"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button");
@@ -421,6 +462,7 @@
         var tx = document.createElementNS(SVGNS, "text");
         tx.setAttribute("x", t._cx); tx.setAttribute("y", t._cy);
         tx.style.fill = b >= 4 ? "var(--m-ink-hi)" : "var(--m-ink-lo)"; tx.textContent = n;
+        tx.style.stroke = b >= 4 ? "var(--m-halo-hi)" : "var(--m-halo-lo)";
         t.appendChild(tx);
       }
     });
@@ -483,6 +525,41 @@
   $("mapbtns").onclick = onCityBtn;
   $("citygrid").onclick = onCityBtn;
   $("clearCity").onclick = function () { st.city = null; st.urg = null; render(); };
+
+  // ---------------- Bugün eklenenler (sol sütun): yalnızca bugün ilk kez görülen ilanlar ----------------
+  var todays = ADS.filter(function (a) { return a.first === todayIso; }).sort(function (a, b) {
+    return coll.compare(a.inst || a.title, b.inst || b.title); });
+  $("today").innerHTML = '<div class="thead"><h3>Bugün eklenenler <b>' + todays.length + "</b></h3><p>" + trDate(todayIso) +
+    " · tıklayınca ilanın kartına gider</p></div>" + (todays.length
+      ? '<div class="tlist">' + todays.map(function (a) {
+          var where = a.cities.length ? a.cities.slice(0, 2).join(", ") + (a.cities.length > 2 ? " +" + (a.cities.length - 2) : "") : "";
+          return '<button data-go="' + esc(a.id) + '"><span class="tt">' + esc(a.title) + '</span><span class="ts">' +
+            '<span class="dot" style="background:var(--u-' + a.urg + ');margin-left:0"></span>' + esc(urgLabel[a.urg]) +
+            (where ? " · " + esc(where) : "") + "</span></button>";
+        }).join("") + "</div>"
+      : '<div class="none">Bugün henüz yeni ilan yok.' + (DATA.generated ? "<br>Son tarama: " + esc(DATA.generated) : "") + "</div>");
+  function findCard(id) {
+    var found = null;
+    document.querySelectorAll("article.card").forEach(function (el) { if (el.getAttribute("data-id") === id) found = el; });
+    return found;
+  }
+  $("today").onclick = function (e) {
+    var b = e.target.closest("button[data-go]"); if (!b) return;
+    var id = b.getAttribute("data-go"), el = findCard(id);
+    if (!el) {  // kart o anki il / süre / arama süzgecinde görünmüyorsa süzgeçleri temizle
+      st.city = null; st.urg = null; st.q = ""; st.edu = ""; st.site = "";
+      $("q").value = ""; $("edu").value = ""; $("site").value = "";
+      render(); el = findCard(id);
+    }
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.add("flash");
+    setTimeout(function () { el.classList.remove("flash"); }, 3500);
+  };
+  // sol sütun haritadan uzun olmasın: içi kayar
+  function fitToday() { var h = svg.getBoundingClientRect().height; if (h > 200 && window.innerWidth > 1050) $("today").style.maxHeight = Math.round(h) + "px"; }
+  window.addEventListener("resize", fitToday);
+  setTimeout(fitToday, 0);
   $("urg").onclick = function (e) {
     var b = e.target.closest("button[data-u]"); if (!b) return;
     var k = b.getAttribute("data-u") || null;

@@ -80,8 +80,12 @@ def dedupe(items: list[dict], names: dict) -> list[dict]:
             if i["site"] not in seen:
                 seen.add(i["site"])
                 also.append({"name": names.get(i["site"], i["site"]), "link": i["link"]})
+        first = min((i["first"] for i in group if i["first"]), default="")
         for i in keep:
             i["also"] = also
+            # ilan başka bir kaynakta daha önce görüldüyse "yeni" sayılmasın
+            if first:
+                i["first"] = first
         out.extend(keep)
     return out
 

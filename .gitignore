@@ -5,3 +5,6 @@ logs/
 debug/
 seen_ads.json.tmp
 .venv/
+*.lnk
+# yalnızca bu bilgisayarda kullanılan görseller (telifli olabilir; depoya gönderilmez)
+yerel/

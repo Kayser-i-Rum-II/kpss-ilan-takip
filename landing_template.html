@@ -35,6 +35,9 @@
   .art svg.main { height: 100%; max-height: 230px; width: auto; max-width: 62%; }
   a.akad .art { justify-content: flex-end; }
   a.akad .art svg.main { max-width: 46%; }
+  /* yalnızca bu bilgisayarda bulunan fotoğraf (yerel/kartal.png); yoksa çizim görünür */
+  .art img.main { height: 100%; max-height: 250px; width: auto; max-width: 52%; object-fit: contain;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .38)); }
   .medal { position: absolute; top: 0; right: 0; width: 92px; height: 92px; border-radius: 50%;
     border: 2px solid rgba(255, 255, 255, .7); display: grid; place-items: center; background: rgba(255, 255, 255, .08); }
   .medal svg { width: 52px; height: 52px; }
@@ -45,6 +48,18 @@
   .gok-big small { display: block; margin-top: 6px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
   .tulips { position: absolute; z-index: -1; right: 0; bottom: 0; left: 0; height: 74px; opacity: .16;
     background-repeat: repeat-x; background-position: 0 100%; background-size: 46px 74px; }
+  /* İki butonda aynı düzen: solda ana simge, sağda eş boyutlu ikinci simge; hepsi dikeyde ortalı */
+  a.door { --sym: clamp(150px, 14.5vw, 205px); }
+  .art { justify-content: space-between !important; gap: 16px; min-height: calc(var(--sym) + 10px); }
+  .art > * { flex: 0 0 auto; }
+  .art svg.main, .art img.main, a.akad .art svg.main { height: var(--sym); max-height: none; width: auto; max-width: 49%; }
+  .medal { position: static; width: calc(var(--sym) * .84); height: calc(var(--sym) * .84); border-width: 3px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .medal svg { width: 54%; height: auto; }
+  .medal small { position: static; font-size: 11.5px; }
+  .gok-big { position: static; transform: none; text-align: center; }
+  .gok-big span { font-size: clamp(64px, 8.2vw, 112px); }
+  .gok-big small { font-size: 12px; margin-top: 10px; }
   .door h2 { margin: 0; font-size: clamp(26px, 3.2vw, 36px); font-weight: 750; letter-spacing: -.01em; }
   .door p { margin: 6px 0 0; font-size: 15.5px; opacity: .92; max-width: 34em; }
   .door .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -85,16 +100,17 @@
       <path fill="currentColor" d="M30 90C18 87 11 76 10 66C21 69 28 78 30 90ZM30 90C42 87 49 76 50 66C39 69 32 78 30 90Z"/>
     </symbol>
     <!-- Selçuklu çift başlı kartalı (sadeleştirilmiş) -->
-    <symbol id="kartal" viewBox="0 0 200 210">
-      <g fill="currentColor">
-        <path d="M100 58C119 58 128 82 128 108C128 136 113 156 100 168C87 156 72 136 72 108C72 82 81 58 100 58Z"/>
+    <symbol id="kartal" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="3.5"/>
+      <circle cx="100" cy="100" r="89.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
+      <g fill="currentColor" transform="translate(100 100) scale(.88) translate(-100 -113)">
         <g id="kartal-yari">
-          <path d="M104 70C103 50 111 33 128 28C138 25 147 30 154 38L139 42C135 39 130 41 128 46C122 52 119 60 120 72Z"/>
-          <path d="M126 82C150 66 176 68 194 52C194 78 188 94 176 104C182 105 187 108 191 113C180 124 167 128 154 125C159 129 163 135 165 142C151 146 138 141 126 128Z"/>
-          <path d="M112 150L134 172L144 168L139 178L148 186L136 185L132 196L126 184L114 186L121 176Z"/>
+          <path fill-rule="evenodd" d="M98 88L98 70L109 47C111 39 119 34 128 34C134 34 139.5 35.5 143 39C148.6 40 152.2 45 151.6 51.5C151.4 55 150 58.2 147.4 60.6C147.9 56.8 147 53.6 144.4 51.9L139.2 52.3L143.4 55.9C140.2 57 137 55.6 135 53.2C133.2 53.3 131.2 53 129.5 52.6C125.5 56.5 122.5 62 121.5 68L124 69.2L120.6 72L122.8 73.6L119.4 76.4L121.4 78L117.6 81L116.5 88ZM132.4 42Q136.4 38.5 140.6 42.2Q136.4 44.4 132.4 42ZM118.6 45.6A4.4 4.4 0 1 1 125.2 48.5A2.7 2.7 0 1 0 118.6 45.6ZM105.1 73.5L108.2 76.6L111.3 73.5L111.3 75.2L108.2 78.3L105.1 75.2ZM108.5 65.5L111.6 68.6L114.7 65.5L114.7 67.2L111.6 70.3L108.5 67.2ZM111.9 57.5L115 60.6L118.1 57.5L118.1 59.2L115 62.3L111.9 59.2Z"/>
+          <path d="M113 84C123 67 137 58.5 151 57.5C164 56.8 174 62.5 179 71.5C171 68.6 163 68.8 156.5 72C148 76.5 133 80.5 120.5 88.5ZM123.5 90C127.1 99.5 127.6 111.6 123.5 117C119.4 111.6 119.9 99.5 123.5 90ZM132 86.5C135.9 99 136.9 115.2 132.9 122.5C128.6 115.4 128.7 99.2 132 86.5ZM140.5 83C145.5 108.7 147.7 141.9 144.4 156.9C139.5 142.3 138.3 109.1 140.5 83ZM149 79.5C155.2 109.2 159.1 147.7 156.5 165.2C150.9 148.4 148 109.8 149 79.5ZM157.5 76.5C165.1 108.7 170.8 150.6 169 169.8C162.6 151.6 157.9 109.6 157.5 76.5ZM166 74C174.8 106.6 182.1 149.2 181 168.8C173.9 150.5 167.7 107.7 166 74ZM174 73.5C183.2 100.9 191.1 137 190.3 153.9C183 138.6 176.2 102.3 174 73.5ZM107 121.5L121 128.5L129.5 124.5L128 131L136 131.5L130.5 136L134.5 142.5L126.5 139.5L123 146L120 138L110.5 136L104.5 129Z"/>
         </g>
         <use href="#kartal-yari" transform="translate(200 0) scale(-1 1)"/>
-        <path d="M100 162L86 196L96 190L100 206L104 190L114 196Z"/>
+        <path fill-rule="evenodd" d="M84.4 80L115.6 80C118.6 96 114.6 114 108 129L100 135L92 129C85.4 114 81.4 96 84.4 80ZM88.6 90L100 104.5L111.4 90L111.4 95L100 110L88.6 95Z"/>
+        <path d="M92.5 137H107.5L110 146.5H90ZM94.6 148.5C87.6 163.2 74.4 178.1 64.2 180.6C66.1 170.2 80.3 156.3 94.6 148.5ZM96.4 148.5C92.8 165.3 83.3 184 73.7 189.4C73.2 178.5 84.1 160.4 96.4 148.5ZM98.2 148.5C98.7 166.5 93.9 188.2 85.8 196.3C82.7 185.3 89 164 98.2 148.5ZM100 148.5C105 166.7 105.8 190.1 100 200.5C94.2 190.1 95 166.7 100 148.5ZM101.8 148.5C111 164 117.3 185.3 114.2 196.3C106.1 188.2 101.3 166.5 101.8 148.5ZM103.6 148.5C115.9 160.4 126.8 178.5 126.3 189.4C116.7 184 107.2 165.3 103.6 148.5ZM105.4 148.5C119.7 156.3 133.9 170.2 135.8 180.6C125.6 178.1 112.4 163.2 105.4 148.5Z"/>
       </g>
     </symbol>
   </defs>
@@ -106,7 +122,7 @@
     <svg viewBox="0 0 100 100"><use href="#kayi"/></svg>
     <svg viewBox="0 0 170 140" style="height:34px"><use href="#ayyildiz"/></svg>
     <span class="gok" dir="rtl">&#x10C45;&#x10C07;&#x10C3C;&#x10C1A;</span>
-    <svg class="tq" viewBox="0 0 200 210" style="height:32px"><use href="#kartal"/></svg>
+    <svg class="tq" viewBox="0 0 200 200" style="height:32px"><use href="#kartal"/></svg>
     <svg class="tq" viewBox="0 0 60 100"><use href="#lale"/></svg>
   </div>
   <h1>Kamu İlan Takip</h1>
@@ -128,7 +144,8 @@
   <a class="door akad" href="akademik/index.html">
     <div class="art" aria-hidden="true">
       <div class="gok-big"><span dir="rtl">&#x10C45;&#x10C07;&#x10C3C;&#x10C1A;</span><small>Göktürk yazısıyla “Türk”</small></div>
-      <svg class="main" viewBox="0 0 200 210"><use href="#kartal"/></svg>
+      <svg class="main" id="kartalCizim" viewBox="0 0 200 200"><use href="#kartal"/></svg>
+      <img class="main" id="kartalFoto" alt="" hidden>
     </div>
     <div class="tulips" aria-hidden="true"></div>
     <h2>Akademik Alım</h2>
@@ -148,6 +165,17 @@
     stat(D.kpss.total - D.kpss.eksik, "ilan") + (D.kpss.eksik ? stat(D.kpss.eksik, "eksik bilgili (incelenecek)") : "");
   document.getElementById("akadStats").innerHTML = stat(D.akademik.total, "ilan");
   if (D.generated) document.getElementById("updated").textContent = "Son güncelleme: " + D.generated;
+  // Yerel görsel: proje klasöründe yerel/kartal.png varsa çizim yerine o gösterilir. Bu dosya
+  // depoya gönderilmez (.gitignore), bu yüzden GitHub'daki sayfada çizim kalır.
+  (function () {
+    var probe = new Image();
+    probe.onload = function () {
+      var el = document.getElementById("kartalFoto");
+      el.src = probe.src; el.hidden = false;
+      document.getElementById("kartalCizim").style.display = "none";
+    };
+    probe.src = "../yerel/kartal.png";
+  })();
   // Lale bordürü: sembolü arka plan deseni olarak kullan
   var lale = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 100" fill="white" stroke="white">' +
     document.getElementById("lale").innerHTML.replace(/currentColor/g, "white") + "</svg>";

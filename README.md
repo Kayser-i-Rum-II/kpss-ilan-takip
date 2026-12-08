@@ -99,3 +99,14 @@ Kariyer Kapısı, Kamu İlan ve Yerel Yönetimler yurt dışı IP'lerine içerik
   gösterilir ve Telegram'a bir kez bildirilir. Kalan kaynak sırası: Kariyer Kapısı → Kamu İlan → ilan.gov.tr →
   Resmi Gazete → bakanlık siteleri → İŞKUR (`config.DEDUPE_PRIORITY`). Elenen kaynakların linkleri kartın altında
   "N kaynakta yayınlandı" notuyla durur. Son başvuru tarihi bilinmeyen ilanlar eşleştirilmez.
+
+## Sayfa görünümü (son eklenenler)
+- **Bugün eklenenler:** harita sayfalarında haritanın solundaki sütun, yalnızca sayfanın açıldığı gün ilk kez görülen
+  ilanları listeler (ertesi gün sıfırlanır). Satıra tıklayınca ilanın kartına gidip vurgular. Bir ilan başka kaynakta
+  daha önce görüldüyse yeni sayılmaz.
+- **Harita rengi:** zemin bayrak kırmızısının tonlarıdır (koyu = çok ilan), ortada yalnızca süs amaçlı yarı saydam
+  ay-yıldız durur; tıklama alttaki ile geçer.
+- **Açılış sayfası simgeleri:** her butonda solda ana simge, sağda ikinci simge dikeyde ortalı durur. Selçuklu çift
+  başlı kartalı `landing_template.html` içindeki `#kartal` çizimidir.
+- **Yerel görsel:** proje klasöründe `yerel/kartal.png` varsa açılış sayfasında çizim yerine o gösterilir. `yerel/`
+  klasörü `.gitignore` içindedir ve depoya gönderilmez (telifli görseller yalnızca kişisel bilgisayarda kullanılır).
