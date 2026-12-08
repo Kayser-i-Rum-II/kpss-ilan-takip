@@ -15,7 +15,47 @@
   body { margin: 0; background: var(--bg); color: var(--text);
     font: 16px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
     display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 20px; }
+  /* Yerel arka plan (yerel/arkaplan.jpg varsa): ekranı kaplar, karartılmış ve hafif bulanık */
+  #bg { position: fixed; inset: -24px; z-index: -2; background: center 40% / cover no-repeat; display: none;
+    filter: blur(18px) brightness(.38) saturate(1.1); }
+  #bg::after { content: ""; position: absolute; inset: 0;
+    background: rgba(8, 9, 12, .25); }
+  body.has-bg { background: #0d0e11; }
+  body.has-bg #bg { display: block; }
+  body.has-bg h1 { color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, .65); }
+  body.has-bg .head p, body.has-bg footer { color: rgba(255, 255, 255, .86); text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }
+  body.has-bg .motifs, body.has-bg .motifs .tq, body.has-bg .motifs .gok { color: #fff; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .6)); }
+  body.has-bg a.door { box-shadow: 0 14px 40px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .14); }
   .head { text-align: center; margin-bottom: 26px; }
+  /* Yerel resim varken "üçlü pano": solda KPSS, ortada dikey resim (kırpılmadan), sağda Akademik */
+  .orta { display: none; }
+  body.has-bg .orta { display: block; border-radius: 22px; overflow: hidden; box-shadow: 0 14px 40px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .16); }
+  body.has-bg .orta img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 981px) {
+    body.has-bg { justify-content: center; padding: 16px 22px; --ph: min(calc(100vh - 74px), 920px); }
+    body.has-bg .gate { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 22px; width: min(1560px, 100%); align-items: stretch; }
+    body.has-bg .orta { height: var(--ph); aspect-ratio: 736 / 1308; }
+    body.has-bg a.door { min-height: 0; height: var(--ph); padding: 26px 28px; --sym: clamp(104px, 19vh, 190px); }
+    body.has-bg .art { flex-direction: column; justify-content: center !important; align-items: center; gap: clamp(14px, 3vh, 30px); margin-bottom: 14px; }
+    body.has-bg .art svg.main, body.has-bg .art img.main, body.has-bg a.akad .art svg.main { max-width: 82%; }
+    /* Akademik taraf KPSS tarafıyla aynı ölçü ve hizada: yazı kutusu = ay-yıldız kutusu, kartal = Kayı madalyonu */
+    body.has-bg .gok-big { height: var(--sym); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    body.has-bg .gok-big span { font-size: calc(var(--sym) * .64); }
+    body.has-bg a.akad .art img.main, body.has-bg a.akad .art svg.main { height: calc(var(--sym) * .84); }
+    /* başlık resmin üst kısmındaki gökyüzünün üzerinde durur */
+    body.has-bg .orta { position: relative; }
+    body.has-bg .orta .head { position: absolute; z-index: 2; top: 2.2vh; left: 14px; right: 14px; margin: 0; }
+    body.has-bg h1 { font-size: clamp(22px, 3.6vh, 32px); }
+    body.has-bg .motifs { margin-bottom: 6px; gap: 10px; }
+    body.has-bg .motifs svg { height: 20px !important; }
+    body.has-bg .motifs .gok { font-size: 19px; }
+    body.has-bg .head p { font-size: 13px; margin-top: 3px; }
+    body.has-bg footer { margin-top: 10px; font-size: 12px; }
+  }
+  @media (max-width: 980px) {
+    body.has-bg .gate { grid-template-columns: 1fr; }
+    body.has-bg .orta { order: -1; max-width: 420px; margin: 0 auto; aspect-ratio: 736 / 1308; }
+  }
   .motifs { display: flex; gap: 14px; justify-content: center; align-items: center; margin-bottom: 12px; color: var(--red1); }
   .motifs svg { height: 26px; width: auto; }
   .motifs .tq { color: var(--tq1); }
@@ -82,7 +122,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <!-- Ay-yıldız -->
-    <symbol id="ayyildiz" viewBox="0 0 170 140">
+    <symbol id="ayyildiz" viewBox="-6.6 0 170 140">
       <mask id="hilal"><rect width="170" height="140" fill="#000"/><circle cx="62" cy="70" r="56" fill="#fff"/><circle cx="78" cy="70" r="45" fill="#000"/></mask>
       <rect width="170" height="140" fill="currentColor" mask="url(#hilal)"/>
       <polygon fill="currentColor" points="100,70 119.4,63.7 119.4,43.4 131.4,59.8 150.8,53.5 138.8,70 150.8,86.5 131.4,80.2 119.4,96.6 119.4,76.3"/>
@@ -116,6 +156,7 @@
   </defs>
 </svg>
 
+<div id="bg" aria-hidden="true"></div>
 <div class="head">
   <div class="motifs" aria-hidden="true">
     <svg viewBox="0 0 60 100"><use href="#lale"/></svg>
@@ -141,6 +182,7 @@
     <div class="stats" id="kpssStats"></div>
     <span class="go">Haritayı aç →</span>
   </a>
+  <div class="orta"><img id="ortaResim" alt=""></div>
   <a class="door akad" href="akademik/index.html">
     <div class="art" aria-hidden="true">
       <div class="gok-big"><span dir="rtl">&#x10C45;&#x10C07;&#x10C3C;&#x10C1A;</span><small>Göktürk yazısıyla “Türk”</small></div>
@@ -175,6 +217,23 @@
       document.getElementById("kartalCizim").style.display = "none";
     };
     probe.src = "../yerel/kartal.png";
+  })();
+  // Yerel arka plan: proje klasöründe yerel/arkaplan.jpg varsa kullanılır (depoya gönderilmez)
+  (function () {
+    var probe = new Image();
+    probe.onload = function () {
+      document.getElementById("bg").style.backgroundImage = 'url("' + probe.src + '")';
+      document.getElementById("ortaResim").src = probe.src;
+      // Geniş ekranda başlık resmin içine (üst kısmına) taşınır; böylece pano ekranda ortalanınca
+      // başlık da onunla birlikte hareket eder. Dar ekranda eski yerine (panonun üstüne) döner.
+      var head = document.querySelector(".head"), orta = document.querySelector(".orta"), gate = document.querySelector(".gate");
+      var wide = window.matchMedia("(min-width: 981px)");
+      function place() { if (wide.matches) orta.appendChild(head); else gate.parentNode.insertBefore(head, gate); }
+      place();
+      if (wide.addEventListener) wide.addEventListener("change", place); else wide.addListener(place);
+      document.body.classList.add("has-bg");
+    };
+    probe.src = "../yerel/arkaplan.jpg";
   })();
   // Lale bordürü: sembolü arka plan deseni olarak kullan
   var lale = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 100" fill="white" stroke="white">' +

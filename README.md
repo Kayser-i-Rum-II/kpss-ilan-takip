@@ -108,5 +108,9 @@ Kariyer Kapısı, Kamu İlan ve Yerel Yönetimler yurt dışı IP'lerine içerik
   ay-yıldız durur; tıklama alttaki ile geçer.
 - **Açılış sayfası simgeleri:** her butonda solda ana simge, sağda ikinci simge dikeyde ortalı durur. Selçuklu çift
   başlı kartalı `landing_template.html` içindeki `#kartal` çizimidir.
-- **Yerel görsel:** proje klasöründe `yerel/kartal.png` varsa açılış sayfasında çizim yerine o gösterilir. `yerel/`
-  klasörü `.gitignore` içindedir ve depoya gönderilmez (telifli görseller yalnızca kişisel bilgisayarda kullanılır).
+- **Yerel görseller:** `yerel/` klasörü `.gitignore` içindedir ve depoya gönderilmez (kaynağı belirsiz ya da telifli
+  görseller yalnızca kişisel bilgisayarda kullanılır). Açılış sayfası açılırken bu dosyalara bakar:
+  - `yerel/kartal.png` varsa Akademik butonunda çizim yerine o gösterilir.
+  - `yerel/arkaplan.jpg` varsa sayfa "üçlü pano" düzenine geçer: solda KPSS butonu, ortada dikey resim (kırpılmadan),
+    sağda Akademik butonu; pano ekranda dikey ortalanır, başlık resmin üst kısmında durur, butonların içindeki
+    simgeler alt alta ve iki tarafta aynı ölçü/hizada dizilir. Dosya yoksa (GitHub'daki sürüm) iki butonlu düzen kalır.
