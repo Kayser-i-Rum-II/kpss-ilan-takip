@@ -1,6 +1,6 @@
 @echo off
 rem KPSS ilan takip - gunluk calistirma (Windows Gorev Zamanlayici bunu cagirir)
-rem Sira: GitHub'dan guncel hali al -> siteleri tara ve Telegram'a bildir -> kayitlari ve web sayfalarini GitHub'a gonder
+rem Sira: GitHub'dan guncel hali al -> siteleri tara, yeni ilanlari kaydet -> kayitlari ve web sayfalarini GitHub'a gonder
 chcp 65001 >nul
 set PYTHONIOENCODING=utf-8
 cd /d "%~dp0"

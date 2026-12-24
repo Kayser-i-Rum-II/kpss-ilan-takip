@@ -1,6 +1,7 @@
 # KPSS Kamu İlanı Takip Botu
 
-6 resmi kaynaktaki aktif kamu personel alımı ilanlarını tarar, yeni ilanları Telegram'a bildirir.
+Resmi kaynaklardaki aktif kamu personel alımı ilanlarını tarar, kaydeder ve il il gösteren bir web sayfası
+üretir (`docs/index.html`). Dışarıya bildirim (Telegram vb.) gönderilmez.
 
 | Kaynak | Ne yapılıyor |
 |---|---|
@@ -15,7 +16,7 @@
 - `main.py` – akış (ilk çalıştırma, yeni ilan tespiti, bildirim)
 - `scraper.py` – Playwright + BeautifulSoup kazıma, PDF metni okuma
 - `ad_parser.py` – tarih, eğitim (P94/P93/P3/KPSS şartsız), il, kurum, kadro çıkarımı
-- `notifier.py` – Telegram mesajları
+- `webpage.py`, `page_template.html`, `landing_template.html` – web sayfası
 - `storage.py` – `seen_ads.json`
 - `config.py` – site adresleri ve link desenleri (**site yapısı değişirse burayı düzenleyin**)
 
@@ -24,13 +25,12 @@
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python -m playwright install chromium
-cp .env.example .env        # token ve chat id'yi yazın
-python main.py --test-telegram
-python main.py              # ilk çalıştırma: sadece kaydeder
+python main.py              # ilk çalıştırma: mevcut ilanları kaydeder
+python main.py --backfill   # ilan ayrıntılarını (şehir, tarih...) tek seferde tamamlar
 ```
 
 ## Faydalı komutlar
-- `python main.py --dry-run` → mesajları ekrana basar, kayıt tutmaz
+- `python main.py --dry-run` → yeni ilanları yalnızca log'a yazar, kayıt tutmaz, sayfa üretmez
 - `python main.py --debug --site kamuilan` → liste sayfasının HTML'i ve ekran görüntüsü `debug/` klasörüne
 - `python main.py --reset-site iskur` → siteyi ilk çalıştırma moduna döndürür
 
@@ -43,9 +43,9 @@ python main.py              # ilk çalıştırma: sadece kaydeder
   (cron / Görev Zamanlayıcı) veya self-hosted runner ile çalıştırın.
 - Bitiş tarihi bulunamayan ilanlar elenmez, "İlan detayında belirtilmemiş" yazılır.
 - Şehir tespiti metindeki il adlarına dayanır; kurum adresindeki il de listeye girebilir.
-- **İlk çalıştırma:** bir kaynak ilk kez tarandığında mevcut ilanlar tek tek bildirilmez; kaynak başına tek bir
-  "Kaynak takibe alındı" özet mesajı gelir (`FIRST_RUN_SUMMARY_ITEMS`, 0 = kapalı). Sonraki çalıştırmalarda
-  yalnızca yeni çıkan ilanlar bildirilir.
+- **İlk çalıştırma:** bir kaynak ilk kez tarandığında o an yayında olan ilanlar "baseline" olarak kaydedilir
+  (yeni sayılmaz). Sonraki çalıştırmalarda çıkan ilanlar yeni ilan olarak kaydedilir ve sayfadaki
+  "Bugün eklenenler" listesinde görünür.
 - **İŞKUR:** ilanlar haritadan il seçilince listelendiği için program ilanı olan her ilin sayfasını ayrı ayrı açar
   (~2 dk sürer). PDF'ler otomatik indirmeye kapalı; il ve son başvuru tarihi liste tablosundan alınır.
 - **Kamu İlan (SBB):** linklerdeki `kod=` her yüklemede değiştiği için ilan kimliği başlıktan üretilir (`id_from`).
@@ -60,7 +60,7 @@ Program her çalıştığında `docs/` altındaki üç sayfayı yeniden üretir:
   yeşil: 4 gün ve üzeri, gri: tarih yok). İle tıklayınca ilanları altta listelenir; arama, eğitim/KPSS,
   kaynak filtresi ve sıralama vardır. Sağdaki "Kalan süreye göre" paneli ilanları aciliyete göre süzer.
   Eğitim düzeyi ya da son başvuru tarihi çıkarılamayan ilanlar sağdaki **"Eksik bilgili ilanlar"** panelinde durur.
-- `docs/akademik/index.html` — aynı düzen, akademik personel ilanları (Telegram'a gönderilmez).
+- `docs/akademik/index.html` — aynı düzen, akademik personel ilanları.
 
 Nasıl açılır:
 - **Bilgisayarda:** `docs/index.html` dosyasına çift tıklayın (internet gerekmez).
@@ -74,7 +74,7 @@ Sınıflandırma kuralları:
 - **Eğitim / KPSS:** Lisans (P3), Önlisans (P93), Ortaöğretim (P94), KPSS şartsız. "KPSS şartsız" bir çıkarımdır:
   ilan işçi alımıysa ya da okunan ilan metninde KPSS hiç geçmiyorsa verilir (`ad_parser.education_with_kpss`).
 - **Akademik:** öğretim üyesi / öğretim elemanı / araştırma görevlisi ilanları. `.env` içinde `INCLUDE_ACADEMIC=1`
-  yapılırsa normal ilan gibi işlenir ve bildirilir.
+  yapılırsa normal ilan gibi işlenir (KPSS sayfasında gösterilir).
 - **ilan.gov.tr:** yalnızca "Personel Alımı" listesi taranır (tüm sayfalar); şehir ilan metninden çıkarılır.
 
 ## Otomatik çalıştırma (bilgisayarda, günlük)
@@ -93,10 +93,9 @@ Kariyer Kapısı, Kamu İlan ve Yerel Yönetimler yurt dışı IP'lerine içerik
   `config.py` içinde `_ministry(...)` satırlarındadır. Bu sayfalardaki duyuruların çoğu alım ilanı değildir:
   yalnızca alım ilanına benzeyen başlıklar alınır (`MINISTRY_TITLE`), sonuç / sözlü sınav / yer değiştirme gibi
   duyurular elenir, son başvuru tarihi bulunamayan ve 45 günden eski duyurular süresi geçmiş sayılır.
-  İlk taramada Telegram'a mesaj gönderilmez.
 - Eklenmeyenler: Adalet, Enerji, Sanayi (duyuru sayfaları otomatik okunamadı), Millî Savunma (site cevap vermiyor).
 - **Aynı ilan birden fazla kaynakta çıkarsa** (kurum + son başvuru tarihi + eğitim düzeyi aynıysa) tek kart olarak
-  gösterilir ve Telegram'a bir kez bildirilir. Kalan kaynak sırası: Kariyer Kapısı → Kamu İlan → ilan.gov.tr →
+  gösterilir. Kalan kaynak sırası: Kariyer Kapısı → Kamu İlan → ilan.gov.tr →
   Resmi Gazete → bakanlık siteleri → İŞKUR (`config.DEDUPE_PRIORITY`). Elenen kaynakların linkleri kartın altında
   "N kaynakta yayınlandı" notuyla durur. Son başvuru tarihi bilinmeyen ilanlar eşleştirilmez.
 

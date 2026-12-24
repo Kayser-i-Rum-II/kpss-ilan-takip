@@ -10,19 +10,11 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
-
 SEEN_FILE = os.getenv("SEEN_FILE", "seen_ads.json")
 
 # Bir çalıştırmada site başına en fazla kaç yeni ilanın detay sayfası açılsın
 # (kalanlar bir sonraki çalıştırmada işlenir; GitHub Actions süresini korur).
 MAX_DETAILS_PER_SITE = int(os.getenv("MAX_DETAILS_PER_SITE", "30"))
-
-# Bir site ilk kez tarandığında mevcut ilanlar tek tek bildirilmez; bunun yerine
-# kaç ilan kaydedildiğini ve ilk N tanesini içeren tek bir özet mesajı gönderilir.
-# 0 yaparsanız özet de gönderilmez.
-FIRST_RUN_SUMMARY_ITEMS = int(os.getenv("FIRST_RUN_SUMMARY_ITEMS", "10"))
 
 # Web sayfası (docs/index.html) için: daha önce yalnızca "görüldü" diye kaydedilmiş ilanların
 # ayrıntısı (şehir, tarih, kurum) her çalıştırmada site başına en fazla bu kadar tamamlanır.
@@ -50,7 +42,7 @@ USER_AGENT = (
 # ---------------------------------------------------------------------------
 # Site tanımları
 #   key              : kısa kimlik (seen_ads.json'da kullanılır)
-#   name             : Telegram mesajında görünen kaynak adı
+#   name             : web sayfasında görünen kaynak adı
 #   list_urls        : aktif ilanların listelendiği sayfa(lar)
 #   domains          : kabul edilen link alan adları (PDF sunucuları dahil)
 #   detail_patterns  : ilan detay linklerini yakalayan regex'ler (URL üzerinde)
@@ -59,8 +51,7 @@ USER_AGENT = (
 #   title_regex      : (opsiyonel) başlık (tr küçük harf) bu regex'e uymuyorsa link alınmaz
 #   id_from          : (opsiyonel) "title" ise ilan kimliği URL yerine başlıktan üretilir
 #   referer          : (opsiyonel) detay isteği bu Referer ile yapılır
-#   attach_pdf       : (opsiyonel) True ise ilan PDF'i Telegram mesajına dosya olarak eklenir
-#   public_url       : (opsiyonel) mesajdaki link ilan URL'si yerine bu adrese gider
+#   public_url       : (opsiyonel) sayfadaki "aç" bağlantısı ilan URL'si yerine bu adrese gider
 #   fetch_details    : (opsiyonel, varsayılan True) False ise detay sayfası/PDF açılmaz
 # ---------------------------------------------------------------------------
 SITES = [
@@ -95,10 +86,9 @@ SITES = [
         # linkten değil başlıktan üretilmeli, yoksa her çalıştırmada hepsi "yeni" görünür.
         "id_from": "title",
         # İlan linki (ilanDetay.aspx?kod=...) bir PDF'tir ve yalnızca sitenin kendi sayfasından
-        # tıklanınca açılır; Telegram'dan açılınca 404 verir. Bu yüzden PDF siteden gelinmiş gibi
-        # (Referer ile) alınır, Telegram'a dosya olarak eklenir; mesajdaki link ana sayfaya gider.
+        # tıklanınca açılır; dışarıdan açılınca 404 verir. Bu yüzden ilan metni siteden gelinmiş gibi
+        # (Referer ile) okunur; sayfadaki bağlantı sitenin ana sayfasına gider.
         "referer": "https://kamuilan.sbb.gov.tr/",
-        "attach_pdf": True,
         "public_url": "https://kamuilan.sbb.gov.tr/",
         "domains": ["kamuilan.sbb.gov.tr", "sbb.gov.tr"],
         "detail_patterns": [
@@ -158,7 +148,6 @@ SITES = [
 #   - ad_parser.NEGATIVE_TITLE sonuç / sözlü sınav vb. duyuruları eler,
 #   - stale_days: son başvuru tarihi bulunamayan ve sayfadaki en yeni tarihi bu kadar günden eski
 #     olan duyuru "süresi geçmiş" sayılır (eski duyurular listede aylarca durur),
-#   - quiet_baseline: ilk taramada Telegram'a özet mesajı gönderilmez.
 # ---------------------------------------------------------------------------
 # (?<![harf]) : "Halim", "talim" gibi kelimelerin içindeki "alım/alim" eşleşmesin
 MINISTRY_TITLE = (r"(?<![a-zçğıöşü])al[ıi]m[ıi]?(?:n[ıa])?(?: |$)|(?<![a-zçğıöşü])alınacak|(?<![a-zçğıöşü])alacak"
@@ -169,7 +158,7 @@ def _ministry(key, name, list_url, domains, patterns):
     return {
         "key": key, "name": name, "list_urls": [list_url], "domains": domains, "detail_patterns": patterns,
         "title_regex": MINISTRY_TITLE, "keyword_filter": False, "wait_selector": None,
-        "quiet_baseline": True, "stale_days": 45, "default_institution": name,
+        "stale_days": 45, "default_institution": name,
     }
 
 

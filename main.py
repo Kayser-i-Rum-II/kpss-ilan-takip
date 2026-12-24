@@ -1,11 +1,12 @@
 """KPSS / kamu personel alımı ilan takipçisi.
 
+Yeni ilanlar kaydedilir ve web sayfasında (docs/) gösterilir; dışarıya bildirim gönderilmez.
+
 Kullanım:
-  python main.py                 # normal çalıştırma (GitHub Actions bunu çağırır)
-  python main.py --dry-run       # Telegram'a göndermeden mesajları ekrana yazar, kayıt tutmaz
+  python main.py                 # normal çalıştırma (calistir.bat bunu çağırır)
+  python main.py --dry-run       # yeni ilanları yalnızca log'a yazar, kayıt tutmaz, sayfa üretmez
   python main.py --site kamuilan # sadece bir siteyi çalıştır
   python main.py --debug         # liste sayfalarının HTML + ekran görüntüsünü debug/ altına kaydeder
-  python main.py --test-telegram # bot ayarlarını test eden bir mesaj gönderir
   python main.py --reset-site iskur  # bir sitenin kaydını silip ilk çalıştırma moduna alır
   python main.py --backfill      # kayıtlı tüm ilanların ayrıntısını (web sayfası için) tek seferde tamamlar
   python main.py --build-page    # siteleri taramadan sadece docs/index.html sayfasını yeniden üretir
@@ -25,7 +26,6 @@ from datetime import timedelta
 
 from ad_parser import (NOT_SPECIFIED, AdDetails, analyze, dedupe_key, has_future_date, has_keyword, is_academic,
                        is_expired, newest_past_date, one_line, rg_kind, title_rejected, today)
-from notifier import TelegramNotifier, format_first_run, format_full, format_resmi_gazete
 from scraper import Browser, Candidate, scrape_resmi_gazete, scrape_site_list
 from storage import SeenStore
 
@@ -46,22 +46,20 @@ def setup_logging():
     )
 
 
-def baseline(site_key: str, name: str, cands: list[Candidate], store: SeenStore, notifier: TelegramNotifier,
-             show_items: bool = True, quiet: bool = False):
-    """İlk tarama: mevcut ilanlar kaydedilir, tek tek bildirilmez; tek bir özet mesajı gider."""
+def baseline(site_key: str, cands: list[Candidate], store: SeenStore):
+    """İlk tarama: o an yayında olan ilanlar "baseline" olarak kaydedilir (yeni sayılmaz);
+    ayrıntıları sonraki çalıştırmalarda kademeli tamamlanır."""
     for c in cands:
         store.add(c.id, site_key, c.title, c.url, "baseline")
     store.mark_initialized(site_key)
-    log.info("[%s] İLK ÇALIŞTIRMA: %d mevcut ilan kaydedildi, tek tek bildirilmedi.", site_key, len(cands))
-    if config.FIRST_RUN_SUMMARY_ITEMS > 0 and not quiet:
-        active = [c for c in cands if not is_expired(c.deadline)] if show_items else []
-        active.sort(key=lambda c: (c.deadline is None, c.deadline.toordinal() if c.deadline else 0))
-        notifier.send(format_first_run(name, len(cands), active[: config.FIRST_RUN_SUMMARY_ITEMS]))
+    log.info("[%s] İLK ÇALIŞTIRMA: %d mevcut ilan kaydedildi.", site_key, len(cands))
 
 
-def pdf_filename(title: str) -> str:
-    name = re.sub(r'[\\/:*?"<>|]+', " ", title)
-    return one_line(name, 80).rstrip(" .…") + ".pdf"
+# Kayıt durumları (seen_ads.json): "notified" = tarama sırasında yeni bulunan ilan (adı eski
+# Telegram dönemindendir, kayıtlarla uyum için korunur), "baseline" = kaynağın ilk taramasında
+# zaten yayında olan ilan, "duplicate" = başka kaynakta daha önce kaydedilmiş aynı ilan,
+# "academic", "irrelevant", "expired".
+NEW = "notified"
 
 
 def find_duplicate(store: SeenStore, site_key: str, dkey: str | None) -> dict | None:
@@ -133,17 +131,16 @@ def evaluate_rg(br: Browser, c: Candidate) -> tuple[str, AdDetails | None, str]:
     return ("expired" if details.expired else kind), details, rg_heading(c.title, text)
 
 
-def process_resmi_gazete(br: Browser, store: SeenStore, notifier: TelegramNotifier, backfill_limit: int) -> int:
-    key, name = config.RESMI_GAZETE["key"], config.RESMI_GAZETE["name"]
+def process_resmi_gazete(br: Browser, store: SeenStore, backfill_limit: int) -> int:
+    key = config.RESMI_GAZETE["key"]
     cands = [c for c in scrape_resmi_gazete(br) if "/ilanlar/" in c.url.lower()]
     if not cands:
         log.warning("[%s] Çeşitli İlanlar bölümünde kayıt bulunamadı.", key)
         return 0
     if not store.is_initialized(key):
-        # Resmi Gazete başlıkları yalnızca kurum adıdır; özet listesi anlamlı olmaz
-        baseline(key, name, cands, store, notifier, show_items=False)
+        baseline(key, cands, store)
         return 0
-    sent = 0
+    found = 0
     for c in cands:
         if store.has(c.id):
             store.touch(c.id)
@@ -156,15 +153,15 @@ def process_resmi_gazete(br: Browser, store: SeenStore, notifier: TelegramNotifi
             if n >= 3:
                 store.add(c.id, key, c.title, c.url, "irrelevant")
             continue
-        if status == "academic":  # akademik ilan: bildirilmez, web sayfasında ayrı tutulur
+        if status == "academic":  # akademik ilan: web sayfasında ayrı tutulur
             store.add(c.id, key, c.title, c.url, "academic", ad_info(c, details, c.url, heading))
             continue
         if status != "ok":
             store.add(c.id, key, c.title, c.url, status)
             continue
-        if notifier.send(format_resmi_gazete(heading, c.url, details, c.context)):
-            store.add(c.id, key, c.title, c.url, "notified", ad_info(c, details, c.url, heading))
-            sent += 1
+        log.info("[%s] yeni ilan: %s", key, heading[:90])
+        store.add(c.id, key, c.title, c.url, NEW, ad_info(c, details, c.url, heading))
+        found += 1
 
     # Web sayfası için: daha önce kaydedilmiş ama ayrıntısı olmayan ilanları tamamla
     done = 0
@@ -182,32 +179,32 @@ def process_resmi_gazete(br: Browser, store: SeenStore, notifier: TelegramNotifi
                          info=ad_info(c, details, c.url, heading))
         else:
             store.update(c.id, status=status)
-    log.info("[%s] %d bildirim gönderildi", name, sent)
-    return sent
+    log.info("[%s] %d yeni ilan", key, found)
+    return found
 
 
 # ---------------------------------------------------------------------------
 # Diğer siteler
 # ---------------------------------------------------------------------------
-def evaluate(br: Browser, site: dict, c: Candidate) -> tuple[str, AdDetails | None, bytes | None]:
-    """İlanın detayını okuyup değerlendirir → (durum, ayrıntı, PDF).
+def evaluate(br: Browser, site: dict, c: Candidate) -> tuple[str, AdDetails | None]:
+    """İlanın detayını okuyup değerlendirir → (durum, ayrıntı).
     Durum: ok / academic / irrelevant / expired. Detay sayfası alınamazsa istisna yükseltir."""
     if title_rejected(c.title, True):  # sonuç, iptal, ihale vb. (akademik ayrımı aşağıda)
-        return "irrelevant", None, None
+        return "irrelevant", None
     if is_expired(c.deadline):
-        return "expired", None, None
-    text, pdf = "", None
+        return "expired", None
+    text = ""
     if site.get("fetch_details", True):
         if site.get("referer"):
-            text, pdf = br.get_detail_with_referer(c.url, site["referer"])
+            text, _ = br.get_detail_with_referer(c.url, site["referer"])
         else:
             text = br.get_detail_text(c.url)
-    return evaluate_text(site, c, text, pdf)
+    return evaluate_text(site, c, text)
 
 
-def evaluate_text(site: dict, c: Candidate, text: str, pdf: bytes | None = None):
+def evaluate_text(site: dict, c: Candidate, text: str) -> tuple[str, AdDetails | None]:
     if site["keyword_filter"] and not has_keyword(f"{c.title}\n{text[:6000]}"):
-        return "irrelevant", None, None
+        return "irrelevant", None
     details = analyze(c.title, c.context, text)
     if c.deadline:  # liste sayfasındaki tarih/il, metinden tahmin edilenden güvenilir
         if details.start and details.start > c.deadline:
@@ -218,7 +215,7 @@ def evaluate_text(site: dict, c: Candidate, text: str, pdf: bytes | None = None)
     if details.institution == NOT_SPECIFIED and site.get("default_institution"):
         details.institution = site["default_institution"]
     if details.expired:
-        return "expired", details, pdf
+        return "expired", details
     if site.get("stale_days") and details.end is None:
         # Bakanlık duyuru sayfalarında eski duyurular aylarca listede kalır: son başvuru tarihi
         # bulunamadıysa ve metindeki en yeni tarih çok eskiyse (ileri tarih de yoksa) süresi geçmiş say.
@@ -226,22 +223,22 @@ def evaluate_text(site: dict, c: Candidate, text: str, pdf: bytes | None = None)
         limit = today() - timedelta(days=site["stale_days"])
         published = newest_past_date(c.title)  # başlıkta yayın tarihi varsa o belirleyicidir
         if published and published < limit:
-            return "expired", details, pdf
+            return "expired", details
         newest = newest_past_date(blob)
         if not published and newest and newest < limit and not has_future_date(blob):
-            return "expired", details, pdf
-    # Akademik ilanlar (öğretim üyesi vb.) KPSS dışıdır: bildirilmez, web sayfasında ayrı tutulur
+            return "expired", details
+    # Akademik ilanlar (öğretim üyesi vb.) KPSS dışıdır: web sayfasında ayrı tutulur
     academic = not config.INCLUDE_ACADEMIC and (c.academic or is_academic(c.title))
-    return ("academic" if academic else "ok"), details, pdf
+    return ("academic" if academic else "ok"), details
 
 
-def process_site(br: Browser, site: dict, store: SeenStore, notifier: TelegramNotifier, backfill_limit: int) -> int:
+def process_site(br: Browser, site: dict, store: SeenStore, backfill_limit: int) -> int:
     key = site["key"]
     link_of = lambda c: site.get("public_url") or c.url  # noqa: E731
     cands = scrape_site_list(br, site)
     if not cands and site.get("title_regex"):
         # Bakanlık duyuru sayfalarında o an açık alım ilanı olmaması normaldir. Kaynak yine de
-        # "takipte" sayılır ki ileride çıkan ilk ilan kaydedilip geçilmesin, bildirilsin.
+        # "takipte" sayılır ki ileride çıkan ilk ilan "baseline" değil yeni ilan olarak kaydedilsin.
         log.info("[%s] şu an alım ilanı yok", key)
         if not store.is_initialized(key):
             store.mark_initialized(key)
@@ -251,23 +248,23 @@ def process_site(br: Browser, site: dict, store: SeenStore, notifier: TelegramNo
                     "(python main.py --debug --site %s ile kontrol edin).", key, key)
         return 0
     if not store.is_initialized(key):
-        baseline(key, site["name"], cands, store, notifier, quiet=site.get("quiet_baseline", False))
+        baseline(key, cands, store)
         return 0
 
     for c in cands:
         store.touch(c.id, c.url)
     new = [c for c in cands if not store.has(c.id)]
     log.info("[%s] %d aday, %d yeni", key, len(cands), len(new))
-    sent = 0
+    found = 0
     for c in new[: config.MAX_DETAILS_PER_SITE]:
         try:
-            status, details, pdf = evaluate(br, site, c)
+            status, details = evaluate(br, site, c)
         except Exception as e:  # noqa: BLE001
             n = store.fail(c.id)
             log.warning("[%s] detay alınamadı (%d. deneme) %s: %s", key, n, c.url, str(e)[:200])
             if n < 3:
                 continue  # sonraki çalıştırmada tekrar denenecek
-            status, details, pdf = evaluate_text(site, c, "")  # 3 denemeden sonra liste bilgisiyle bildir
+            status, details = evaluate_text(site, c, "")  # 3 denemeden sonra liste bilgisiyle kaydet
         if status == "academic":
             store.add(c.id, key, c.title, c.url, "academic", ad_info(c, details, link_of(c)))
             continue
@@ -279,29 +276,22 @@ def process_site(br: Browser, site: dict, store: SeenStore, notifier: TelegramNo
 
         info = ad_info(c, details, link_of(c))
         dup = find_duplicate(store, key, dedupe_key(info["institution"], info["end"], info["education"]))
-        if dup:  # aynı ilan başka kaynaktan zaten geldi: tekrar bildirme, sayfada tek kart olarak görünür
-            log.info("[%s] başka kaynakta var (%s), bildirilmedi: %s", key, dup.get("site"), c.title[:70])
+        if dup:  # aynı ilan başka kaynaktan zaten geldi: sayfada tek kart olarak görünür
+            log.info("[%s] başka kaynakta var (%s): %s", key, dup.get("site"), c.title[:70])
             store.add(c.id, key, c.title, c.url, "duplicate", info)
             continue
 
-        attach = pdf if site.get("attach_pdf") else None
-        msg = format_full(site["name"], c.title, link_of(c), details,
-                          link_label="Kaynak siteyi aç" if site.get("public_url") else None,
-                          note="📎 İlan metni (PDF) bu mesajın altında." if attach else
-                          ("ℹ️ İlanı sitede başlığından bulabilirsiniz." if site.get("public_url") else None))
-        if notifier.send(msg):
-            if attach:
-                notifier.send_document(attach, pdf_filename(c.title), one_line(c.title, 200))
-            store.add(c.id, key, c.title, c.url, "notified", ad_info(c, details, link_of(c)))
-            sent += 1
+        log.info("[%s] yeni ilan: %s", key, c.title[:90])
+        store.add(c.id, key, c.title, c.url, NEW, info)
+        found += 1
     if len(new) > config.MAX_DETAILS_PER_SITE:
         log.info("[%s] %d ilan sonraki çalıştırmaya bırakıldı", key, len(new) - config.MAX_DETAILS_PER_SITE)
 
-    # Web sayfası için: daha önce kaydedilmiş ama ayrıntısı olmayan ilanları tamamla (bildirim gönderilmez)
+    # Web sayfası için: daha önce kaydedilmiş ama ayrıntısı olmayan ilanları tamamla
     pending = [c for c in cands if store.needs_info(c.id)]
     for c in pending[:backfill_limit]:
         try:
-            status, details, _ = evaluate(br, site, c)
+            status, details = evaluate(br, site, c)
         except Exception as e:  # noqa: BLE001
             log.warning("[%s] ayrıntı tamamlanamadı %s: %s", key, c.url[:80], str(e)[:150])
             continue
@@ -313,15 +303,14 @@ def process_site(br: Browser, site: dict, store: SeenStore, notifier: TelegramNo
     if pending:
         log.info("[%s] %d ilanın ayrıntısı tamamlandı, %d kaldı", key,
                  min(len(pending), backfill_limit), max(0, len(pending) - backfill_limit))
-    return sent
+    return found
 
 
 def main():
     ap = argparse.ArgumentParser(description="KPSS kamu ilanı takipçisi")
-    ap.add_argument("--dry-run", action="store_true", help="Telegram yerine ekrana yaz, kayıt tutma")
+    ap.add_argument("--dry-run", action="store_true", help="Yeni ilanları yalnızca log'a yaz, kayıt tutma")
     ap.add_argument("--site", help="Sadece bu siteyi çalıştır (key)")
     ap.add_argument("--debug", action="store_true", help="Liste sayfalarını debug/ klasörüne kaydet")
-    ap.add_argument("--test-telegram", action="store_true", help="Test mesajı gönder")
     ap.add_argument("--reset-site", help="Bu sitenin kayıtlarını sil (ilk çalıştırma moduna döner)")
     ap.add_argument("--backfill", action="store_true", help="Kayıtlı tüm ilanların ayrıntısını tek seferde tamamla")
     ap.add_argument("--build-page", action="store_true", help="Sadece web sayfasını yeniden üret")
@@ -331,12 +320,6 @@ def main():
     if args.build_page:
         n = webpage.build(SeenStore(config.SEEN_FILE), config.PAGE_FILE)
         print(f"{config.PAGE_FILE} üretildi: {n} ilan")
-        return
-
-    notifier = TelegramNotifier(config.TELEGRAM_BOT_TOKEN, config.TELEGRAM_CHAT_ID, args.dry_run)
-    if args.test_telegram:
-        ok = notifier.send("✅ KPSS ilan takip botu çalışıyor. Yeni ilanlar bu sohbete gönderilecek.")
-        print("Gönderildi" if ok else "Gönderilemedi, logs/kpss.log dosyasına bakın")
         return
 
     store = SeenStore(config.SEEN_FILE)
@@ -354,7 +337,7 @@ def main():
             if args.site and site["key"] != args.site:
                 continue
             try:
-                total += process_site(br, site, store, notifier, backfill_limit)
+                total += process_site(br, site, store, backfill_limit)
             except Exception as e:  # noqa: BLE001 — bir site çökerse diğerlerine devam
                 log.exception("[%s] site atlandı: %s", site["key"], e)
             if not args.dry_run:
@@ -362,7 +345,7 @@ def main():
 
         if not args.site or args.site == config.RESMI_GAZETE["key"]:
             try:
-                total += process_resmi_gazete(br, store, notifier, backfill_limit)
+                total += process_resmi_gazete(br, store, backfill_limit)
             except Exception as e:  # noqa: BLE001
                 log.exception("[resmigazete] atlandı: %s", e)
 
@@ -372,9 +355,9 @@ def main():
         try:
             n = webpage.build(store, config.PAGE_FILE)
             log.info("Web sayfası güncellendi: %s (%d ilan)", config.PAGE_FILE, n)
-        except Exception as e:  # noqa: BLE001 — sayfa üretilemese de bildirimler etkilenmesin
+        except Exception as e:  # noqa: BLE001 — sayfa üretilemese de kayıtlar korunur
             log.exception("Web sayfası üretilemedi: %s", e)
-    log.info("Bitti: %d bildirim, %.0f sn", total, time.time() - started)
+    log.info("Bitti: %d yeni ilan, %.0f sn", total, time.time() - started)
 
 
 if __name__ == "__main__":

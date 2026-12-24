@@ -41,9 +41,6 @@ jobs:
         run: python -m playwright install --with-deps chromium
 
       - name: İlanları tara
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python main.py
 
       - name: Kayıtları ve web sayfasını commit et
